@@ -854,7 +854,7 @@ html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
     <p class="pc" data-s="2"><b>The payer pays in $,</b> as a bank transfer.</p>
     <p class="pc" data-s="3"><b>Taxes, fines and fees</b> flow back to the city, NCPD and Trauma Team.</p>
     <p class="pc" data-s="4"><b>They fund pay</b> and post the next orders.</p>
-    <p class="pc" data-s="5"><b>Crime pays in CHC.</b> It becomes $ only at a desk, for a fee and extra heat.</p>
+    <p class="pc" data-s="5"><b>Crime pays in CHC.</b> It becomes $ at a desk, with heat, or later on CHX, traced.</p>
     <p class="pc" data-s="6"><b>Everything runs</b> on one ledger.</p>
   </div>
   <div class="lg" aria-hidden="true">
@@ -878,7 +878,7 @@ html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
     <li>The payer pays in $, as a bank transfer.</li>
     <li>Taxes, fines and fees flow back to the city, NCPD and Trauma Team.</li>
     <li>They fund pay and post the next orders.</li>
-    <li>Crime branch: crime pays in CHC, which becomes $ only at a desk, for a fee and extra heat. That $ joins the loop at the payment step.</li>
+    <li>Crime branch: crime pays in CHC, which becomes $ only by a sale, for a fee: at a desk, with extra heat, or, once the Chrome Exchange opens, on CHX, where every trade goes on the NCPD record. That $ joins the loop at the payment step.</li>
   </ol>
 </div></div>
 <div class="wrap"><p class="chain"><b>One night:</b> a truck driver restocks ChromeClub, a bartender serves it, a DJ fills the room, a reporter files the story. Each job gives the next one work.</p></div>
@@ -946,7 +946,7 @@ html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
 
 <section class="chapter grain" id="money">
 <div class="wrap"><div class="head wipe"><h2 class="h-l">Bank dollars, and CHC.</h2>
-  <p class="lead"><span class="ptag">Closed beta</span> There is no cash in 2077. Every legal payment is a bank transfer in $. CHC is a crypto that runs outside the banks, and crime pays in it. To spend CHC on legal things you turn it into $ at a desk, for a fee and extra heat.</p></div></div>
+  <p class="lead"><span class="ptag">Closed beta</span> There is no cash in 2077. Every legal payment is a bank transfer in $. CHC is a crypto that runs outside the banks, and crime pays in it. To spend CHC on legal things you turn it into $ at a desk, for a fee and extra heat. Once the Chrome Exchange opens you can also sell it there, with no heat, but on the NCPD record.</p></div></div>
 <div class="scene pscene" data-steps="3" style="--lD:min(280vh,2800px);--lP:min(240vh,2400px)">
 <div class="stage pstage mstage" role="group" aria-label="Two kinds of money, and the desk between them">
   <div class="pcaps" aria-hidden="true">
@@ -1015,9 +1015,9 @@ html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
 
 <section class="chapter paper" id="market"><div class="wrap">
   <div class="head wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h2 class="h-l">The Chrome Exchange opens a month after the public opening.</h2>
-  <p class="lead"><span class="ptag">After opening</span> CORTEX moves a price at the same moment its news posts on X. Only Citizens can trade. Visitors cannot. The Chrome Exchange (CHX) shows prices in $.</p></div>
+  <p class="lead"><span class="ptag">After opening</span> CORTEX moves a price at the same moment its news posts on X. Only Citizens can trade. Visitors cannot. The Chrome Exchange (CHX) shows prices in $. CHC trades here too: a lower fee than Dogtown's desks and no heat, but every trade goes on the NCPD record. The desks stay the untraced way.</p></div>
   <div class="mkt wipe">
-    <div class="tkrs" id="tkrs" role="group" aria-label="Companies"></div>
+    <div class="tkrs" id="tkrs" role="group" aria-label="Listings"></div>
     <div>
       <div class="mhead" id="mhead"></div>
       <div class="mchart"><svg id="mchart" viewBox="0 0 640 260" role="img" aria-labelledby="mct" tabindex="0"><title id="mct">Price over 30 days, with news marked</title></svg></div>
@@ -1574,9 +1574,11 @@ const renderHomes=()=>{
 }
 
 /* ---------- market ---------- */
-const CORP=[['ARSK','Arasaka',412],['MLTC','Militech',268],['KANG','Kang Tao',151],['BTCH','Biotechnica',97],['PTRC','Petrochem',63],['TTI','Trauma Team Intl.',188]];
-const MNEWS=[[2,29,'Kang Tao shares slide on reports of a data breach in Heywood',-.09],[5,29,'Trauma Team platinum response in Pacifica',.04],[1,25,'Militech wins the Dogtown convoy escort contract',.06],[0,20,'Arasaka security sweep in Heywood',-.03],[3,15,'Biotechnica recalls a batch of street-clinic implants',-.07],[4,11,'Petrochem tanker hijacked on the Badlands road',-.05]];
+const CORP=[['ARSK','Arasaka',412],['MLTC','Militech',268],['KANG','Kang Tao',151],['BTCH','Biotechnica',97],['PTRC','Petrochem',63],['TTI','Trauma Team Intl.',188],['CHC','Street crypto',10.4]];
+const CHC=CORP.length-1;
+const MNEWS=[[CHC,29,'Heat in Dogtown is high tonight; the CHC street rate falls',-.08],[CHC,21,'A quiet week in Dogtown; CHC recovers',.05],[2,29,'Kang Tao shares slide on reports of a data breach in Heywood',-.09],[5,29,'Trauma Team platinum response in Pacifica',.04],[1,25,'Militech wins the Dogtown convoy escort contract',.06],[0,20,'Arasaka security sweep in Heywood',-.03],[3,15,'Biotechnica recalls a batch of street-clinic implants',-.07],[4,11,'Petrochem tanker hijacked on the Badlands road',-.05]];
 const px=CORP.map(([,,p0],ci)=>{const r=rng(330+ci);let p=p0*(.92+r()*.08);return days.map((d,i)=>{p*=1+(r()-.48)*.03;const n=MNEWS.find(m=>m[0]===ci&&m[1]===i);if(n)p*=1+n[3];return Math.round(p*100)/100})});
+{const k=10/px[CHC][29];px[CHC]=px[CHC].map(v=>Math.round(v*k*100)/100)}
 let mk=2;
 const money=v=>'$'+v.toFixed(2);
 const MONO=`font:500 22px 'IBM Plex Mono',monospace`;
@@ -1588,7 +1590,7 @@ const renderMarket=()=>{
   const lo=Math.min(...P),hi=Math.max(...P),pad=(hi-lo)*.15||1,y0=lo-pad,y1=hi+pad,X=i=>12+i*(568/29),Y=v=>236-(v-y0)/(y1-y0)*216;
   const pts=P.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
   let h=`<title id="mct">${esc(n)} price over 30 days, with news marked</title>`;
-  [0,.5,1].forEach(f=>{const v=y0+(y1-y0)*(.1+.8*f),y=Y(v);h+=`<line x1="0" x2="590" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="mg" stroke-dasharray="3 4"/><text x="636" y="${(y+4).toFixed(1)}" text-anchor="end" class="mt" style="${MONO}">${v.toFixed(0)}</text>`});
+  [0,.5,1].forEach(f=>{const v=y0+(y1-y0)*(.1+.8*f),y=Y(v);h+=`<line x1="0" x2="590" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="mg" stroke-dasharray="3 4"/><text x="636" y="${(y+4).toFixed(1)}" text-anchor="end" class="mt" style="${MONO}">${v.toFixed(hi<20?1:0)}</text>`});
   h+=`<path d="M${pts.join(' L')}" class="ml" fill="none" stroke-width="3" stroke-linejoin="miter"/>`;
   MNEWS.filter(m=>m[0]===mk).forEach(m=>h+=`<rect x="${(X(m[1])-6).toFixed(1)}" y="${(Y(P[m[1]])-6).toFixed(1)}" class="mn" width="12" height="12" stroke-width="3"/>`);
   h+=`<line id="mx" class="mx" x1="0" x2="0" y1="8" y2="240" stroke-width="1" visibility="hidden"/>`;
@@ -1597,7 +1599,7 @@ const renderMarket=()=>{
   const c=(P[29]-P[28])/P[28]*100;
   $('#mhead').innerHTML=`<b>${money(P[29])}</b><span class="mute">${esc(s)} · ${esc(n)}</span><span class="dchg">${(c>=0?'▲ +':'▼ ')+c.toFixed(1)}% today</span>`;
   $('#mticks').innerHTML=[0,7,14,21,29].map(i=>`<span class="${i===0?'s':i===29?'e':''}" style="left:${(X(i)/640*100).toFixed(2)}%">${esc(days[i].d.toLocaleDateString('en-US',{day:'numeric',month:'short'}))}</span>`).join('');
-  $('#mknote').textContent='Preview: sample prices. Squares mark news that moved the price. CHX will open a month after the public opening, once a test run shows it can\'t be gamed.';
+  $('#mknote').textContent=mk===CHC?'Preview: sample prices. Players set the CHC price on one order book, and heat in the city pushes it down. Every CHC trade on CHX goes on the NCPD record; Dogtown\'s desks stay untraced, with a higher fee and heat.':'Preview: sample prices. Squares mark news that moved the price. CHX will open a month after the public opening, once a test run shows it can\'t be gamed.';
   $('#mktbl').innerHTML=P.map((v,i)=>{const m=MNEWS.find(x=>x[0]===mk&&x[1]===i);return `<tr><td>${esc(fmt(days[i].d))}</td><td>${money(v)}</td><td>${m?esc(m[2]):''}</td></tr>`}).join('');
 };
 {
