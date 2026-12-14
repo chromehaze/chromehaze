@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chromehaze · CORTEX, the live engine</title>
-<meta name="claude:search" content="Website prototype for Chromehaze, a serious-roleplay server for Cyberpunk 2077 on the OPEN//77 multiplayer platform, US East Coast, in a corpo brutalist style. Hero: a scroll-driven map of Night City where Dogtown, Pacifica and Heywood are open and every block is a record, and the other districts sit under the Haze until the player count lifts it. Also the Glen tower of homes and garage bays, a highlights carousel, a district viewer, six numbers, a cyberware humanity explainer, a Chrome Exchange (CHX) stock market preview, a 30-day city activity chart, join steps for OPEN//77 players, roles and a status page.">
+<meta name="description" content="Chromehaze is a serious-roleplay city for Cyberpunk 2077 on OPEN//77, US East Coast, run by CORTEX, the live engine that reacts to what players do. NetNews reports it on X. Jobs, crime, homes, the ChromeClub, the Chrome Exchange and how to join.">
 <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow";src:url("fonts/Barlow-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -92,7 +92,6 @@ body>nav .btn{white-space:nowrap;flex:none}
 @media(min-width:480px){.toggle button{min-width:64px;padding:0 12px;font-size:1rem}}
 .toggle button[aria-pressed="true"]{background:var(--ink);color:#000}
 @media(max-width:639px){.brand span{display:none}.brand b{margin-right:0}}
-@media(max-width:1099px){body>nav+*{margin-top:47px}}
 @media(min-width:1100px){.links{position:static;transform:none!important;opacity:1!important;visibility:visible!important;background:none;border:0;padding:0;width:auto;min-width:0;overflow:visible;margin-right:auto}.brand{margin-right:0}.links a{padding:0 9px}}
 @media(min-width:1280px){.links a{padding:0 12px}.toggle button{min-width:88px;padding:0 16px}}
 
@@ -478,6 +477,318 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
 .pclub .ptag{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* pinned scroll scenes (.pscene): the CORTEX stage, reused. Ghost and hidden states live only under html.js:not(.rm); without JS or in reduced motion the final static state shows */
+.pscene{--len:var(--lD)}
+@media(max-width:639px){.pscene{--len:var(--lP)}}
+html:not(.js) .pscene{height:auto}
+html:not(.js) .pstage{position:relative;height:auto;overflow:visible}
+.pstage{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3svh,32px);padding:clamp(12px,2.4svh,28px) var(--gut)}
+@media(max-width:1099px){html.js:not(.rm) .pstage{padding-top:calc(47px + clamp(10px,2.2svh,24px))}}
+.pcaps{display:none}
+html.js:not(.rm) .pcaps{display:grid}
+.pcaps .pc{grid-area:1/1;max-width:30ch;font:800 clamp(2rem,min(4.4vw,7svh),3.75rem)/.94 var(--f-head);letter-spacing:-.01em;text-transform:uppercase;color:var(--mute)}
+.pc b{color:var(--ink);font-weight:inherit}
+html.js:not(.rm) .pc{opacity:0;transform:translateY(14px);transition:opacity .22s,transform .22s}
+html.js:not(.rm) .pc.on{opacity:1;transform:none}
+html.js:not(.rm) .pc.done{transform:translateY(-14px)}
+/* the loop: nodes are skeletons until their step, wipe in top-down, dim when done; arrows draw toward the next node */
+.pstage .lg{margin-top:0}
+.pstage .lside{margin-bottom:clamp(14px,3svh,28px)}
+.pstage .lback{margin-bottom:clamp(8px,2svh,28px)}
+.lback i{display:none}
+html.js:not(.rm) .loopalt{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.js:not(.rm) .pstage .ln,html.js:not(.rm) .pstage .llab{transition:opacity .28s}
+html.js:not(.rm) .pstage .ln:not(.in){opacity:.14}
+html.js:not(.rm) .pstage .lside:not(.in) .llab{opacity:.14}
+html.js:not(.rm) .pstage .ln.done{opacity:.72}
+html.js:not(.rm) .pstage .ln.pay.done{opacity:.9}
+html.js:not(.rm) .pstage .ln::before{content:"";position:absolute;inset:0;background:#0d0d0c;transform-origin:50% 100%;transition:scale .28s cubic-bezier(.85,0,.15,1)}
+html.js:not(.rm) .pstage .ln.in::before{scale:1 0}
+html.js:not(.rm) .pstage .lrow .ln::after{scale:0 1;transform-origin:0 50%;transition:scale .22s}
+html.js:not(.rm) .pstage .lrow .ln.down::after{scale:1 0;transform-origin:50% 0}
+html.js:not(.rm) .pstage .lmain .ln.done::after,html.js:not(.rm) .pstage .lside .ln.in::after{scale:1}
+html.js:not(.rm) .pstage .lside .ln.on,html.js:not(.rm) .pstage .lside .ln.on::before{transition-delay:var(--d,0s)}
+html.js:not(.rm) .pstage .lside .ln.on::after{transition-delay:calc(var(--d,0s) + .24s)}
+html.js:not(.rm) .pstage .lside{position:relative}
+html.js:not(.rm) .pstage .lside::before{content:"";position:absolute;inset:0;z-index:2;background:var(--red);pointer-events:none;transform:scaleX(0);transform-origin:0 50%}
+html.js:not(.rm) .pstage[data-step="5"] .lside::before{animation:sweep .8s cubic-bezier(.85,0,.15,1) both}
+@keyframes sweep{from{transform:scaleX(0);transform-origin:0 50%}45%{transform:scaleX(1);transform-origin:0 50%}46%{transform:scaleX(1);transform-origin:100% 50%}to{transform:scaleX(0);transform-origin:100% 50%}}
+html.js:not(.rm) .pstage[data-step="5"] .lmain .pay{animation:pflash .6s .65s}
+html.js:not(.rm) .pstage[data-step="6"] .lmain .ln:first-child{animation:pflash .6s .95s}
+@keyframes pflash{35%,65%{filter:invert(1)}}
+html.js:not(.rm) .pstage .lback{border-color:transparent}
+html.js:not(.rm) .pstage .lback i{display:block;position:absolute;background:var(--red);transition:scale .3s linear}
+html.js:not(.rm) .pstage .lback i.r{top:0;right:-3px;bottom:-3px;width:3px;scale:1 0;transform-origin:50% 0}
+html.js:not(.rm) .pstage .lback i.b{left:-3px;right:-3px;bottom:-3px;height:3px;scale:0 1;transform-origin:100% 50%}
+html.js:not(.rm) .pstage .lback i.l{top:0;left:-3px;bottom:-3px;width:3px;scale:1 0;transform-origin:50% 100%}
+html.js:not(.rm) .pstage .lback.in i{scale:1}
+html.js:not(.rm) .pstage .lback.in i.b{transition-delay:.3s}
+html.js:not(.rm) .pstage .lback.in i.l{transition-delay:.6s}
+html.js:not(.rm) .pstage .lback::before{scale:0;transition:scale .2s}
+html.js:not(.rm) .pstage .lback.in::before{scale:1;transition-delay:.9s}
+html.js:not(.rm) .pstage .lback span{opacity:0;transition:opacity .2s}
+html.js:not(.rm) .pstage .lback.in span{opacity:1;transition-delay:.9s}
+@media(max-height:680px){html.js:not(.rm) .pstage .ln{min-height:0;padding:10px 12px}html.js:not(.rm) .pstage .ln span{display:none}}
+@media(max-width:819px){
+  html.js:not(.rm) .pstage .lrow{gap:18px 0}
+  html.js:not(.rm) .pstage .ln{min-height:0;padding:9px 12px}
+  html.js:not(.rm) .pstage .ln b{font-size:1.25rem}
+  html.js:not(.rm) .pstage .ln span{display:none}
+  html.js:not(.rm) .pstage .lrow .ln:not(:last-child)::after{height:18px;padding-top:0;font-size:1.125rem;line-height:18px;scale:1 0;transform-origin:50% 0}
+  html.js:not(.rm) .pstage .lmain .ln.done::after{scale:1}
+  html.js:not(.rm) .pstage .lside{margin:14px 0 0}
+  html.js:not(.rm) .pstage .lside .lrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+  html.js:not(.rm) .pstage .lside .lrow .ln:not(:last-child)::after{content:"\2192";left:100%;top:50%;width:18px;height:auto;padding:0;transform:translateY(-50%);scale:0 1;transform-origin:0 50%}
+  html.js:not(.rm) .pstage .lside .ln.in::after{scale:1}
+  html.js:not(.rm) .pstage .lback{display:block;order:1;margin:10px 0 0;height:auto;border:0;padding-top:10px}
+  html.js:not(.rm) .pstage .lback i.r,html.js:not(.rm) .pstage .lback i.l,.pstage .lback::before{display:none}
+  html.js:not(.rm) .pstage .lback i.b{left:0;right:0;top:0;bottom:auto;transform-origin:0 50%}
+  html.js:not(.rm) .pstage .lback span{position:static;display:block;transform:none;padding:0;background:none;text-align:center}
+}
+@media(max-width:819px) and (max-height:700px){
+  html.js:not(.rm) .pstage{gap:8px}
+  html.js:not(.rm) .pcaps .pc{font-size:1.75rem}
+  html.js:not(.rm) .pstage .lrow{gap:12px 0}
+  html.js:not(.rm) .pstage .ln{padding:5px 12px}
+  html.js:not(.rm) .pstage .ln b{font-size:1.125rem}
+  html.js:not(.rm) .pstage .lrow .ln:not(:last-child)::after{height:12px;font-size:.9375rem;line-height:12px}
+  html.js:not(.rm) .pstage .lside{margin-top:8px}
+  html.js:not(.rm) .pstage .lback{margin-top:6px;padding-top:6px}
+}
+/* NetNews: the phone window fills as posts arrive; a map chip shows what each post is about; the notes become the captions */
+.xstage{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3svh,28px) 48px}
+@media(min-width:900px){.xstage{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.xphone{position:relative}
+.xbar .stag{margin-right:6px}
+html.js:not(.rm) .xphone{display:flex;flex-direction:column;min-height:0}
+html.js:not(.rm) .xwin{flex:1;min-height:0;overflow:hidden}
+html.js:not(.rm) #news{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html.js:not(.rm) .pstage .xp{transition-duration:.18s}
+html.js:not(.rm) .xp.in .aw{animation:awp .7s .15s}
+@keyframes awp{40%{opacity:.2}}
+@media(min-width:900px){html.js:not(.rm) .xstage{grid-template-rows:minmax(0,1fr);align-items:stretch}html.js:not(.rm) .xphone{align-self:center;height:min(34rem,100%)}}
+@media(max-width:899px){html.js:not(.rm) .xstage{grid-template-rows:auto minmax(0,1fr)}html.js:not(.rm) .xnotes{order:-1}}
+html.js:not(.rm) .xnotes{display:grid;align-content:center;border:0}
+html.js:not(.rm) .xnotes li{grid-area:1/1;padding:0;border:0;color:var(--mute);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.4}
+html.js:not(.rm) .xnotes b{display:block;margin-bottom:12px;font:800 clamp(2rem,min(4.4vw,7svh),3.75rem)/.94 var(--f-head);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+.xchip{position:absolute;top:0;left:calc(100% + 48px);width:96px}
+html.rm .xchip,html:not(.js) .xchip{display:none}
+.xmap{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;width:96px;height:96px;padding:3px;background:var(--ink)}
+.xmap i{position:relative;background:#0a0a0a}
+.xmap i:nth-child(1){grid-area:1/1/2/3}.xmap i:nth-child(2){grid-area:1/3/3/4}.xmap i:nth-child(3){grid-area:2/1/4/2}.xmap i:nth-child(4){grid-area:2/2/4/3}.xmap i:nth-child(5){grid-area:3/3/4/4}
+html.js:not(.rm) .xmap i::after{content:"";position:absolute;inset:0;background:var(--red);opacity:0;transition:opacity .2s}
+html.js:not(.rm) .xmap i.on::after{opacity:1}
+.xlab{position:absolute;top:100%;left:0;margin-top:8px;display:grid;width:max-content;max-width:24ch;font:500 .75rem/1.3 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.xlab span{grid-area:1/1}
+html.js:not(.rm) .xlab span{opacity:0;transition:opacity .2s}
+html.js:not(.rm) .xlab span.on{opacity:1}
+@media(max-width:899px){
+  .xchip{top:6px;right:8px;left:auto;width:44px}
+  .xmap{width:44px;height:44px;gap:2px;padding:2px}
+  .xlab{display:none}
+  html.js:not(.rm) .xbar{padding-right:64px}
+  html.js:not(.rm) .xnotes{align-content:start}
+  html.js:not(.rm) .xnotes b{font-size:clamp(1.625rem,7.4vw,2.25rem);margin-bottom:6px}
+}
+/* the progress ladder: a staircase that rises as you scroll, a red marker climbs it, an odometer rolls the hours */
+.odo{display:none}
+.clight{display:none}
+.you,.cast,.dice,.swap{display:none}
+html.js:not(.rm) .ladstage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:clamp(10px,2.4svh,24px) 56px}
+@media(min-width:900px){html.js:not(.rm) .ladstage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr);align-items:stretch}}
+html[data-mode="live"] .odo{display:none!important}
+html[data-mode="live"] .ladstage{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+html.js:not(.rm) .odo{display:flex;flex-direction:column;justify-content:center;min-width:0;--os:clamp(3.5rem,min(18vw,10svh),5rem)}
+@media(min-width:900px){html.js:not(.rm) .odo{--os:clamp(4.5rem,min(11vw,22svh),9.5rem)}}
+.odol{font:500 .75rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.odow{height:calc(var(--os)*.9 + 2.4rem);overflow:hidden}
+.ov{display:block;height:calc(var(--os)*.9 + 2.4rem)}
+.ov b{display:block;font:800 var(--os)/.9 var(--f-head);text-transform:uppercase;white-space:nowrap}
+.ov small{font-size:.32em;margin-inline:.35em;color:var(--mute);letter-spacing:.02em}
+.ov em{display:block;margin-top:.6rem;font:500 .875rem/1.2 var(--f-mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ov:last-child b{color:var(--red)}
+html.js:not(.rm) .odoc{transform:translateY(calc(-20% * var(--k,0)));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html.js:not(.rm) .odow{transition:opacity .3s}
+html.js:not(.rm) .ladstage[data-step="-1"] .odow{opacity:.14}
+html.js:not(.rm) .ladstage[data-step="1"]{--k:1}
+html.js:not(.rm) .ladstage[data-step="2"]{--k:2}
+html.js:not(.rm) .ladstage[data-step="3"]{--k:3}
+html.js:not(.rm) .ladstage[data-step="4"]{--k:4}
+html.js:not(.rm) .climbbox{position:relative;display:flex;flex-direction:column;min-height:0;padding-left:32px}
+html.js:not(.rm) .climbbox::before{content:"";position:absolute;left:7px;top:3px;bottom:0;width:2px;background:#2a2a27}
+html.js:not(.rm) .you{display:block;position:absolute;left:0;bottom:0;width:16px;height:calc((100% - 3px)/5);transform:translateY(calc(-100% * var(--k,0)));transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+html.js:not(.rm) .you::before{content:"";position:absolute;left:0;top:50%;margin-top:-8px;width:16px;height:16px;background:var(--red)}
+html.js:not(.rm) .ladstage[data-step="-1"] .you{opacity:0}
+html.js:not(.rm) .climb{display:flex;flex-direction:column-reverse;flex:1 1 0;min-height:0;padding:0}
+html.js:not(.rm) .lrung{position:relative;flex:1 1 0;min-height:0;align-items:center;overflow:hidden;padding:clamp(6px,1.4svh,14px) 14px;grid-template-columns:3ch minmax(0,1fr);transition:opacity .28s}
+html.js:not(.rm) .lrung>*{position:relative}
+html.js:not(.rm) .lrung::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.85,0,.15,1)}
+html.js:not(.rm) .lrung:not(.in){opacity:.14}
+html.js:not(.rm) .lrung.done{opacity:.72}
+html.js:not(.rm) .lrung.on::before{transform:none}
+html.js:not(.rm) .lrung.on{color:#000}
+html.js:not(.rm) .lrung.on p{color:#3a3a37}
+html.js:not(.rm) .lrung h3{font-size:clamp(1.5rem,min(2.8vw,4.4svh),2.5rem)}
+html.js:not(.rm) .lrung p{font-size:clamp(.9375rem,1.25vw,1.0625rem);line-height:1.35}
+html.js:not(.rm) .lrung .hrs{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:899px),(max-height:700px){html.js:not(.rm) .lrung:not(.on) p:not(.hrs){max-height:0;overflow:hidden;opacity:0;margin:0}}
+@media(max-width:899px){
+  html.js:not(.rm) .climbbox{padding-left:0}
+  html.js:not(.rm) .climbbox::before,html.js:not(.rm) .you{display:none}
+  html.js:not(.rm) .climb{flex:none}
+  html.js:not(.rm) .lrung{flex:0 0 auto;min-height:48px;margin-left:0!important;padding-block:6px}
+  html.js:not(.rm) .lrung.on{min-height:118px}
+  html.js:not(.rm) .lrung h3{font-size:1.5rem}
+}
+/* ChromeClub: the room changes with the scroll. Lights crossfade red, then dark, then black; one panel at a time */
+html.js:not(.rm) .clight{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+html.js:not(.rm) .ccstage{background:var(--red);isolation:isolate}
+html.js:not(.rm) .clight>i{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .5s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+html.js:not(.rm) .clight>i.in{opacity:1;transform:none}
+html.js:not(.rm) .cl1{background:radial-gradient(45% 55% at 8% 100%,rgba(38,206,214,.16),transparent 70%),radial-gradient(55% 65% at 74% 55%,rgba(255,42,61,.4),transparent 72%),#0b0b0a}
+html.js:not(.rm) .cl2{background:#000}
+html.js:not(.rm) .cbars{position:absolute;inset:0;display:flex;justify-content:space-around;padding-inline:var(--gut)}
+html.js:not(.rm) .cb{width:3px;background:#4a4a45;transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.85,0,.15,1)}
+html.js:not(.rm) .cbars.in .cb{transform:none}
+html.js:not(.rm) .cb:nth-child(2){transition-delay:.06s}html.js:not(.rm) .cb:nth-child(3){transition-delay:.12s}html.js:not(.rm) .cb:nth-child(4){transition-delay:.18s}html.js:not(.rm) .cb:nth-child(5){transition-delay:.24s}html.js:not(.rm) .cb:nth-child(6){transition-delay:.3s}html.js:not(.rm) .cb:nth-child(7){transition-delay:.36s}
+html.js:not(.rm) .ccstage .poster{position:relative;z-index:1;display:grid;border:0}
+html.js:not(.rm) .ccstage .poster>div{grid-area:1/1;padding:0;border:0;background:none;color:var(--ink);opacity:0;transform:translateX(6%);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+html.js:not(.rm) .ccstage .poster>div.pclub{color:#000}
+html.js:not(.rm) .ccstage .poster>div.on,html.js:not(.rm) .ccstage[data-step="-1"] .pclub{opacity:1;transform:none}
+html.js:not(.rm) .ccstage .poster>div.done{transform:translateX(-6%)}
+html.js:not(.rm) .ccstage .poster h3{font-size:clamp(2.75rem,min(16vw,14svh),5rem);line-height:.88}
+html.js:not(.rm) .ccstage .poster p:not(.ptag){font-size:clamp(1.0625rem,1.6vw,1.5rem);line-height:1.4;max-width:38rem}
+@media(min-width:900px){html.js:not(.rm) .ccstage .poster h3{font-size:clamp(3rem,min(11vw,16svh),9rem)}}
+html.js:not(.rm) .cast{display:flex;flex-wrap:wrap;gap:8px;max-width:none!important}
+.cast span{padding:4px 10px;border:2px solid currentColor;font:600 .8125rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+html.js:not(.rm) .dice{display:flex;align-items:center;gap:16px}
+.dice i{display:block;width:clamp(44px,8svh,72px);aspect-ratio:1;border:3px solid var(--ink)}
+.dice .d5{background:radial-gradient(circle at 25% 25%,var(--ink) 0 9%,transparent 10%),radial-gradient(circle at 75% 25%,var(--ink) 0 9%,transparent 10%),radial-gradient(circle at 50% 50%,var(--ink) 0 9%,transparent 10%),radial-gradient(circle at 25% 75%,var(--ink) 0 9%,transparent 10%),radial-gradient(circle at 75% 75%,var(--ink) 0 9%,transparent 10%)}
+.dice .d2{background:radial-gradient(circle at 25% 25%,var(--ink) 0 9%,transparent 10%),radial-gradient(circle at 75% 75%,var(--ink) 0 9%,transparent 10%)}
+.dice .card{display:grid;place-items:center;aspect-ratio:5/7;font:800 clamp(1.5rem,4svh,2.25rem)/1 var(--f-head);color:var(--red);rotate:6deg}
+html.js:not(.rm) .pcasino.on .dice i{animation:tumble .7s .1s both}
+@keyframes tumble{from{transform:translateY(-24px) rotate(-90deg)}60%{transform:translateY(0) rotate(8deg)}to{transform:none}}
+html.js:not(.rm) .stamp{display:block;width:fit-content;max-width:100%;margin-top:22px;padding:8px 14px;border:3px solid var(--red);color:var(--red);font:800 clamp(1.125rem,2vw,1.75rem)/1.1 var(--f-head);letter-spacing:.02em;text-transform:uppercase;rotate:-3deg;transition:opacity .14s .3s,scale .14s .3s}
+html.js:not(.rm) .pcasino:not(.on) .stamp{opacity:0;scale:1.3}
+html.js:not(.rm) .swap{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px}
+.swap b{font:800 clamp(2.5rem,min(7vw,10svh),5rem)/1 var(--f-head);color:var(--ink)}
+.swap b:first-child{color:var(--red)}
+.swap i{font:800 clamp(2rem,5vw,3.5rem)/1 var(--f-head);font-style:normal;color:var(--mute)}
+.swap span{font:500 .875rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+/* ChromeClub sound: a sea-teal haze under the red; a light pulse on the beat and one burst on the drop; only while the music plays */
+html.js:not(.rm) .clight::before,html.js:not(.rm) .clight::after{content:"";position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;mix-blend-mode:screen}
+html.js:not(.rm) .clight::after{background:radial-gradient(60% 45% at 50% 0%,rgba(255,255,255,.18),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(38,206,214,.24),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(255,42,61,.28),transparent 70%)}
+html.js:not(.rm) .clight::before{background:radial-gradient(80% 70% at 50% 40%,#fff,rgba(38,206,214,.5) 45%,transparent 75%)}
+html.js:not(.rm) .ccstage.live .clight::after{opacity:calc(.12 + var(--lv,0)*.88)}
+html.js:not(.rm) .ccstage.drop .clight::before{animation:cdrop .9s ease-out}
+@keyframes cdrop{0%{opacity:.85}to{opacity:0}}
+.stap{position:absolute;left:var(--gut);bottom:clamp(12px,3svh,28px);z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:var(--ink);color:#000;border:2px solid #000;font:500 .8125rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.stap[hidden],.sndb[hidden]{display:none}
+.stap:hover{background:#000;color:var(--ink);border-color:var(--ink)}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.eq b{width:3px;height:100%;background:currentColor}.eq b:nth-child(1){height:45%}.eq b:nth-child(3){height:70%}
+/* the one sound control: fixed bottom right, clear of the safe area and the footer links */
+.sndb{position:fixed;right:max(16px,calc(env(safe-area-inset-right) + 12px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));z-index:110;display:grid;place-items:center;width:44px;height:44px;padding:0;background:rgba(7,7,6,.8);color:var(--ink);border:2px solid var(--ink)}
+.sndb:hover{background:var(--ink);color:#000}
+.sndb[aria-pressed="true"]{color:var(--mute);border-color:var(--mute)}
+.sndb svg{width:22px;height:22px}.sndb .sp{fill:currentColor}.sndb .w,.sndb .x{fill:none;stroke:currentColor;stroke-width:2}
+.sndb[aria-pressed="true"] .w,.sndb:not([aria-pressed="true"]) .x{display:none}
+html:not(.rm) .sndb.play .w{opacity:calc(.35 + var(--lv,0)*.65)}
+.sndb .stip{position:absolute;right:calc(100% + 8px);top:50%;translate:0 -50%;white-space:nowrap;padding:6px 10px;background:#000;color:var(--ink);border:2px solid var(--ink);font:500 .75rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .15s}
+.sndb:hover .stip,.sndb:focus-visible .stip{opacity:1}
+@media(hover:none){.sndb .stip{display:none}}
+.fbar .wrap{padding-right:calc(var(--pad) + 60px)}
+/* entry: an 18+ wall, then CORTEX boots in time with the music and breaks open on the drop. Both are JS overlays; the page under them is the real content */
+html.walled{overflow:hidden}
+.ewall,.boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:var(--pad);color:var(--ink)}
+.ewall{background:#000;overflow:auto}
+.ewall::after{content:"";position:fixed;left:0;right:0;bottom:0;height:42vh;pointer-events:none;background:linear-gradient(0deg,rgba(255,42,61,.5) 0 2px,transparent 2px),radial-gradient(55% 100% at 50% 100%,rgba(255,42,61,.24),transparent 72%);animation:edoor var(--bt,.46875s) ease-out infinite}
+@keyframes edoor{0%{opacity:1}60%,to{opacity:.3}}
+html.rm .ewall::after{animation:none;opacity:.6}
+.gbox{position:relative;z-index:1;width:min(100%,34rem);display:grid;gap:20px;justify-items:start}
+.gmark{font:800 1.75rem var(--f-head);text-transform:uppercase}.gmark b{background:var(--ink);color:#000;padding:0 8px;margin-right:8px;font-weight:600}
+.gbox h2{font:800 clamp(2.75rem,8vw,4.75rem)/.9 var(--f-head);text-transform:uppercase}
+.gsub{color:var(--mute);font-size:1.125rem;line-height:1.45}
+.gnext{min-width:11rem;min-height:52px;font-size:1.25rem;text-transform:uppercase}
+.gfine{max-width:46ch;font:500 .8125rem/1.55 var(--f-mono);color:var(--mute)}.gfine a{color:var(--ink);text-underline-offset:3px}
+.grow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
+.gsnd,.gleave{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 .8125rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.gsnd{cursor:pointer}.gsnd input{width:20px;height:20px;margin:0;accent-color:var(--red)}.gleave{padding:0;background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.gleave:hover{color:var(--ink)}
+.boot{overflow:hidden}
+.boot::before,.boot::after{content:"";position:absolute;left:0;right:0;height:50.5%;z-index:0;background:#000;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.boot::before{top:0}.boot::after{bottom:0}
+.boot.open::before{transform:translateY(-100%)}.boot.open::after{transform:translateY(100%)}
+.bnoise,.bband,.bscan,.bseam{position:absolute;pointer-events:none;z-index:1}
+.bscan{inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.bnoise{inset:-50%;opacity:.1;background:repeating-radial-gradient(circle at 13% 37%,#fff 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 71% 61%,var(--red) 0 1px,transparent 1px 4px);animation:bnz .6s steps(3) infinite}
+@keyframes bnz{to{transform:translate(6%,-4%)}}
+.bband{left:0;right:0;top:0;height:18%;background:linear-gradient(180deg,transparent,rgba(255,42,61,.16) 45%,rgba(255,42,61,.05) 55%,transparent);animation:bband 2.4s linear infinite}
+@keyframes bband{from{transform:translateY(-100%)}to{transform:translateY(560%)}}
+.bcore{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.bhex{max-width:min(88vw,40rem);overflow:hidden;white-space:nowrap;margin-bottom:14px;font:500 .75rem/1.4 var(--f-mono);letter-spacing:.12em;color:var(--red)}
+.bword{position:relative;font:800 clamp(4rem,17vw,11rem)/.85 var(--f-head);letter-spacing:.02em;text-transform:uppercase}
+.bword::before,.bword::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none}
+.bword::before{color:var(--red);clip-path:inset(20% 0 62% 0);transform:translateX(-.05em);animation:bgl1 1.7s steps(2) infinite}
+.bword::after{color:#26ced6;mix-blend-mode:screen;clip-path:inset(64% 0 18% 0);transform:translateX(.04em);animation:bgl2 2.3s steps(2) infinite}
+@keyframes bgl1{50%{clip-path:inset(48% 0 30% 0);transform:translateX(.04em)}}
+@keyframes bgl2{50%{clip-path:inset(8% 0 80% 0);transform:translateX(-.05em)}}
+.bbar{width:min(80vw,34rem);height:3px;margin-top:24px;background:#2a2a27}.bbar i{display:block;height:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--q,0))}
+.blog{min-height:9.6em;margin-top:16px;padding:0;list-style:none;font:500 .75rem/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.blog li{opacity:0}.blog li.on{opacity:1}.blog li.on::before{content:"> ";color:var(--red)}.blog li:last-child.on{color:var(--ink)}
+.bseam{left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--red);transform:scaleX(0)}
+.boot.open .bseam{animation:bseam .5s ease-out forwards}
+@keyframes bseam{40%{transform:scaleX(1);opacity:1}to{transform:scaleX(1);opacity:0}}
+.boot.cut .bcore,.boot.cut .bscan,.boot.cut .bnoise,.boot.cut .bband{opacity:0;transition:none}
+html.rm .boot.cut .bcore{opacity:1}
+.ewall.shut::after{animation:none;opacity:.2}
+.boot.open .bcore{opacity:0;transform:scale(1.12)}.boot.open .bnoise,.boot.open .bband,.boot.open .bscan,.boot.open .bskip{opacity:0}
+.bskip{position:absolute;z-index:2;right:max(72px,calc(env(safe-area-inset-right) + 68px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));min-height:44px;padding:0 16px;border:2px solid var(--mute);color:var(--ink);font:500 .8125rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.bskip:hover{border-color:var(--ink);background:var(--ink);color:#000}
+html.rm .bnoise,html.rm .bband,html.rm .bhex,html.rm .bseam,html.rm .bword::before,html.rm .bword::after{display:none}
+html.rm .boot::before,html.rm .boot::after{transition:none}html.rm .boot.open{opacity:0;transition:opacity .3s}
+/* money: bank $ first, then CHC, then the desk between them; on phones only the newest column keeps its list, and the desk stands alone */
+.mstage .ledger>div{padding:clamp(14px,2.4svh,30px) clamp(16px,2vw,28px)}
+.mstage .ledger h3{font-size:clamp(2rem,min(4.4vw,6.4svh),3.75rem)}
+.mstage .ledger ul{margin-top:clamp(8px,1.6svh,18px)}
+.mstage .ledger li{padding:clamp(5px,1svh,10px) 0}
+.mstage .calc{margin-top:clamp(10px,2svh,20px)}
+html.js:not(.rm) .mstage .ledger>div{position:relative;transition:opacity .3s}
+html.js:not(.rm) .mstage .ledger>div:not(.in){opacity:.12}
+html.js:not(.rm) .mstage .ledger>.ldesk:focus-within{opacity:1}
+html.js:not(.rm) .mstage .ldesk::before{content:"";position:absolute;inset:0;z-index:2;background:var(--red);pointer-events:none;transform:scaleX(0)}
+html.js:not(.rm) .mstage[data-step="2"] .ldesk::before{animation:sweep .8s cubic-bezier(.85,0,.15,1) both}
+@media(max-width:899px){
+  html.js:not(.rm) .mstage .ledger>div:not(.in){display:none}
+  html.js:not(.rm) .mstage[data-step="1"] .lbank ul,html.js:not(.rm) .mstage[data-step="2"] .lbank,html.js:not(.rm) .mstage[data-step="2"] .lchc{display:none}
+  html.js:not(.rm) .mstage .ledger li{padding:6px 0}
+  html.js:not(.rm) .mstage .ledger h3{font-size:1.75rem}
+  html.js:not(.rm) .mstage .ledger>div{padding:12px 16px}
+}
+/* implants: scrolling installs a sample build and humanity drains */
+.istage .chrome{gap:clamp(12px,3vw,48px)}
+.istage #body{width:auto;max-width:100%;height:min(54svh,520px)}
+.istage .imp{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(10px,2svh,20px)}
+.istage .imp label{min-height:44px;padding:4px 12px}
+.istage .imp label span:last-child{white-space:nowrap}
+#humt{min-height:3.1em}
+@media(max-width:639px){.istage #body{height:22svh}.istage .chrome{gap:8px}.istage .imp label{gap:8px;padding:4px 8px;font-size:.875rem}.istage .imp .hu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* numbers: two at a time on the red slab, each counting up as it arrives */
+.nstage .pc,.nstage .pc b{color:#000}
+.nstage .nums{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.nstage .num{padding:clamp(8px,1.6svh,16px) 0 clamp(12px,2.4svh,28px)}
+.nstage .num .big{font-size:clamp(3.5rem,min(8vw,12svh),7.5rem)}
+html.js:not(.rm) .nstage .num{transition:opacity .3s}
+html.js:not(.rm) .nstage .num:not(.in){opacity:.15}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+html.js:not(.rm) .nstage .nct{font-size:0;--n:0;counter-reset:n var(--n);transition:--n .8s cubic-bezier(.65,0,.35,1)}
+html.js:not(.rm) .nstage .nct::after{content:attr(data-p) counter(n);font-size:clamp(3.5rem,min(8vw,12svh),7.5rem)}
+html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
+@media(max-width:639px){
+  .nstage .nums{gap:0 16px}
+  html.js:not(.rm) .nstage[data-step="0"] .num:nth-child(n+3) p,html.js:not(.rm) .nstage[data-step="-1"] .num:nth-child(n+3) p,html.js:not(.rm) .nstage[data-step="1"] .num:not(:nth-child(3),:nth-child(4)) p,html.js:not(.rm) .nstage[data-step="2"] .num:nth-child(-n+4) p{display:none}
+}
+@media print{.sndb,.stap,.ewall,.boot{display:none!important}.mstage .ldesk::before,.pstage .lside::before{display:none!important}}
+@media print{.pscene{height:auto}.pstage{position:relative;height:auto;overflow:visible}.pcaps,.xchip,.odo,.you,.clight,.cast,.dice,.swap{display:none!important}.pstage *,.pstage ::before,.pstage ::after{opacity:1!important;scale:none!important;transform:none!important;animation:none!important}.loopalt{position:static!important;width:auto!important;height:auto!important;clip:auto!important;white-space:normal!important}.ln::before,.lrung::before{display:none!important}.ladstage{display:block!important}.climb{flex-direction:column!important;height:auto!important;display:block!important}.lrung{display:grid!important;overflow:visible!important}.lrung p{max-height:none!important}.lrung .hrs{position:static!important;width:auto!important;height:auto!important;clip:auto!important;white-space:normal!important}.ccstage{background:none!important}.ccstage .poster>div{grid-area:auto!important;color:#000!important}.ccstage .poster{display:block!important}.stamp{rotate:none!important}}
+
 </style>
 </head>
 <body>
@@ -489,6 +800,7 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
   <a class="btn red" href="https://discord.gg/xeBuTPSmEe" target="_blank" rel="noopener"><span><span class="nl">Join the </span>Discord<span class="vh"> (opens in a new tab)</span></span></a>
 </div></nav>
 
+<button type="button" class="sndb" id="sndb" aria-pressed="false" aria-label="Mute music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M3 9h4l5-4v14l-5-4H3z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span class="stip" id="sndt" aria-hidden="true">Mute music</span></button>
 <div class="lite" id="lite" aria-hidden="true"></div>
 <main id="top" tabindex="-1">
 <section id="cortex" class="scene" style="--len:min(420vh,4200px)" data-mode="prev">
@@ -531,23 +843,34 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
   <details id="maplist"><summary>All districts and open blocks as a list</summary><div class="scroll" tabindex="0" role="region" aria-label="Districts and blocks table"><table><thead><tr><th>Block</th><th>District</th><th>Kind</th><th>Name</th><th>Detail</th></tr></thead><tbody id="mtbl"></tbody></table></div><p class="note" id="mNote">Preview: sample blocks and figures. The live record starts empty and fills from the closed beta.</p></details>
 </div>
 
-<section class="chapter" id="loop"><div class="wrap">
-  <div class="head wipe"><h2 class="h-l">Jobs feed jobs.</h2>
-  <p class="lead">When few players are online the city posts the work nobody is doing. When players serve each other, the city steps back. Everything runs on one ledger.</p></div>
-  <div class="lg wipe" aria-hidden="true">
-    <div class="lside"><p class="llab">Crime branch</p><div class="lrow">
-      <div class="ln chc"><b>Crime pays in CHC</b><span>A hold-up, a crate run, a turf cut</span></div>
-      <div class="ln"><b>The desk</b><span>A fee, and extra heat</span></div>
-      <div class="ln pay down"><b>$</b><span>Joins the loop at Pay in $</span></div>
+<section class="chapter" id="loop">
+<div class="wrap"><div class="head wipe"><h2 class="h-l">Jobs feed jobs.</h2>
+  <p class="lead"><span class="ptag">Closed beta</span> When few players are online the city posts the work nobody is doing. When players serve each other, the city steps back. Everything runs on one ledger.</p></div></div>
+<div class="scene pscene" data-steps="7" style="--lD:min(440vh,4400px);--lP:min(360vh,3600px)">
+<div class="stage pstage lstage" role="group" aria-label="The loop, step by step">
+  <div class="pcaps" aria-hidden="true">
+    <p class="pc" data-s="0"><b>An order is posted.</b> The city posts more when few players are online.</p>
+    <p class="pc" data-s="1"><b>Two people meet</b> and hand the work over in person.</p>
+    <p class="pc" data-s="2"><b>The payer pays in $,</b> as a bank transfer.</p>
+    <p class="pc" data-s="3"><b>Taxes, fines and fees</b> flow back to the city, NCPD and Trauma Team.</p>
+    <p class="pc" data-s="4"><b>They fund pay</b> and post the next orders.</p>
+    <p class="pc" data-s="5"><b>Crime pays in CHC.</b> It becomes $ only at a desk, for a fee and extra heat.</p>
+    <p class="pc" data-s="6"><b>Everything runs</b> on one ledger.</p>
+  </div>
+  <div class="lg" aria-hidden="true">
+    <div class="lside" data-s="5"><p class="llab">Crime branch</p><div class="lrow">
+      <div class="ln chc" data-s="5" style="--d:.3s"><b>Crime pays in CHC</b><span>A store robbery, a fence, a crate run</span></div>
+      <div class="ln" data-s="5" style="--d:.42s"><b>The desk</b><span>A fee, and extra heat</span></div>
+      <div class="ln pay down" data-s="5" style="--d:.54s"><b>$</b><span>Joins the loop at Pay in $</span></div>
     </div></div>
     <div class="lmain"><p class="llab">The legal loop</p><div class="lrow">
-      <div class="ln"><b>Order</b><span>Posted by the city or a player</span></div>
-      <div class="ln"><b>Handoff</b><span>Two people, in person</span></div>
-      <div class="ln pay"><b>Pay in $</b><span>A bank transfer</span></div>
-      <div class="ln"><b>Taxes, fines and fees</b><span>Back into the city</span></div>
-      <div class="ln"><b>City, NCPD, Trauma Team</b><span>Fund their pay and the next work</span></div>
+      <div class="ln" data-s="0"><b>Order</b><span>Posted by the city or a player</span></div>
+      <div class="ln" data-s="1"><b>Handoff</b><span>Two people, in person</span></div>
+      <div class="ln pay" data-s="2"><b>Pay in $</b><span>A bank transfer</span></div>
+      <div class="ln" data-s="3"><b>Taxes, fines and fees</b><span>Back into the city</span></div>
+      <div class="ln" data-s="4"><b>City, NCPD, Trauma Team</b><span>Fund their pay and the next work</span></div>
     </div></div>
-    <div class="lback"><span>New orders</span></div>
+    <div class="lback" data-s="6"><i class="r"></i><i class="b"></i><i class="l"></i><span>New orders</span></div>
   </div>
   <ol class="loopalt">
     <li>An order is posted by the city or by a player. The city posts more when few players are online and less as players serve each other.</li>
@@ -557,21 +880,28 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
     <li>They fund pay and post the next orders.</li>
     <li>Crime branch: crime pays in CHC, which becomes $ only at a desk, for a fee and extra heat. That $ joins the loop at the payment step.</li>
   </ol>
-  <p class="chain"><b>One night:</b> a truck driver restocks ChromeClub, a bartender serves it, a DJ fills the room, a reporter files the story. Each job gives the next one work.</p>
-</div></section>
+</div></div>
+<div class="wrap"><p class="chain"><b>One night:</b> a truck driver restocks ChromeClub, a bartender serves it, a DJ fills the room, a reporter files the story. Each job gives the next one work.</p></div>
+</section>
 
 <section class="chapter grain" id="voice"><div class="wrap">
   <div class="head wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h2 class="h-l">NetNews on X is how CORTEX speaks.</h2>
-  <p class="lead"><span class="ptag">Planned</span> X is the social app on your in-game phone. NetNews, the city's main news channel, will post there the moment something happens, written live by Claude from real play. It will ship with the closed beta.</p></div>
-  <div class="xgrid">
-    <div class="xphone"><div class="xbar"><span>X · your in-game phone</span><span>Official account: NetNews</span></div><div id="news" aria-live="off"></div></div>
-    <ul class="xnotes">
-      <li><b>Staff write the first posts.</b> Anything Claude writes carries an AI wire mark.</li>
-      <li><b>Every post follows an event.</b> What you just saw on the map, the feed says a moment later.</li>
-      <li><b>Players post, reply and react</b> in the same feed. Posts are checked before they show.</li>
-      <li><b>The feed is never silent.</b> If the AI service is down, plain template posts keep it going.</li>
-    </ul>
+  <p class="lead"><span class="ptag">Planned</span> X is the city's social app. NetNews, the city's main news channel, will post there the moment something happens, written live by Claude from real play. X opens with the closed beta as a board in the game; reactions and the phone app come after the beta.</p></div>
+  
+</div>
+<div class="scene pscene" data-steps="5" style="--lD:min(340vh,3400px);--lP:min(280vh,2800px)">
+<div class="stage pstage xstage" role="group" aria-label="NetNews on X, post by post">
+  <div class="xphone"><div class="xbar"><span><span class="stag">SAMPLE</span> X · in the city</span><span>Official account: NetNews</span></div><div class="xwin"><div id="news" aria-live="off"></div></div>
+    <div class="xchip samp" aria-hidden="true"><div class="xmap"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i><i data-s="4"></i></div><p class="xlab"><span data-s="0">Seen on the map: the read</span><span data-s="1">Seen on the map: heat</span><span data-s="2">Seen on the map: turf</span><span data-s="3">From the desk</span><span data-s="4">Club night</span></p></div>
   </div>
+  <ul class="xnotes">
+    <li class="pc" data-s="0"><b>Staff write the first posts.</b> Anything Claude writes carries an AI wire mark.</li>
+    <li class="pc" data-s="1-2"><b>Every post follows an event.</b> What you just saw on the map, the feed says a moment later.</li>
+    <li class="pc" data-s="3"><b>Players post and reply</b> in the same feed; reactions come after the beta. Posts are checked before they show.</li>
+    <li class="pc" data-s="4"><b>The feed is never silent.</b> If the AI service is down, plain template posts keep it going.</li>
+  </ul>
+</div></div>
+<div class="wrap">
   <div class="cnt">
   <div class="head wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h3 class="h-m">What CORTEX counted</h3>
   <p class="lead"><span class="ptag">Planned</span> The server will count each day from the game itself, not typed by staff. Hover a day for its numbers. <span class="ptag">After opening</span> AI characters who talk back (fixers, bartenders) come about a month after the public opening.</p></div>
@@ -588,52 +918,88 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
   </div>
 </div></section>
 
-<section class="chapter" id="ladder"><div class="wrap">
-  <div class="head wipe"><h2 class="h-l">Get paid, then get power.</h2>
-  <p class="lead">Progress is income and influence: a business, a share of a turf, a name that fixers trust. Homes and cars show how you are doing. They are not the point.</p></div>
-  <ol class="climb wipe">
-    <li class="lrung"><b>1</b><div><h3>First paid task</h3><p>A delivery to a person, where one is online.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 15 minutes</p></li>
-    <li class="lrung"><b>2</b><div><h3>Steady pay</h3><p>Enough to live on, and the hours that earn a SIN.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 3 hours</p></li>
-    <li class="lrung"><b>3</b><div><h3>First car</h3><p>A sign of how you are doing, not the next goal.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 10 hours</p></li>
-    <li class="lrung"><b>4</b><div><h3>First business</h3><p>A stall or a shop of your own, and people who work for you.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> 12 to 18 hours</p></li>
-    <li class="lrung"><b>5</b><div><h3>First turf share</h3><p>Your gang earns from its turf, so wrecking turf cuts your own income.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> 40 to 60 hours</p></li>
-  </ol>
+<section class="chapter" id="ladder">
+<div class="wrap"><div class="head wipe"><h2 class="h-l">Get paid, then get power.</h2>
+  <p class="lead">Progress is income and influence: a business, a share of a turf, a name that fixers trust. Homes and cars show how you are doing. They are not the point.</p></div></div>
+<div class="scene pscene" data-steps="5" style="--lD:min(340vh,3400px);--lP:min(280vh,2800px)">
+<div class="stage pstage ladstage" role="group" aria-label="The climb, rung by rung">
+  <div class="odo samp" aria-hidden="true"><p class="odol"><span class="stag">SAMPLE</span> Hours to get there</p><div class="odow"><div class="odoc">
+    <span class="ov"><b>15</b><em>minutes, about</em></span>
+    <span class="ov"><b>3</b><em>hours, about</em></span>
+    <span class="ov"><b>10</b><em>hours, about</em></span>
+    <span class="ov"><b>12<small>to</small>18</b><em>hours</em></span>
+    <span class="ov"><b>40<small>to</small>60</b><em>hours</em></span>
+  </div></div></div>
+  <div class="climbbox"><i class="you" aria-hidden="true"></i>
+  <ol class="climb">
+    <li class="lrung" data-s="0"><b>1</b><div><h3>First paid task</h3><p>A delivery to a person, where one is online.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 15 minutes</p></li>
+    <li class="lrung" data-s="1"><b>2</b><div><h3>Steady pay</h3><p>Enough to live on, and the hours that earn a SIN.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 3 hours</p></li>
+    <li class="lrung" data-s="2"><b>3</b><div><h3>First car</h3><p>A sign of how you are doing, not the next goal.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 10 hours</p></li>
+    <li class="lrung" data-s="3"><b>4</b><div><h3>First business</h3><p>A stall or a shop of your own, and people who work for you.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> 12 to 18 hours</p></li>
+    <li class="lrung" data-s="4"><b>5</b><div><h3>First turf share</h3><p>Your gang earns from its turf, so wrecking turf cuts your own income.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> 40 to 60 hours</p></li>
+  </ol></div>
+</div></div>
+<div class="wrap">
   <p class="note samp"><span class="stag">SAMPLE</span> Hours are first-pass anchors and will be tuned in the closed beta.</p>
   <p class="note"><span class="ptag">Closed beta</span> A private Goals menu will show three lines for your character: tonight, this week, this month. There is no public profile and no leaderboard.</p>
 </div></section>
 
-<section class="chapter grain" id="money"><div class="wrap">
-  <div class="head wipe"><h2 class="h-l">Bank dollars, and CHC.</h2>
-  <p class="lead">There is no cash in 2077. Every legal payment is a bank transfer in $. CHC is a crypto that runs outside the banks, and crime pays in it. To spend CHC on legal things you turn it into $ at a desk, for a fee and extra heat.</p></div>
-  <div class="ledger wipe">
-    <div class="lbank"><h3>Bank $</h3><p class="lsub">Legal money</p><ul><li>Pays wages, rent, taxes and fines</li><li>Buys every legal thing: cars, homes, food, chrome</li><li>Moves as a bank transfer, with no cash anywhere</li></ul></div>
-    <div class="ldesk"><h3>The desk</h3><p class="lsub">Where CHC becomes $</p><ul><li><span class="ptag">Planned</span> The Dogtown exchange opens first, with the ChromeClub cage after it</li><li>Takes a fee</li><li>Adds heat to the district</li><li>Has daily caps per person</li></ul>
+<section class="chapter grain" id="money">
+<div class="wrap"><div class="head wipe"><h2 class="h-l">Bank dollars, and CHC.</h2>
+  <p class="lead"><span class="ptag">Closed beta</span> There is no cash in 2077. Every legal payment is a bank transfer in $. CHC is a crypto that runs outside the banks, and crime pays in it. To spend CHC on legal things you turn it into $ at a desk, for a fee and extra heat.</p></div></div>
+<div class="scene pscene" data-steps="3" style="--lD:min(280vh,2800px);--lP:min(240vh,2400px)">
+<div class="stage pstage mstage" role="group" aria-label="Two kinds of money, and the desk between them">
+  <div class="pcaps" aria-hidden="true">
+    <p class="pc" data-s="0"><b>Legal money is bank $.</b> No cash anywhere in 2077.</p>
+    <p class="pc" data-s="1"><b>Crime pays in CHC,</b> a crypto outside the banks.</p>
+    <p class="pc" data-s="2"><b>The desk turns CHC into $,</b> for a fee and extra heat.</p>
+  </div>
+  <div class="ledger">
+    <div class="lbank" data-s="0-2"><h3>Bank $</h3><p class="lsub">Legal money</p><ul><li>Pays wages, rent, taxes and fines</li><li>Buys every legal thing: cars, homes, food, chrome</li><li>Moves as a bank transfer, with no cash anywhere</li></ul></div>
+    <div class="ldesk" data-s="2"><h3>The desk</h3><p class="lsub">Where CHC becomes $</p><ul><li><span class="ptag">Planned</span> The Dogtown exchange opens first, with the ChromeClub cage after it</li><li>Takes a fee</li><li>Adds heat to the district</li><li>Has daily caps per person</li></ul>
       <div class="calc samp"><span class="stag">SAMPLE</span> <label for="chcIn">Turn <b id="chcN">500</b> CHC into $</label><input type="range" id="chcIn" min="100" max="2000" step="100" value="500"><p id="chcOut" aria-live="polite"></p><p class="note">Sample rate and fee. Both are tuned in the closed beta.</p></div></div>
-    <div class="lchc"><h3>CHC</h3><p class="lsub">A crypto outside the banks</p><ul><li>Crime pays in it</li><li>Buys black-market goods, gang supply and fixer services in Dogtown</li><li>Cannot buy a car, a home or food</li></ul></div>
+    <div class="lchc" data-s="1-2"><h3>CHC</h3><p class="lsub">A crypto outside the banks</p><ul><li>Crime pays in it</li><li>Buys black-market goods, gang supply and fixer services in Dogtown</li><li>Cannot buy a car, a home or food</li></ul></div>
   </div>
-</div></section>
+</div></div>
+</section>
 
-<section class="chapter grain" id="chromeclub"><div class="wrap">
-  <div class="head wipe"><h2 class="h-l">ChromeClub, Dogtown's nightclub and casino.</h2>
-  <p class="lead">One venue in Dogtown's Golden Pacific. Bartenders, DJs and bouncers are players. Club nights bring NCPD, medics, criminals and reporters into one room. Barghest takes a cut.</p></div>
-  <div class="poster wipe">
-    <div class="pclub"><p class="ptag">Closed beta</p><h3>Club night</h3><p>Players run the bar, the booth and the door. CORTEX picks the night up and NetNews posts it on X.</p></div>
-    <div class="pcasino"><p class="ptag">Planned</p><h3>The casino</h3><p>Simple card and dice games, every result decided on the server. Play money only: you cannot buy $ or CHC with real money.</p></div>
-    <div class="pcage"><p class="ptag">Planned</p><h3>The cage</h3><p>Criminals will be able to turn CHC into $ at the cage, for a fee. The police know it.</p></div>
+<section class="chapter grain" id="chromeclub">
+<div class="wrap"><div class="head wipe"><h2 class="h-l">ChromeClub, Dogtown's nightclub and casino.</h2>
+  <p class="lead"><span class="ptag">Closed beta</span> One venue in Dogtown's Golden Pacific. Bartenders, DJs and bouncers are players. Club nights bring NCPD, medics, criminals and reporters into one room. Barghest takes a cut.</p></div></div>
+<div class="scene pscene" data-steps="3" style="--lD:min(260vh,2600px);--lP:min(220vh,2200px)">
+<div class="stage pstage ccstage" role="group" aria-label="ChromeClub, one room at a time">
+  <div class="clight" aria-hidden="true"><i class="cl1" data-s="1-9"></i><i class="cl2" data-s="2-9"></i><div class="cbars" data-s="2"><i class="cb"></i><i class="cb"></i><i class="cb"></i><i class="cb"></i><i class="cb"></i><i class="cb"></i><i class="cb"></i></div></div>
+  <div class="poster">
+    <div class="pclub" data-s="0"><p class="ptag">Closed beta</p><h3>Club night</h3><p>Players run the bar, the booth and the door. CORTEX picks the night up and NetNews posts it on X.</p>
+      <p class="cast" aria-hidden="true"><span>Bartenders</span><span>DJs</span><span>Bouncers</span><span>NCPD</span><span>Medics</span><span>Criminals</span><span>Reporters</span></p></div>
+    <div class="pcasino" data-s="1"><p class="ptag">During the beta</p><h3>The casino</h3><p>Simple dice and card games, dice first, every result decided on the server. <span class="stamp">Play money only: you cannot buy $ or CHC with real money.</span></p>
+      <p class="dice" aria-hidden="true"><i class="d5"></i><i class="d2"></i><i class="card">A</i></p></div>
+    <div class="pcage" data-s="2"><p class="ptag">Planned</p><h3>The cage</h3><p>Criminals will be able to turn CHC into $ at the cage, for a fee. The police know it.</p>
+      <p class="swap" aria-hidden="true"><b>CHC</b><i>&rarr;</i><b>$</b><span>for a fee</span></p></div>
   </div>
-</div></section>
+  <button type="button" class="stap" id="stap" hidden><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Tap for sound</button>
+</div></div>
+</section>
 
 <section class="chapter grain" id="city"><div class="wrap">
   <div class="head wipe"><h2 class="h-l">Dogtown, and the legal city.</h2></div>
-  <div class="viewer">
+  <div class="viewer wipe">
     <div class="vpills" id="vpills" role="tablist" aria-label="Districts"></div>
     <div class="vpanel" id="vpanel" role="tabpanel" tabindex="0"></div>
   </div>
 </div></section>
 
-<section class="chapter grain" id="chrome"><div class="wrap">
-  <div class="head wipe"><h2 class="h-l">Implants will cost you.</h2>
-  <p class="lead"><span class="ptag">Planned</span> Cyberware will change how your character plays. Each implant will cost humanity, and push too far and cyberpsychosis will become a city event, with MaxTac on the way. Ripperdocs will be players. Which implants are in at launch depends on testing that is still to come. Try a build.</p></div>
+<section class="chapter grain" id="chrome">
+<div class="wrap"><div class="head wipe"><h2 class="h-l">Implants will cost you.</h2>
+  <p class="lead"><span class="ptag">Planned</span> Cyberware will change how your character plays. Each implant will cost humanity, and push too far and cyberpsychosis will become a city event, with MaxTac on the way. Ripperdocs will be players. Which implants are in at launch depends on testing that is still to come. Try a build.</p></div></div>
+<div class="scene pscene" data-steps="4" style="--lD:min(320vh,3200px);--lP:min(260vh,2600px)">
+<div class="stage pstage istage" role="group" aria-label="A build, implant by implant">
+  <div class="pcaps" aria-hidden="true">
+    <p class="pc" data-s="0"><b>Every implant costs humanity.</b></p>
+    <p class="pc" data-s="1"><b>Kiroshi optics</b> cost 8 of 100.</p>
+    <p class="pc" data-s="2"><b>Blades and a Sandevistan</b> get heavy.</p>
+    <p class="pc" data-s="3"><b>Push too far</b> and MaxTac comes.</p>
+  </div>
   <div class="chrome">
     <svg id="body" viewBox="0 0 300 520" role="img" aria-label="Line drawing of a body with the chosen implants marked"></svg>
     <div>
@@ -641,10 +1007,11 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
       <div class="meter" role="meter" aria-label="Humanity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="humm" style="width:100%"></i></div>
       <p id="humt" aria-live="polite" style="margin-top:10px"></p>
       <div class="imp" id="imps"></div>
-      <p class="note">Illustrative costs; the real ones are tuned in the closed beta.</p>
     </div>
   </div>
-</div></section>
+</div></div>
+<div class="wrap"><p class="note">Illustrative costs; the real ones are tuned in the closed beta.</p></div>
+</section>
 
 <section class="chapter paper" id="market"><div class="wrap">
   <div class="head wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h2 class="h-l">The Chrome Exchange opens a month after the public opening.</h2>
@@ -683,26 +1050,34 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
   </div>
   <div class="wrap">
     <div class="legend homecap"><span><span class="sw s-own"></span>Owned</span><span><span class="sw s-lease"></span>Leased</span><span><span class="sw s-vac"></span>Vacant</span><span><span class="sw s-reno"></span>Renovation</span></div>
-    <div class="homefacts"><p><span class="ptag">After opening</span> Planned: 150 starter rooms, 60 megabuilding apartments, 24 Glen apartments, 12 corporate apartments and 4 penthouses. The tower above is a model, and the Glen, corporate and penthouse tiers come about a month after the public opening.</p><p><span class="ptag">After opening</span> <span class="ptag">Planned</span> Planned first-pass price, tuned in the closed beta: about $2,000 per 30 days to rent or $60,000 to buy, at a kiosk, with a valet who parks for you.</p><p>If rent goes unpaid for 3 weeks, the home will lock and your things will move to storage for a small weekly fee. Eight weeks after that the home returns to the pool. Nothing you own is deleted, and paying the debt unlocks a locked home.</p></div>
+    <div class="homefacts"><p><span class="ptag">After opening</span> Planned: 150 starter rooms, 60 megabuilding apartments, 24 Glen apartments, 12 corporate apartments and 4 penthouses. The tower above is a model, and the Glen, corporate and penthouse tiers come about a month after the public opening.</p><p><span class="ptag">After opening</span> <span class="ptag">Planned</span> Garage bays. Planned first-pass price, tuned in the closed beta: about $2,000 per 30 days to rent or $60,000 to buy, at a kiosk, with a valet who parks for you.</p><p>If rent goes unpaid for 3 weeks, the home will lock and your things will move to storage for a small weekly fee. Eight weeks after that the home returns to the pool. Nothing you own is deleted, and paying the debt unlocks a locked home.</p></div>
     <details id="homelist"><summary>All homes and bays as a list</summary><div class="scroll" tabindex="0" role="region" aria-label="Homes and bays table"><table><thead><tr><th>Unit</th><th>Kind</th><th>Status</th><th>Resident</th><th>Since</th></tr></thead><tbody id="tbl"></tbody></table></div><p class="note">Residents appear by their character's name only when the player opts in.</p><p class="note" id="sampleNote">Preview: sample residents. The live record starts empty and fills from the closed beta.</p></details>
   </div>
 </section>
 
-<section class="slab" id="numbers"><div class="wrap">
-  <h2 class="h-l">Held to account, in numbers.</h2>
+<section class="slab" id="numbers">
+<div class="wrap"><h2 class="h-l">Held to account, in numbers.</h2></div>
+<div class="scene pscene" data-steps="3" style="--lD:min(240vh,2400px);--lP:min(220vh,2200px)">
+<div class="stage pstage nstage" role="group" aria-label="The numbers, two at a time">
+  <div class="pcaps" aria-hidden="true">
+    <p class="pc" data-s="0"><b>How the city opens.</b></p>
+    <p class="pc" data-s="1"><b>How fast staff decide.</b></p>
+    <p class="pc" data-s="2"><b>Homes planned,</b> and what money can't buy.</p>
+  </div>
   <div class="nums" id="nums"></div>
-  <p class="note" id="numsNote"></p>
-</div></section>
+</div></div>
+<div class="wrap"><p class="note" id="numsNote"></p></div>
+</section>
 
 <section class="chapter grain" id="join"><div class="wrap">
   <div class="head wipe"><h2 class="h-l">Join the Discord now.</h2>
   <p class="lead">No application to play when we open. Not open yet: the closed beta comes first, then public opening. Entry will be open through the Visitor tier. You will need Cyberpunk 2077 with Phantom Liberty and the free OPEN//77 launcher. You arrive as a Visitor with no SIN yet; a short form after your first few hours makes you a Citizen.</p>
   <p style="margin-top:18px"><a class="btn red" href="https://discord.gg/xeBuTPSmEe" target="_blank" rel="noopener">Join the Discord<span class="vh"> (opens in a new tab)</span></a> <span class="mute">Opens our Discord.</span></p></div>
-  <div class="steps" id="steps"><div class="st"><b>1</b><h3>Find us in OPEN//77</h3><p class="mute">At public opening, search Chromehaze in the OPEN//77 server browser.</p><div class="chk">Planned: ping published on the status page</div></div><div class="st"><b>2</b><h3>Sign in and read the rules</h3><p class="mute">Discord sign-in and a two-minute rules quiz.</p><div class="chk">Planned: the quiz comes before you arrive</div></div><div class="st"><b>3</b><h3>Arrive as a Visitor</h3><p class="mute">In Heywood, with legal work, a capsule to rent and the controls on screen. No crimes, gangs or property yet.</p><div class="chk">No SIN needed to start</div></div><div class="st"><b>4</b><h3>Get your SIN</h3><p class="mute">After about 3 hours played with no upheld reports, you will fill in a short form (a name and three lines of backstory) and become a Citizen. Most forms are approved automatically; staff review flagged ones within 24 hours.</p><div class="chk">Planned: the rest of the city opens</div></div></div>
-  <div class="jsub"><h3 class="h-s">Before you download</h3><dl class="qa"><div><dt>Which computers work?</dt><dd>OPEN//77 currently supports Windows only. You need a Windows PC. Mac, Linux and the Steam Deck are not supported, and cloud PCs are not either: GeForce NOW cannot run the OPEN//77 launcher, and no other cloud PC has been tested.</dd></div><div><dt>Which game do I need?</dt><dd>Cyberpunk 2077 with the Phantom Liberty expansion, on the current patch. Every player needs it, not just those who visit Dogtown.</dd></div><div><dt>What does it cost?</dt><dd>Nothing. The OPEN//77 launcher is free and entry is free.</dd></div><div><dt>What about mods?</dt><dd>The server mods download for you. Your own mods may need turning off.</dd></div><div><dt>Do I need a mic?</dt><dd>Yes. This is voice roleplay, so you need a working mic.</dd></div><div><dt>How old do I have to be?</dt><dd>18+. You confirm it when you sign in.</dd></div></dl></div>
-  <div class="jsub"><h3 class="h-s">What a Visitor can do</h3><div class="vis"><div><h4>Visitors can</h4><ul><li>Legal civilian jobs (delivery, cab, bar and food work)</li><li>Rent a capsule and ride the Delamain cabs</li><li><span class="ptag">After opening</span> Talk to AI fixers and bartenders</li><li>Be a customer, witness or victim in other players' scenes</li></ul></div><div><h4>Visitors cannot</h4><ul><li>Start crimes or draw weapons on players</li><li>Join a gang</li><li>Buy property or vehicles</li><li><span class="ptag">After opening</span> Trade on the Chrome Exchange (CHX), a Citizen status feature</li></ul></div></div></div>
-  <div class="jsub"><h3 class="h-s">Rules in brief</h3><ul class="rules"><li>You respawn through Trauma Team or the hospital, with a bill.</li><li>Permanent death only with your consent or by a staff-approved application.</li><li>No canon characters.</li><li>18+, and serious roleplay.</li></ul></div>
-    <div class="jsub"><h3 class="h-m">Choose your path.</h3><div class="roles" id="paths"><div class="role"><h4>NCPD</h4><p>Patrol, dispatch, arrests, fines and jail. MaxTac is a unit inside it.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Trauma Team</h4><p>Answer the calls; subscriptions buy a faster response.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Barghest</h4><p>The militia that holds Dogtown.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Gang leaders</h4><p>Lead the Voodoo Boys or the Animals and recruit your crew.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Fixers and ripperdocs</h4><p>Route the gig money and install the chrome.</p><p class="gate"><span class="tag">Citizens: short form and rules quiz · within 24 h</span></p></div><div class="role"><h4>Citizens</h4><p>Drivers, mechanics, bartenders, reporters, corpos, racers, runners, gang members, owners of cars and homes.</p><p class="gate"><span class="tag">Short character form after about 3 hours with no upheld reports · within 24 h</span></p></div><div class="role"><h4>Visitors</h4><p>Legal civilian work, a rented capsule and the cabs while you find your feet. No crimes, gangs or property.</p><p class="gate"><span class="tag">Open on joining</span></p></div></div></div>
+  <div class="steps wipe" id="steps"><div class="st"><b>1</b><h3>Find us in OPEN//77</h3><p class="mute">At public opening, search Chromehaze in the OPEN//77 server browser.</p><div class="chk">Planned: ping published on the status page</div></div><div class="st"><b>2</b><h3>Sign in and read the rules</h3><p class="mute">Discord sign-in and a two-minute rules quiz.</p><div class="chk">Planned: the quiz comes before you arrive</div></div><div class="st"><b>3</b><h3>Arrive as a Visitor</h3><p class="mute">In Heywood, with legal work, a capsule to rent and the controls on screen. No crimes, gangs or property yet.</p><div class="chk">No SIN needed to start</div></div><div class="st"><b>4</b><h3>Get your SIN</h3><p class="mute">After about 3 hours played with no upheld reports, you will fill in a short form (a name and three lines of backstory) and become a Citizen. Most forms are approved automatically; staff review flagged ones within 24 hours.</p><div class="chk">Planned: the rest of the city opens</div></div></div>
+  <div class="jsub wipe"><h3 class="h-s">Before you download</h3><dl class="qa"><div><dt>Which computers work?</dt><dd>We test on Windows PCs. OPEN//77 also has a Linux launcher and has fixed problems on the Steam Deck (Proton), but we have not tested Linux or the Steam Deck yet, so we cannot promise they work. Mac is not supported, and cloud PCs are not either: GeForce NOW cannot run the OPEN//77 launcher, and no other cloud PC has been tested.</dd></div><div><dt>Which game do I need?</dt><dd>Cyberpunk 2077 with the Phantom Liberty expansion, on the current patch. Every player needs it, not just those who visit Dogtown.</dd></div><div><dt>What does it cost?</dt><dd>Nothing. The OPEN//77 launcher is free and entry is free.</dd></div><div><dt>What about mods?</dt><dd>The server mods download for you. Your own mods may need turning off.</dd></div><div><dt>Do I need a mic?</dt><dd>Yes. This is voice roleplay, so you need a working mic.</dd></div><div><dt>How old do I have to be?</dt><dd>18+. You confirm it when you sign in.</dd></div></dl></div>
+  <div class="jsub wipe"><h3 class="h-s">What a Visitor can do</h3><div class="vis"><div><h4>Visitors can</h4><ul><li>Legal civilian jobs (delivery, cab, bar and food work)</li><li>Rent a capsule and ride the Delamain cabs</li><li><span class="ptag">After opening</span> Talk to AI fixers and bartenders</li><li>Be a customer, witness or victim in other players' scenes</li></ul></div><div><h4>Visitors cannot</h4><ul><li>Start crimes or draw weapons on players</li><li>Join a gang</li><li>Buy property or vehicles</li><li><span class="ptag">After opening</span> Trade on the Chrome Exchange (CHX), a Citizen status feature</li></ul></div></div></div>
+  <div class="jsub wipe"><h3 class="h-s">Rules in brief</h3><ul class="rules"><li>You respawn through Trauma Team or the hospital, with a bill.</li><li>Permanent death only with your consent or by a staff-approved application.</li><li>No canon characters.</li><li>18+, and serious roleplay.</li></ul></div>
+    <div class="jsub wipe"><h3 class="h-m">Choose your path.</h3><div class="roles" id="paths"><div class="role"><h4>NCPD</h4><p>Patrol, dispatch, arrests, fines and jail. MaxTac is a unit inside it.</p><p class="gate"><span class="tag">Citizens: application and voice interview · target 72 h</span></p></div><div class="role"><h4>Trauma Team</h4><p>Answer the calls; subscriptions buy a faster response.</p><p class="gate"><span class="tag">Citizens: application and voice interview · target 72 h</span></p></div><div class="role"><h4>Barghest</h4><p>The militia that holds Dogtown.</p><p class="gate"><span class="tag">Citizens: application and voice interview · target 72 h</span></p></div><div class="role"><h4>Gang leaders</h4><p>Lead the Voodoo Boys or the Animals and recruit your crew.</p><p class="gate"><span class="tag">Citizens: application and voice interview · target 72 h</span></p></div><div class="role"><h4>Fixers and ripperdocs</h4><p>Route the gig money and install the chrome.</p><p class="gate"><span class="tag">Citizens: short form and rules quiz · target 24 h</span></p></div><div class="role"><h4>Citizens</h4><p>Drivers, mechanics, bartenders, reporters, racers, runners, gang members, owners of cars and homes.</p><p class="gate"><span class="tag">Short character form after about 3 hours with no upheld reports · target 24 h</span></p></div><div class="role"><h4>Visitors</h4><p>Legal civilian work, a rented capsule and the cabs while you find your feet. No crimes, gangs or property.</p><p class="gate"><span class="tag">Open on joining</span></p></div></div></div>
   <div class="two">
     <div><details><summary>Coming from another server?</summary><div class="coming" id="coming"><div><h4>Bring your experience</h4><p>Keep your character's name and story. For a whitelisted role, add a clip or a character sheet; it is read with your application.</p></div><div><h4>East Coast ping, published</h4><p>Planned: measured from New York, Washington and Boston and shown on the status page, not claimed.</p></div><div><h4>Decisions on a clock</h4><p>Every decision has a written reason and the time it took. Nothing arrives only as a DM.</p></div><div><h4>Come to a flagship night</h4><p>A numbered weekly event on a fixed night, so you can see the city before you move in.</p></div></div></details></div>
     <div><h3 class="h-s">Your application, in the open.</h3>
@@ -734,6 +1109,31 @@ html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
 </main>
 <div class="tip" id="tip"></div>
 <p id="sr" class="vh" aria-live="polite" aria-atomic="true"></p>
+<template id="entryT">
+<div class="ewall" id="ewall" role="dialog" aria-modal="true" aria-labelledby="ewH" aria-describedby="ewD">
+  <div class="gbox">
+    <p class="gmark" aria-hidden="true"><b>CH</b>Chromehaze</p>
+    <h2 id="ewH">Adults only.</h2>
+    <p class="gsub" id="ewD">Chromehaze is a serious-roleplay city for players 18 and over. This site plays music.</p>
+    <div class="grow">
+      <button type="button" class="btn red gnext" id="ewNext">Next</button>
+      <label class="gsnd"><input type="checkbox" id="ewSnd" checked>Play music</label>
+    </div>
+    <p class="gfine">By clicking Next you confirm you are 18 or older. <a href="legal.html#terms">Terms</a> · <a href="legal.html#privacy">Privacy</a></p>
+    <button type="button" class="gsnd gleave" id="ewLeave">I am under 18</button>
+  </div>
+</div>
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="CORTEX is starting">
+  <i class="bscan"></i><i class="bnoise"></i><i class="bband"></i><i class="bseam"></i>
+  <div class="bcore" aria-hidden="true">
+    <p class="bhex" id="bhex"></p>
+    <p class="bword" data-t="CORTEX">CORTEX</p>
+    <div class="bbar"><i id="bq"></i></div>
+    <ol class="blog" id="blog"><li>Linking to the city grid</li><li>Reading district heat</li><li>Syncing the NetNews wire</li><li>Opening the CHC ledger</li><li>Night shift at ChromeClub</li><li>Welcome to Chromehaze</li></ol>
+  </div>
+  <button type="button" class="bskip" id="bskip">Skip</button>
+</div>
+</template>
 
 <footer class="foot">
   <div class="wrap fgrid">
@@ -760,7 +1160,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let mode='prev';
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const mq=matchMedia('(prefers-reduced-motion: reduce)'),sh=matchMedia('(max-height:520px)');let RM=mq.matches||sh.matches;
-let sceneFrame=()=>{},mapCardOn=false;
+let sceneFrame=()=>{},remeasure=()=>{},mapCardOn=false;
+/* pinned scenes (.pscene): items carry data-s="a-b" (the steps they are in); the scroll handler only turns progress into a step */
+const PS=[...document.querySelectorAll('.pscene')].map(el=>({el,st:el.firstElementChild,n:+el.dataset.steps,top:0,run:0,cur:-9,it:[],fn:null}));
+const psRefresh=()=>{PS.forEach(o=>{o.it=[...o.st.querySelectorAll('[data-s]')].map(e=>{const[a,b=a]=e.dataset.s.split('-').map(Number);return{e,a,b}});o.cur=-9})};psRefresh();
 {const ws=[...document.querySelectorAll('.wipe')];if(!('IntersectionObserver' in window))ws.forEach(w=>w.classList.add('in'));else{const wo=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(k++*60)+'ms';e.target.classList.add('in');wo.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0});ws.forEach(w=>wo.observe(w));setTimeout(()=>ws.forEach(w=>w.classList.add('in')),4000)}}
 const root=document.documentElement;root.classList.toggle('rm',RM);
 {const mn=$('#lite'),tick=()=>{const w=$('#wtime');if(w)w.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())+' ET'};tick();setInterval(tick,30000);
@@ -773,6 +1176,107 @@ const say=el=>{$('#sr').textContent=el.innerText.replace(/\s+/g,' ').trim()};
 const toVB=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:-1e4,y:-1e4}};
 const snap=(svg,e,items,cen,px=22)=>{const p=toVB(svg,e),r=svg.getBoundingClientRect(),k=svg.viewBox.baseVal.width/Math.max(1,r.width);let best=-1,bd=(px*k)**2;items.forEach((it,i)=>{const c=cen(it);if(!c)return;const d=(c[0]-p.x)**2+(c[1]-p.y)**2;if(d<bd){bd=d;best=i}});return best};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+/* sound */
+/* the 18+ door, the CORTEX boot on the drop, the club heard by distance and the lights on its bass: one Web Audio graph, timed on its own clock.
+   sndMix(p) takes ChromeClub's closeness (0 far, 1 inside) from sceneFrame and reads no layout */
+const sndMix=(()=>{
+const AC=window.AudioContext||window.webkitAudioContext,OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,ok=!!(AC&&OAC&&window.fetch);
+const sb=$('#sndb'),st=$('#sndt'),tap=$('#stap'),stage=$('.ccstage'),FLOOR=.15,LOW=600,HIGH=20000,MUF=420,B=8;
+const get=(s,k)=>{try{return window[s].getItem(k)}catch(e){return null}},put=(s,k,v)=>{try{window[s].setItem(k,v)}catch(e){}};
+let ctx=null,master,filt,an,bins,list=null,bufs={},cur=null,ti=0,on=false,muted=get('localStorage','chs-mute')==='1',near=0,lastP=-1,armed=true,visits=0,booting=false,hold=0,raf=0,lv=-1,avg=0;
+const graph=()=>{
+  if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;filt=ctx.createBiquadFilter();filt.type='lowpass';filt.frequency.value=LOW;an=ctx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.55;bins=new Uint8Array(an.frequencyBinCount);master.connect(filt);filt.connect(an);an.connect(ctx.destination)}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  const r=ctx.resume();if(r&&r.catch)r.catch(()=>{});
+};
+const tracks=()=>list||(list=fetch('audio/tracks.json').then(r=>r.ok?r.json():[]).catch(()=>[]));
+const load=i=>bufs[i]||(bufs[i]=tracks().then(T=>{const t=T[i];if(!t)throw new Error('no track');return fetch(t.src).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(a=>new OAC(2,44100,44100).decodeAudioData(a)).then(b=>({t,b}))}).catch(e=>{delete bufs[i];throw e}));
+const play=(x,at,off)=>{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=x.b;s.loop=true;s.loopStart=x.t.loopStart;s.loopEnd=x.t.loopEnd;s.connect(g);g.connect(master);s.start(at,off);root.style.setProperty('--bt',(60/x.t.bpm).toFixed(5)+'s');return{s,g,x,t0:at,o:off}};
+const burst=()=>{stage.classList.add('drop');setTimeout(()=>stage.classList.remove('drop'),950)};
+const setLv=v=>{if(v===lv)return;lv=v;stage.style.setProperty('--lv',v);sb.style.setProperty('--lv',v)};
+const tick=()=>{
+  raf=0;if(!on||muted||RM){setLv(0);return}
+  an.getByteFrequencyData(bins);const e=(bins[0]+bins[1]+bins[2])/765,d=e-avg;avg+=d*.08;setLv(Math.round(clamp(d/.09)*20)/20);
+  if(cur){const L=cur.x.t.loopEnd-cur.x.t.loopStart,k=Math.floor((cur.o+ctx.currentTime-cur.t0-cur.x.t.loopStart)/L);if(k!==cur.k){if(cur.k!==undefined&&k>cur.k&&near>.5)burst();cur.k=k}}
+  raf=requestAnimationFrame(tick);
+};
+const lights=()=>{if(!raf&&on&&!muted&&!RM)raf=requestAnimationFrame(tick)};
+const ui=()=>{const live=on&&!muted;sb.hidden=!ok;sb.setAttribute('aria-pressed',live?'false':'true');sb.classList.toggle('play',live);st.textContent=live?'Mute music':'Play music';tap.hidden=!ok||live;stage.classList.toggle('live',live&&!RM);lights()};
+const mix=(p,tau)=>{if(!ctx||!on||booting||ctx.currentTime<hold)return;const n=ctx.currentTime;master.gain.setTargetAtTime(muted?0:FLOOR+(1-FLOOR)*Math.pow(p,1.5),n,tau);filt.frequency.setTargetAtTime(LOW*Math.pow(HIGH/LOW,p),n,tau)};
+const next=()=>tracks().then(T=>{if(T.length<2)return;const j=(ti+1)%T.length;return load(j).then(x=>{if(!on||!cur)return;const n=ctx.currentTime,o=cur;cur=play(x,n,x.t.loopStart);ti=j;cur.g.gain.setValueAtTime(0,n);cur.g.gain.linearRampToValueAtTime(1,n+1.5);o.g.gain.setValueAtTime(1,n);o.g.gain.linearRampToValueAtTime(0,n+1.5);o.s.stop(n+1.6)})}).catch(()=>{});
+const start=()=>{
+  if(!ok)return;graph();muted=false;put('localStorage','chs-mute','0');
+  if(on){mix(near,.15);ui();return}
+  on=true;ui();
+  load(ti).then(x=>{if(!on||cur)return;const n=ctx.currentTime;master.gain.setValueAtTime(0,n);cur=play(x,n,x.t.loopStart);mix(near,.5)}).catch(()=>{on=false;ui()});
+};
+const mute=()=>{muted=true;put('localStorage','chs-mute','1');if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,.06);setTimeout(()=>{if(muted&&!booting&&ctx.state==='running')ctx.suspend()},500)}ui()};
+sb.addEventListener('click',()=>on&&!muted?mute():start());
+tap.addEventListener('click',start);
+const boot=(el,page,want)=>{
+  booting=true;
+  const lines=[...el.querySelectorAll('#blog li')],q=el.querySelector('#bq'),hx=el.querySelector('#bhex');
+  let x=null,audio=false,base=0,beat=.3,done=false,last=-1,to=0;
+  const now=()=>audio?ctx.currentTime-(ctx.outputLatency||ctx.baseLatency||0)-base:(performance.now()-base)/1000;
+  const hex=()=>{let s='';for(let i=0;i<10;i++)s+=(Math.random()*65536|0).toString(16).padStart(4,'0')+' ';hx.textContent=s};
+  const finish=()=>{
+    if(done)return;done=true;booting=false;clearTimeout(to);
+    el.classList.remove('cut');el.classList.add('open');page.forEach(e=>e.inert=false);root.classList.remove('walled');
+    setTimeout(()=>el.remove(),RM?350:700);$('#top').focus({preventScroll:true});ui();
+    if(on){$('#sr').textContent='Music is playing. The mute button is at the bottom right of the screen.';const h=Math.max(ctx.currentTime,base+B*beat)+B*beat;hold=h;setTimeout(()=>{hold=0;lastP=near;mix(near,1.2)},(h-ctx.currentTime)*1000)}
+  };
+  const run=()=>{
+    if(done)return;const b=now()/beat;
+    if(b>=0){const k=Math.floor(b);if(k!==last){last=k;lines.forEach((l,i)=>l.classList.toggle('on',i<=k));q.style.setProperty('--q',Math.min(1,(k+1)/B));if(!RM)hex();el.classList.toggle('cut',k===B-1&&!RM)}if(b>=B)return finish()}
+    requestAnimationFrame(run);
+  };
+  const go=snd=>{
+    if(done)return;
+    if(snd&&ctx.state==='running'){
+      audio=true;beat=60/x.t.bpm;const s=ctx.currentTime+.08,d=s+B*beat;base=s;
+      filt.frequency.cancelScheduledValues(0);filt.frequency.setValueAtTime(MUF,s);filt.frequency.setValueAtTime(MUF,d-.03);filt.frequency.exponentialRampToValueAtTime(HIGH,d+.02);
+      master.gain.cancelScheduledValues(0);master.gain.setValueAtTime(muted?0:1,s);
+      cur=play(x,s,Math.max(0,x.t.drop-B*beat));ti=0;on=true;ui();
+    }else{audio=false;beat=.3;base=performance.now()}
+    requestAnimationFrame(run);
+  };
+  el.querySelector('#bskip').addEventListener('click',()=>{
+    if(audio&&cur&&now()<B*beat){const n=ctx.currentTime;cur.s.stop(n);cur=play(x,n,x.t.loopStart);filt.frequency.cancelScheduledValues(0);filt.frequency.setValueAtTime(HIGH,n);base=n-B*beat}
+    finish();
+  });
+  if(!want)return go(false);
+  to=setTimeout(()=>{to=0;go(false)},4000);
+  load(0).then(y=>{if(!to||done)return;clearTimeout(to);to=0;x=y;if(ctx.state==='running')go(true);else ctx.resume().then(()=>go(true),()=>go(false))}).catch(()=>{if(to){clearTimeout(to);to=0;go(false)}});
+};
+const door=()=>{
+  const T=$('#entryT');if(!T)return;
+  if(get('sessionStorage','chs-door')==='1')return ui();
+  const f=T.content.cloneNode(true),w=f.querySelector('#ewall'),el=f.querySelector('#boot');
+  const page=[...document.body.children].filter(e=>!/^(SCRIPT|TEMPLATE)$/.test(e.tagName)&&e.id!=='sr'&&e!==sb);
+  page.forEach(e=>e.inert=true);root.classList.add('walled');document.body.append(w);
+  if(!ok)w.querySelector('label.gsnd').style.display='none';
+  else if(!(navigator.connection&&navigator.connection.saveData))load(0).catch(()=>{});
+  const nx=w.querySelector('#ewNext');nx.focus();
+  nx.addEventListener('click',()=>{
+    const want=ok&&w.querySelector('#ewSnd').checked;put('sessionStorage','chs-door','1');
+    if(want){graph();muted=false;put('localStorage','chs-mute','0')}
+    w.remove();document.body.append(el);el.querySelector('#bskip').focus();boot(el,page,want);
+  });
+  w.querySelector('#ewLeave').addEventListener('click',()=>{
+    const g=w.querySelector('.gbox');w.classList.add('shut');
+    g.innerHTML='<p class="gmark" aria-hidden="true"><b>CH</b>Chromehaze</p><h2 id="ewH" tabindex="-1">Come back at 18.</h2><p class="gsub" id="ewD">Chromehaze is a city for adults. The door stays shut until then.</p>';
+    g.querySelector('h2').focus();
+  });
+};
+door();
+return p=>{
+  near=p;
+  if(p===0)armed=true;else if(p>=.98&&armed){armed=false;if(visits++&&on&&!booting)next()}
+  if(Math.abs(p-lastP)>.008||(p!==lastP&&(p===0||p===1))){lastP=p;mix(p,.25)}
+  stage.classList.toggle('live',on&&!muted&&!RM);lights();
+};
+})();
+/* end sound */
 
 /* ---------- records ---------- */
 const FIRST=['Ryo','Mara','Dex','Kaito','Luz','Iris','Teo','Nadia','Jun','Ash','Vera','Omar','Kira','Silas','Mika','Rosa','Theo','Yuna','Cass','Ezra','Noor','Bex','Hana','Ivo','Zoe','Rafa','Lena','Koji','Tess','Malik'];
@@ -990,7 +1494,7 @@ const renderMap=()=>{
 
 /* ---------- numbers and notes ---------- */
 const NUMS=[['3','districts','Three will be open at launch. The other five wait under the Haze.'],['60','players','Planned: Santo Domingo opens at a 60-player East Coast evening average held for two weeks. Targets, confirmed after the closed beta and the platform load test.'],['24','h','Our target for fixer, ripperdoc and flagged Citizen form decisions.'],['72','h','Our target for police, Trauma Team, Barghest and gang leader decisions.'],['250','homes','Planned: 150 starter rooms, 60 megabuilding, 24 Glen, 12 corporate and 4 penthouse. The upper three tiers come after opening.'],['$0','perks','is what a donation would buy in the city, if we open donations. No perks, no queue priority.']];
-$('#nums').innerHTML=NUMS.map(([v,u,t])=>`<div class="num"><div class="fig"><span class="big">${esc(v)}</span><span class="unit">${esc(u)}</span></div><p>${esc(t)}</p></div>`).join('');
+$('#nums').innerHTML=NUMS.map(([v,u,t],i)=>{const[,p,n]=v.match(/^(\D*)(\d+)/);return `<div class="num" data-s="${i>>1}-2"><div class="fig"><span class="big"><span class="nct" aria-hidden="true" data-p="${esc(p)}" style="--v:${+n}">${esc(v)}</span><span class="vh">${esc(v)}</span></span><span class="unit">${esc(u)}</span></div><p>${esc(t)}</p></div>`}).join('');psRefresh();
 $('#numsNote').textContent='These are the rules the city holds itself to. Live counts appear under What CORTEX counted and in How it runs, once the closed beta starts.';
 const renderNotes=()=>{const live=mode==='live';$('#sampleNote').style.visibility=$('#mNote').style.visibility=live?'hidden':'visible';
   $('#capLift').firstElementChild.innerHTML=`<b>Three districts at launch.</b> Santo Domingo opens at a 60-player target. ${live?'Counting starts with the closed beta.':`Now ${PROG.SD} of 60.`}`};
@@ -1052,8 +1556,8 @@ const SRV=[['Thu 06:00 ET','Weekly maintenance: 30 minutes, restart warnings at 
 const renderFeeds=()=>{
   const live=mode==='live';
   const row=([w,t,g])=>`<div class="ev"><div class="when">${esc(w)}</div><div class="what">${esc(t)}</div><div class="tag">${esc(g)}</div></div>`;
-  $('#news').innerHTML=live?`<div class="xp in"><p class="mute">No posts yet. NetNews starts with the closed beta.</p></div>`:NEWS.map(([w,t,g,ai])=>`<article class="xp${ai?' ai':''}"><div class="xh"><b>NetNews</b>${ai?'<span class="aw">AI wire</span>':'<span>Staff</span>'}<span>${esc(w)}</span></div><p>${esc(t)}</p><div class="xt">${esc(g)}</div></article>`).join('');
-  document.querySelectorAll('#news .xp:not(.in)').forEach(n=>{if(xo&&!RM)xo.observe(n);else n.classList.add('in')});
+  $('#news').innerHTML=live?`<div class="xp in"><p class="mute">No posts yet. NetNews starts with the closed beta.</p></div>`:NEWS.map(([w,t,g,ai],i)=>`<article class="xp${ai?' ai':''}" data-s="${i}-9"><div class="xh"><b>NetNews</b>${ai?'<span class="aw">AI wire</span>':'<span>Staff</span>'}<span>${esc(w)}</span></div><p>${esc(t)}</p><div class="xt">${esc(g)}</div></article>`).join('');
+  document.querySelectorAll('#news .xp:not(.in)').forEach(n=>{if(n.dataset.s&&!RM)return;if(xo&&!RM)xo.observe(n);else n.classList.add('in')});psRefresh();
   $('#srv').innerHTML=live?`<div class="ev mute">No incidents or changes yet.</div>`:SRV.map(row).join('')+'<p class="note">Sample entries.</p>';
 };
 
@@ -1147,11 +1651,15 @@ const IMP=[['Kiroshi optics','eyes',[150,62],8],['Mantis blades','arms',[78,250]
   <path d="M150 110 L150 280" stroke-dasharray="3 6"/></g>`;
   h+=IMP.map(([n,,p],i)=>`<g id="im${i}" style="opacity:.2;transition:opacity .3s"><rect x="${p[0]-11}" y="${p[1]-11}" width="22" height="22" fill="#0a0a0a" stroke="#efeee8" stroke-width="3"/><rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" fill="#efeee8"/></g>`).join('');
   $('#body').innerHTML=h;
-  $('#imps').innerHTML=IMP.map(([n,a,,c],i)=>`<label for="imp${i}"><input type="checkbox" id="imp${i}" data-i="${i}"><span>${esc(n)}</span><span>−${c} humanity</span></label>`).join('');
+  $('#imps').innerHTML=IMP.map(([n,a,,c],i)=>`<label for="imp${i}"><input type="checkbox" id="imp${i}" data-i="${i}"><span>${esc(n)}</span><span>−${c}<span class="hu"> humanity</span></span></label>`).join('');
   const upd=()=>{let hu=100;IMP.forEach((m,i)=>{const on=$('#imp'+i).checked;$('#im'+i).style.opacity=on?1:.2;if(on)hu-=m[3]});
     $('#humv').textContent=hu;$('#humm').style.width=hu+'%';$('#humm').className=hu<30?'crit':'';document.querySelector('.meter').setAttribute('aria-valuenow',hu);
     $('#humt').textContent=hu<30?'Cyberpsychosis risk: staff may start an event, and MaxTac responds.':hu<55?'Getting heavy. Ripperdocs will warn you before the next install.':'Comfortable. Your character still feels like themselves.'};
-  $('#imps').addEventListener('change',upd);upd();
+  /* the implants scene installs a sample build as you scroll, until the visitor ticks a box of their own */
+  let touched=false;const BUILD=[[],[0],[0,1,2],[0,1,2,3,5]],hm=$('#humt');
+  $('#imps').addEventListener('change',()=>{touched=true;upd()});upd();
+  const isc=PS.find(o=>o.st.contains($('#imps')));
+  if(isc)isc.fn=c=>{if(touched||c<-1)return;const b=BUILD[Math.max(0,c)];IMP.forEach((m,i)=>{$('#imp'+i).checked=b.includes(i)});hm.setAttribute('aria-live','off');upd();setTimeout(()=>hm.setAttribute('aria-live','polite'),0)};
 }
 
 /* the desk, sample numbers */
@@ -1169,7 +1677,7 @@ const renderStatus=()=>{
 
 /* mode switch */
 const all=()=>{renderMap();renderNotes();renderHomes();renderTable();renderPulse();renderFeeds();renderMarket();renderStatus();renderViewer();paint();show(sel)};
-const setMode=m=>{mode=m;$('#mPrev').setAttribute('aria-pressed',m==='prev');$('#mLive').setAttribute('aria-pressed',m==='live');$('#cortex').dataset.mode=m;root.dataset.mode=m;all();sceneFrame()};
+const setMode=m=>{mode=m;$('#mPrev').setAttribute('aria-pressed',m==='prev');$('#mLive').setAttribute('aria-pressed',m==='live');$('#cortex').dataset.mode=m;root.dataset.mode=m;all();remeasure();sceneFrame()};
 $('#mPrev').onclick=()=>setMode('prev');$('#mLive').onclick=()=>setMode('live');
 all();
 
@@ -1181,14 +1689,16 @@ all();
   /* keep the ladder's height fixed: the tallest open description is always reserved */
   const reserve=f=>{if(f!==1&&innerWidth===rw)return;rw=innerWidth;const l=$('#floors'),ds=[...l.querySelectorAll('.d')];l.style.minHeight='';if(innerWidth<820||RM||!ds.length)return;l.style.minHeight=(l.offsetHeight-ds.reduce((a,d)=>a+d.offsetHeight,0)+Math.max(...ds.map(d=>d.scrollHeight)))+'px'};
   document.fonts&&document.fonts.ready.then(()=>reserve(1));
+  document.fonts&&document.fonts.ready.then(()=>{measure();sceneFrame()});
   const mapSec=$('#cortex'),box=$('#mapbox'),hero=$('#heroText'),card=$('#mapCard'),roll=$('#rollrect'),
     caps=[...document.querySelectorAll('.cap')].map(el=>({el,ab:el.dataset.at.split(',').map(Number)})),
     homeSec=$('#homescene'),tower=$('#tower'),rungs=()=>[...document.querySelectorAll('#floors .rung')];
   /* measure(): the only place sizes and positions are read; sceneFrame works from these cached numbers */
   let layerNow;const mapSvg=$('#citymap');
-  const M={mTop:0,mRun:0,hTop:0,hRun:0,bW:1,bH:1,tH:1,tW:1};let mapKey,homeKey;
+  const nf=$('#news'),vps=PS.find(o=>o.st.contains(nf)),ccSec=$('#chromeclub');
+  const M={mTop:0,mRun:0,hTop:0,hRun:0,bW:1,bH:1,tH:1,tW:1,fz:[],cTop:0,cH:1,vh:1};let mapKey,homeKey;
   const dims=el=>{const r=el.getBoundingClientRect();return[r.top+scrollY,el.offsetHeight-el.firstElementChild.offsetHeight]};
-  const measure=()=>{setNav();[M.mTop,M.mRun]=dims(mapSec);[M.hTop,M.hRun]=dims(homeSec);M.bW=box.offsetWidth;M.bH=box.offsetHeight;M.tH=tower.clientHeight;M.tW=tower.clientWidth;mapKey=homeKey=undefined;tierNow=-9};
+  const measure=()=>{setNav();[M.mTop,M.mRun]=dims(mapSec);[M.hTop,M.hRun]=dims(homeSec);PS.forEach(o=>{[o.top,o.run]=dims(o.el);o.cur=-9});{const w=nf.parentElement.clientHeight;let y=0;M.fz=[...nf.children].map(n=>Math.max(0,(y+=n.offsetHeight)-w))}M.bW=box.offsetWidth;M.bH=box.offsetHeight;M.tH=tower.clientHeight;M.tW=tower.clientWidth;M.cTop=ccSec.getBoundingClientRect().top+scrollY;M.cH=ccSec.offsetHeight;M.vh=innerHeight;mapKey=homeKey=undefined;tierNow=-9};
   const prog=(top,run)=>run>0?clamp((navH+scrollY-top)/run):0;
   const mapScene=p=>{
     const key=p+'|'+mapCardOn+'|'+RM;if(key===mapKey)return;mapKey=key;
@@ -1218,15 +1728,27 @@ all();
     tower.style.transform=`translateY(${(-(s-1)*(py-H/2)).toFixed(1)}px) scale(${s})`;
     if(REP[t]!=null){const j=recs.findIndex(x=>x.kind==='home'&&x.f===REP[t]&&view(x).s!=='vac');show(j>=0?j:recs.findIndex(x=>x.kind==='home'&&x.f===REP[t]))}
   };
+  /* pinned scenes: progress becomes a step (the homeScene hysteresis); classes and one transform change only when the step does */
+  const PH=.06;
+  const psSet=(o,c)=>{o.cur=c;if(c<-1)o.st.removeAttribute('data-step');else o.st.dataset.step=c;o.it.forEach(({e,a,b})=>{e.classList.toggle('in',c>=a);e.classList.toggle('on',c>=a&&c<=b);e.classList.toggle('done',c>b)});if(o.fn)o.fn(c)};
+  const pinStep=o=>{
+    if(RM){if(o.cur!==-8)psSet(o,-8);return 0}
+    const p=prog(o.top,o.run),x=p*o.n;let c=o.cur;
+    if(c<-1)c=p<.015?-1:clamp(Math.floor(x),0,o.n-1);
+    else{if(c<0){if(p>.02)c=0}else if(p<.01)c=-1;if(c>=0){while(c<o.n-1&&x>c+1+PH)c++;while(c>0&&x<c-PH)c--}}
+    if(c!==o.cur)psSet(o,c);
+    return p>0&&p<1;
+  };
+  if(vps)vps.fn=c=>{nf.style.transform=c>0?`translateY(${-(M.fz[c]||0)}px)`:''};
   let pinned=false,strip=document.querySelector('.links'),stripAway=false;
   const applyStrip=()=>strip.classList.toggle('away',stripAway&&!strip.contains(document.activeElement));
-  sceneFrame=()=>{const a=prog(M.mTop,M.mRun),b=prog(M.hTop,M.hRun);mapScene(a);homeScene(b);pinned=(a>0&&a<1)||(b>0&&b<1);if(pinned&&!stripAway){stripAway=true;applyStrip()}};
+  sceneFrame=()=>{const a=prog(M.mTop,M.mRun),b=prog(M.hTop,M.hRun);let q=0;PS.forEach(o=>{q|=pinStep(o)});mapScene(a);homeScene(b);pinned=(a>0&&a<1)||(b>0&&b<1)||q>0;if(pinned&&!stripAway){stripAway=true;applyStrip()}const c=scrollY+M.vh*.5;sndMix(clamp(1-Math.max(0,M.cTop-c,c-M.cTop-M.cH)/(M.vh*1.5)))};
   /* phone: the section strip hides on scroll down, returns on scroll up; never while it holds focus */
   {let y=scrollY;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<8)return;y=scrollY;stripAway=scrollY>80&&(d>0||pinned);applyStrip()},{passive:true});
   strip.addEventListener('focusin',()=>{stripAway=false;applyStrip()})}
   /* scrollspy: one observer marks the link of the section under the middle of the viewport; it never moves focus */
   {const links=[...document.querySelectorAll('.links a')],byId=Object.fromEntries(links.map(a=>[a.getAttribute('href').slice(1),a]));
-  const spy=new IntersectionObserver(es=>es.forEach(e=>{const a=byId[e.target.id];if(!e.isIntersecting||!a)return;links.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','true')}),{rootMargin:'-45% 0px -50% 0px'});
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{const a=byId[e.target.id];if(!e.isIntersecting)return;links.forEach(x=>x.removeAttribute('aria-current'));if(a)a.setAttribute('aria-current','true')}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main>section[id]').forEach(s=>spy.observe(s))}
   /* skip links: open the matching list and move focus into it */
   document.querySelectorAll('[data-skip]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const d=document.getElementById(a.dataset.skip);d.open=true;const r=d.querySelector('.scroll');r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}));
@@ -1236,7 +1758,7 @@ all();
   /* layout shifts above the scenes (fonts, opened lists) move their tops: re-measure when the page height changes */
   new ResizeObserver(()=>{measure();sceneFrame()}).observe(document.body);
   addEventListener('load',()=>{measure();sceneFrame()});
-  measure();sceneFrame();
+  remeasure=measure;measure();sceneFrame();
 }
 
 }
