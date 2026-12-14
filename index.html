@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chromehaze · CORTEX, the live engine</title>
 <meta name="description" content="Chromehaze is a serious-roleplay city for Cyberpunk 2077 on OPEN//77, US East Coast, run by CORTEX, the live engine that reacts to what players do. NetNews reports it on X. Jobs, crime, homes, the ChromeClub, the Chrome Exchange and how to join.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Barlow";src:url("fonts/Barlow-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -959,7 +960,7 @@ html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
   <div class="ledger">
     <div class="lbank" data-s="0-2"><h3>Bank $</h3><p class="lsub">Legal money</p><ul><li>Pays wages, rent, taxes and fines</li><li>Buys every legal thing: cars, homes, food, chrome</li><li>Moves as a bank transfer, with no cash anywhere</li></ul></div>
     <div class="ldesk" data-s="2"><h3>The desk</h3><p class="lsub">Where CHC becomes $</p><ul><li><span class="ptag">Planned</span> The Dogtown exchange opens first, with the ChromeClub cage after it</li><li>Takes a fee</li><li>Adds heat to the district</li><li>Has daily caps per person</li></ul>
-      <div class="calc samp"><span class="stag">SAMPLE</span> <label for="chcIn">Turn <b id="chcN">500</b> CHC into $</label><input type="range" id="chcIn" min="100" max="2000" step="100" value="500"><p id="chcOut" aria-live="polite"></p><p class="note">Sample rate and fee. Both are tuned in the closed beta.</p></div></div>
+      <div class="calc samp"><span class="stag">SAMPLE</span> <label for="chcIn">Turn <b id="chcN">500</b> CHC into $</label><input type="range" id="chcIn" min="100" max="1000" step="100" value="500"><p id="chcOut" aria-live="polite"></p><p class="note">Sample bid and fees, tuned in the beta. Desk limit: $10,000 a day each.</p></div></div>
     <div class="lchc" data-s="1-2"><h3>CHC</h3><p class="lsub">A crypto outside the banks</p><ul><li>Crime pays in it</li><li>Buys black-market goods, gang supply and fixer services in Dogtown</li><li>Cannot buy a car, a home or food</li></ul></div>
   </div>
 </div></div>
@@ -1579,11 +1580,11 @@ const renderHomes=()=>{
 /* ---------- market ---------- */
 const CORP=[
   ['ARSK','Arasaka',412,'Japanese megacorp in security, banking and manufacturing. Its tower stands over the city.','Rises with security work: contract hours and corp security events.'],
-  ['MLTC','Militech',268,'American arms maker and the NUSA army supplier, close to the war around Dogtown.','Rises with licensed weapon sales and NCPD armed incidents. Gang-war fights do not count.'],
-  ['KANG','Kang Tao',151,'Chinese maker of smart weapons, guns whose rounds steer themselves.','Rises with weapon-mod crafting and smart-weapon sales.'],
-  ['BTCH','Biotechnica',97,'Biotech and farming giant. Much of the food the city eats starts in its labs.','Rises with food and drink sales and wholesale trade.'],
-  ['PTRC','Petrochem',63,'Energy giant behind CHOOH2, the fuel that keeps cars and freight moving.','Rises with fuel, freight distance and repairs. Vehicle sales do not count.'],
-  ['TTI','Trauma Team Intl.',188,'Armored medics by subscription. Members on higher plans get there first.','Rises with emergency calls, active plans and revives. Calling for yourself does not count.'],
+  ['MLTK','Militech',268,'American arms maker and the NUSA army supplier, close to the war around Dogtown.','Rises with licensed weapon sales and NCPD armed incidents. Gang-war fights do not count.'],
+  ['KGTC','Kang Tao',151,'Chinese maker of smart weapons, guns whose rounds steer themselves.','Rises with weapon-mod crafting and smart-weapon sales.'],
+  ['BTCA','Biotechnica',97,'Biotech and farming giant. Much of the food the city eats starts in its labs.','Rises with food and drink sales and wholesale trade.'],
+  ['PTCH','Petrochem',63,'Energy giant behind CHOOH2, the fuel that keeps cars and freight moving.','Rises with fuel, freight distance and repairs. Vehicle sales do not count.'],
+  ['TRMA','Trauma Team Intl.',188,'Armored medics by subscription. Members on higher plans get there first.','Rises with emergency calls, active plans and revives. Calling for yourself does not count.'],
   ['CHC','Chrome Coin',10.4,'The city crypto, outside the banks. Crime pays in it, and it cannot buy legal goods.','Players set the price on one order book, and heat in the city pushes it down.']];
 const CHC=CORP.length-1;
 const MNEWS=[[CHC,29,'Heat in Dogtown is high tonight; the CHC street rate falls',-.08],[CHC,21,'A quiet week in Dogtown; CHC recovers',.05],[2,29,'Kang Tao shares slide on reports of a data breach in Heywood',-.09],[5,29,'Trauma Team platinum response in Pacifica',.04],[1,25,'Militech wins the Dogtown convoy escort contract',.06],[0,20,'Arasaka security sweep in Heywood',-.03],[3,15,'Biotechnica recalls a batch of street-clinic implants',-.07],[4,11,'Petrochem tanker hijacked on the Badlands road',-.05]];
@@ -1677,7 +1678,8 @@ const IMP=[['Kiroshi optics','eyes',[150,62],8],['Mantis blades','arms',[78,250]
 
 /* the desk, sample numbers */
 {const i=$('#chcIn'),o=$('#chcOut'),n=$('#chcN'),f=v=>'$'+v.toLocaleString('en-US');
-const u=()=>{const c=+i.value,g=c*10,fee=Math.round(g*.12);n.textContent=c.toLocaleString('en-US');o.textContent=`${c.toLocaleString('en-US')} CHC is ${f(g)} at the sample rate. The desk keeps a 12% fee, ${f(fee)}. You get ${f(g-fee)}, and the district heat rises by ${Math.round(g/1000)}.`};
+const BID=9.2,DESK=.06,CHX=.03,fee=(g,r)=>Math.max(5,Math.ceil(g*r));
+const u=()=>{const c=+i.value,g=Math.round(c*BID),d=fee(g,DESK),x=fee(g,CHX),h=Math.min(6,g/1000);n.textContent=c.toLocaleString('en-US');o.textContent=`${c.toLocaleString('en-US')} CHC sells for ${f(g)} at the sample bid of $9.20. The desk keeps a 6% fee, ${f(d)}. You get ${f(g-d)}, and district heat rises ${h.toFixed(1)}. On CHX it nets ${f(g-x)}: no heat, but on the record.`};
 i.addEventListener('input',u);u()}
 
 /* status */
