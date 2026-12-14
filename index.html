@@ -1,20 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="prev">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chromehaze · Night City, on the record</title>
-<meta name="claude:search" content="Website prototype for Chromehaze, a serious-roleplay server for Cyberpunk 2077 on the OPEN//77 multiplayer platform, US East Coast, in a corpo brutalist style. Hero: a scroll-driven map of Night City where Dogtown, Pacifica and Heywood are open and every block is a record, and the other districts sit under the Haze until the player count lifts it. Also the Glen tower of homes and garage bays, a highlights carousel, a district viewer, six numbers, a cyberware humanity explainer, an NCX stock market preview, a 30-day city activity chart, join steps for OPEN//77 players, roles and a status page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<title>Chromehaze · CORTEX, the live engine</title>
+<meta name="claude:search" content="Website prototype for Chromehaze, a serious-roleplay server for Cyberpunk 2077 on the OPEN//77 multiplayer platform, US East Coast, in a corpo brutalist style. Hero: a scroll-driven map of Night City where Dogtown, Pacifica and Heywood are open and every block is a record, and the other districts sit under the Haze until the player count lifts it. Also the Glen tower of homes and garage bays, a highlights carousel, a district viewer, six numbers, a cyberware humanity explainer, a Chrome Exchange (CHX) stock market preview, a 30-day city activity chart, join steps for OPEN//77 players, roles and a status page.">
+<link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Fallback";src:local("Arial");size-adjust:98%;ascent-override:102%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Narrow"),local("Arial");size-adjust:100%;ascent-override:100%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:"IBM Plex Mono Fallback";src:local("Courier New");size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%}
 :root{
-  --black:#0a0a0a;--ink:#efeee8;--red:#ff2a3d;--mute:#b4b3ab;--grey:#cfcec6;--mid:#8b8a82;--dark:#2a2a27;
-  --pad:clamp(16px,4vw,48px);--nav:64px;
-  --f-head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --f-body:"Barlow",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --black:#070706;--ink:#efeee8;--red:#ff2a3d;--mute:#b4b3ab;--grey:#cfcec6;--mid:#8b8a82;--dark:#2a2a27;
+  --pad:clamp(16px,4vw,48px);--nav:64px;--wrapmax:clamp(1320px,72vw,2200px);
+  --f-head:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow","Barlow Fallback",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;border-radius:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 8px);scroll-behavior:smooth}
@@ -23,25 +30,30 @@ a{color:inherit}
 ul{list-style:none;padding:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 svg{max-width:100%}
-/* pinned scenes line up with .wrap on screens wider than 1320px */
-.stage{--gut:max(var(--pad),calc((100% - 1320px)/2 + var(--pad)))}
-.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+/* pinned scenes line up with .wrap; the container grows on wide screens */
+.stage{--gut:max(var(--pad),calc((100% - var(--wrapmax))/2 + var(--pad)))}
+@media(min-width:1800px){html{font-size:clamp(16px,.9vw,24px)}}
+.wrap{width:100%;max-width:var(--wrapmax);margin-inline:auto;padding-inline:var(--pad)}
 h1,h2,h3,h4,.h-l,.h-m{font-family:var(--f-head);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
 .h-l{font-size:clamp(2.5rem,5.5vw,4.75rem);line-height:.9;max-width:20ch}
 .h-m{font-size:clamp(1.75rem,2.6vw,2.5rem);line-height:.95}
+.h-s{font-size:1.5rem;line-height:1}
+.eyebrow{margin-bottom:12px}html[data-mode="live"] .eyebrow{display:none}
+.jsub{margin-top:clamp(40px,6vw,80px);border-top:3px solid var(--ink);padding-top:20px}
 .lead{margin-top:20px;max-width:46rem;font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.45;font-weight:500;color:var(--mute)}
 .mute,.label{color:var(--mute)}
 .note{color:var(--mute);font-size:1rem;margin-top:12px}
+@media(max-width:639px){.nl{display:none}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.panel :focus-visible,.card :focus-visible,.foot :focus-visible,.hl :focus-visible,.vpanel :focus-visible,.slab :focus-visible{outline-color:#000}
+.panel :focus-visible,.card :focus-visible,.foot :focus-visible,.vpanel :focus-visible,.slab :focus-visible{outline-color:#000}
 .vpills [aria-selected=true]:focus-visible{outline-color:#000;outline-offset:-5px}
 .imp label:has(input:checked) input:focus-visible{outline-color:#000}
 .links a:focus-visible{outline-offset:-3px}
 .chapter{border-top:3px solid var(--ink);padding-block:clamp(48px,8vw,112px)}
 .head{max-width:62rem;margin-bottom:clamp(28px,4vw,56px)}
 .panel{background:var(--ink);color:#000}
-.panel .label,.panel .mute{color:#4a4945}
+.panel .label,.panel .mute,.panel .note{color:#4a4945}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--ink);color:#000;border:2px solid var(--ink);font:600 1.0625rem var(--f-body);text-decoration:none}
@@ -53,58 +65,78 @@ h1,h2,h3,h4,.h-l,.h-m{font-family:var(--f-head);font-weight:800;text-transform:u
 
 /* nav */
 body>nav{position:sticky;top:0;z-index:20;background:var(--black);border-bottom:3px solid var(--ink)}
-body>nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding-block:6px}
-.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-right:auto;font:800 1.75rem var(--f-head);text-transform:uppercase;letter-spacing:.01em;text-decoration:none}
-.brand b{background:var(--ink);color:#000;padding:0 8px;margin-right:8px;font-weight:800}
-.links{display:flex;order:3;width:100%;overflow-x:auto;scrollbar-width:none;gap:0 4px}
+body>nav .wrap{display:flex;flex-wrap:nowrap;align-items:center;gap:0 12px;padding-block:6px}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-right:auto;font:800 1.75rem var(--f-head);letter-spacing:.01em;text-decoration:none;text-transform:uppercase}
+.brand b{background:var(--ink);color:#000;padding:0 8px;margin-right:8px;font-weight:600}
+.links{position:absolute;left:0;right:0;top:100%;display:flex;overflow-x:auto;scrollbar-width:none;gap:0 4px;padding-inline:var(--pad);background:var(--black);border-bottom:3px solid var(--ink);transition:transform .2s steps(4),opacity .2s,visibility 0s}
+.links.away{transform:translateY(-100%);opacity:0;visibility:hidden;transition:transform .2s steps(4),opacity .2s,visibility 0s .2s}
+html.rm .links,html.rm .links.away{transition:none}
+.links a[aria-current]{background:var(--ink);color:#000}
+.skip{position:absolute;left:8px;top:-200px;z-index:40;padding:10px 16px;background:var(--ink);color:#000;font:600 1rem var(--f-body);text-decoration:none}
+.skip:focus{position:fixed;top:8px}
+.skip.in{position:absolute;left:12px;top:12px;z-index:5}
+.skip.in:not(:focus){top:-200px;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip.in:focus{position:fixed;top:calc(var(--nav) + 8px);width:auto;height:auto;padding:10px 16px;overflow:visible;clip-path:none}
 .links::-webkit-scrollbar{display:none}
 .links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500}
 .links a:hover{background:var(--ink);color:#000}
-.toggle{display:inline-flex;border:2px solid var(--ink)}
-.toggle button{min-height:44px;min-width:64px;padding:0 12px;font:600 1rem var(--f-body)}
+.herocta{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.herocta span{font-size:1.0625rem;line-height:1.3;color:var(--ink);max-width:34ch}.herocta b{font-weight:600}
+.stag,.ptag{display:inline-block;vertical-align:middle;padding:2px 8px;border:2px solid currentColor;font:600 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.ptag{margin-right:6px}
+html[data-mode="live"] .stag,html[data-mode="live"] .samp{display:none}
+html[data-mode="live"] #mNote,html[data-mode="live"] #sampleNote{display:none}
+.toggle{display:inline-flex;flex:none;border:2px solid var(--ink)}
+body>nav .btn{white-space:nowrap;flex:none}
+.toggle button{min-height:44px;min-width:0;padding:0 8px;font:600 .875rem var(--f-body)}
+@media(min-width:480px){.toggle button{min-width:64px;padding:0 12px;font-size:1rem}}
 .toggle button[aria-pressed="true"]{background:var(--ink);color:#000}
 @media(max-width:639px){.brand span{display:none}.brand b{margin-right:0}}
-@media(min-width:800px){.links{order:0;width:auto;overflow:visible;margin-right:auto}.brand{margin-right:0}.links a{padding:0 9px}}
-@media(min-width:800px) and (max-width:1099px){.brand span{display:none}.brand b{margin-right:0}}
-@media(min-width:1100px){.links a{padding:0 12px}.toggle button{min-width:88px;padding:0 16px}}
+@media(max-width:1099px){body>nav+*{margin-top:47px}}
+@media(min-width:1100px){.links{position:static;transform:none!important;opacity:1!important;visibility:visible!important;background:none;border:0;padding:0;width:auto;min-width:0;overflow:visible;margin-right:auto}.brand{margin-right:0}.links a{padding:0 9px}}
+@media(min-width:1280px){.links a{padding:0 12px}.toggle button{min-width:88px;padding:0 16px}}
 
 /* scenes */
 .scene{position:relative;height:var(--len)}
 .stage{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));overflow:hidden}
 .mapstage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-inline:var(--gut)}
 .band{position:relative;grid-column:1/-1;padding-block:clamp(10px,2.2svh,24px)}
-.hero h1{font-size:clamp(2.5rem,min(7.5vw,11svh),6rem);line-height:.86;letter-spacing:-.015em}
+@media(max-width:1099px){.stage .band{padding-top:calc(47px + clamp(10px,2.2svh,24px))}}
+.hero h1{font-size:clamp(2.25rem,min(5.4vw,8.4svh),4.5rem);line-height:.88;letter-spacing:-.015em;max-width:46ch}
+.hero h1 .cx{color:var(--red)}
 .hero .sub{margin-top:clamp(8px,1.6svh,18px);max-width:40ch;font-size:clamp(1.0625rem,min(1.8vw,2.6svh),1.5rem);line-height:1.3;font-weight:500;color:var(--mute)}
 .caps{position:absolute;inset:0;pointer-events:none}
 .cap{position:absolute;inset:0;display:flex;align-items:center;opacity:0}
-.cap p{max-width:26ch;font:800 clamp(1.75rem,min(4.4vw,7svh),3.5rem)/.92 var(--f-head);text-transform:uppercase;letter-spacing:-.01em;color:var(--mute)}
-.cap b{color:var(--ink);font-weight:800}
+.cap p{max-width:30ch;font:800 clamp(1.5rem,min(3.6vw,5.8svh),2.75rem)/.94 var(--f-head);letter-spacing:-.01em;color:var(--mute);text-transform:uppercase}
+.cap b{color:var(--ink);font-weight:600}
 .maparea{grid-column:1;grid-row:2;min-height:0;overflow:hidden;container:maparea/size;display:grid;place-items:center}
 .mapwrap{--p:clamp(6px,1.2vw,14px);perspective:1400px;width:min(100cqw,calc((100cqh - 2*var(--p))*1.1538 + 2*var(--p)))}
-.mapbox{background:var(--ink);color:#000;padding:var(--p);will-change:transform;transform-origin:50% 50%}
+.mapbox{background:var(--ink);color:#000;padding:var(--p);transform-origin:50% 50%}
+.mapbox.live{will-change:transform}
 .mapbox svg{display:block;width:100%;height:auto}
 #citymap{touch-action:manipulation;cursor:crosshair}
-.nm{font-family:var(--f-head);font-weight:800;font-size:22px;letter-spacing:.01em;fill:#000}
+.nm{font-family:var(--f-head);font-weight:800;font-size:28px;letter-spacing:.01em;fill:#000}
 .ct{font-family:var(--f-mono);font-weight:500;font-size:13px;fill:#000}
 .lkl text{stroke:var(--ink);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
 .lkl .ct{stroke-width:4px}
 .haze{animation:drift 16s linear 3}
 @keyframes drift{to{transform:translateX(16.97px)}}
-#map[data-mode="live"] .pv{display:none}
-@container maparea (max-width:560px){.ct{display:none}}
+#cortex[data-mode="live"] .pv{display:none}
+@container maparea (max-width:560px){.ct,.ht{display:none}.b{transform-box:fill-box;transform-origin:center;transform:scale(1.5)}.k-gig{transform:rotate(45deg) scale(1.3)}}
+@container maparea (min-width:561px){.nt{display:none}}
 .b{shape-rendering:crispEdges}
-.k-home{fill:#0a0a0a}.k-biz{fill:#efeee8}.k-turf{fill:url(#hatchS)}.k-gig{fill:#ff2a3d;stroke:#0a0a0a;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:rotate(45deg) scale(.85)}
+.k-home{fill:#0a0a0a}.k-biz{fill:#efeee8}.k-turf{fill:url(#hatchS)}.k-gig{fill:#0a0a0a;stroke:#efeee8;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:rotate(45deg) scale(.85)}
 .k-svc{fill:#0a0a0a;stroke:#efeee8;stroke-width:2}.k-lot{fill:none;stroke:#0a0a0a;stroke-width:1.5;stroke-dasharray:2 2}
-.lk{fill:#cfcec6;cursor:pointer}
+.lk{fill:#b4b3ab;cursor:pointer}
 .card{background:var(--ink);color:#000;border:3px solid #000;padding:14px 16px;display:grid;gap:2px;align-content:start}
 .card .num{font:800 1.75rem/1 var(--f-head);text-transform:uppercase}
 .card .meta{font-size:1rem;line-height:1.35;color:#3a3a37}
-.card .ttl{font:800 1.5rem/1.05 var(--f-head);text-transform:uppercase;margin-top:4px}
+.card .ttl{font:800 1.5rem/1.05 var(--f-head);margin-top:4px;text-transform:uppercase}
 .cardfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
 .badge{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .sw{display:inline-block;flex:none;width:16px;height:16px;border:2px solid #000;background:var(--c,#000)}
 .sw.s-reno{background:repeating-linear-gradient(45deg,#efeee8 0 3px,#0a0a0a 3px 6px)}
-.sw.s-hz{background:repeating-linear-gradient(45deg,#cfcec6 0 3px,#0a0a0a 3px 6px)}
+.sw.s-hz{background:repeating-linear-gradient(45deg,#b4b3ab 0 3px,#0a0a0a 3px 6px)}
 .step{display:flex;gap:8px}
 .step button{width:44px;height:44px;border:2px solid #000;font-size:1.5rem;line-height:1}
 .step button:hover{background:#000;color:var(--ink)}
@@ -118,6 +150,7 @@ body>nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding
   .card.float #mWho{grid-area:ttl;font-size:1.25rem;margin-top:0}
   .card.float #mRole{grid-area:role;font-size:.9375rem}
   .card.float #mBadge{grid-area:badge;margin-top:4px}
+  .card.float .stag{grid-area:badge;justify-self:end;align-self:center}
   .card.float .step{grid-area:step;align-self:center}
 }
 @media(min-width:1000px){
@@ -130,8 +163,13 @@ body>nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding
   .maparea{transition:padding-right .35s ease}
   .mapstage:has(.card.float.on) .maparea{padding-right:344px}
 }
-@media(max-width:639px){.hero .sub{display:none}}
+@media(max-width:639px){.hero .sub .sd{display:none}}
+.hero .sub .sm{display:none}@media(max-width:639px){.hero .sub .sm{display:inline}.hero .sub{font-size:1.0625rem;margin-top:8px}}
 .after-map{padding-block:28px 56px}
+.mkey{grid-column:1;grid-row:2;align-self:start;justify-self:start;z-index:2;margin:6px 0 0;padding:4px 8px;gap:2px 12px;font-size:.8125rem;background:rgba(10,10,10,.85);pointer-events:none}
+.mkey span{min-height:20px;gap:6px}
+html.rm .mkey{display:none}
+@media(max-width:639px){.mkey.legend,.hero .watch{display:none}.herocta{margin-top:8px;gap:4px 12px}.hero h1{line-height:.84}}
 .legend{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:8px;min-height:32px}
 details{margin-top:20px}
@@ -140,22 +178,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 table{border-collapse:collapse;width:100%;font-size:1rem}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #3a3a37;white-space:nowrap}
 th{position:sticky;top:0;background:var(--black);border-bottom:2px solid var(--ink)}
-
-/* highlights */
-.carousel{overflow:hidden;border:3px solid var(--ink)}
-#ctrack{display:flex;transition:transform .7s cubic-bezier(.25,.8,.25,1)}
-.hl{flex:0 0 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--ink);color:#000;min-height:min(520px,70svh)}
-.hl .tx{padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.4;font-weight:500}
-.hl .tx h3{display:block;font:800 clamp(2.25rem,4.4vw,4rem)/.9 var(--f-head);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px}
-.hl svg{width:100%;height:100%;display:block;min-height:260px;border-left:3px solid #000}
-@media(max-width:759px){.hl{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 260px}.hl svg{border-left:0;border-top:3px solid #000}}
-.cctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
-.dots{display:flex;margin-inline:auto 0}
-@media(max-width:479px){.dots{margin-inline:0;width:100%;justify-content:center}}
-.dots button{width:44px;min-height:44px;position:relative}
-.dots button::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border:2px solid var(--ink)}
-.dots button[aria-current=true]::after{background:var(--ink)}
-.cctl .ib:first-child{margin-left:0}
 
 /* homes */
 .homestage{display:grid;grid-template-columns:minmax(260px,5fr) minmax(300px,6fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:16px var(--gut)}
@@ -170,14 +192,14 @@ th{position:sticky;top:0;background:var(--black);border-bottom:2px solid var(--i
 #tower[data-t="1"] .u:not(.h1),#tower[data-t="2"] .u:not(.h2),#tower[data-t="3"] .u:not(.h3){opacity:.22}
 .tw{font:800 22px var(--f-head);letter-spacing:.04em;fill:#efeee8}
 .gl{flex:none;display:block}
-.tm{font:500 12px var(--f-mono);fill:#b4b3ab}
+.tm{font:500 20px var(--f-mono);fill:#b4b3ab}
 .homeside{display:flex;flex-direction:column;justify-content:center;gap:20px;min-height:0}
 .rung{display:grid;grid-template-columns:2ch minmax(0,1fr);gap:0 14px;width:100%;text-align:left;padding:10px 0 10px 16px;border-left:6px solid #3a3a37;min-height:44px;color:var(--mute);transition:color .3s,border-color .3s}
 .rung>b{font:800 2rem/1 var(--f-head);color:inherit}
-.rung .rn{display:block;font:800 1.75rem/1 var(--f-head);text-transform:uppercase;color:inherit}
+.rung .rn{display:block;font:800 1.75rem/1 var(--f-head);color:inherit;text-transform:uppercase}
 .rung .d{display:block;margin-top:4px;font-size:1rem;line-height:1.4;font-weight:400}
 .rung.on{color:var(--ink);border-left-color:var(--ink)}
-@media(min-width:820px){html:not(.rm) .rung:not(.on) .d{display:none}}
+@media(min-width:820px){html:not(.rm) .rung .rt{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .3s}html:not(.rm) .rung.on .rt{grid-template-rows:auto 1fr}html:not(.rm) .rung .d{overflow:hidden;min-height:0;margin-top:0;transition:visibility 0s .3s}html:not(.rm) .rung.on .d{visibility:visible;transition-delay:0s}html:not(.rm) .rung:not(.on) .d{visibility:hidden}html:not(.rm) .rung.on .rn{padding-bottom:4px}}
 button.rung:hover .rn{text-decoration:underline}
 @media(max-width:819px){
   #homescene{height:auto}#homescene .stage{position:relative;height:auto;overflow:visible}
@@ -193,7 +215,7 @@ html.rm .towerbox{width:100%;max-width:calc(70svh*.651);margin-inline:auto;aspec
 /* city viewer */
 .viewer{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:28px;align-items:start}
 .vpills{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
-.vpills button{min-height:56px;padding:0 16px;text-align:left;border-bottom:2px solid var(--ink);font:800 1.5rem var(--f-head);text-transform:uppercase;display:flex;align-items:center}
+.vpills button{min-height:56px;padding:0 16px;text-align:left;border-bottom:2px solid var(--ink);font:800 1.5rem var(--f-head);display:flex;align-items:center;text-transform:uppercase}
 .vpills button:hover{background:#2a2a27}
 .vpills button[aria-selected=true]{background:var(--ink);color:#000}
 .vpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));background:var(--ink);color:#000;border:3px solid var(--ink);min-height:340px}
@@ -219,11 +241,12 @@ html.rm .towerbox{width:100%;max-width:calc(70svh*.651);margin-inline:auto;aspec
 .num .big{font:800 clamp(4.5rem,8vw,7.5rem)/.85 var(--f-head);letter-spacing:-.02em;white-space:nowrap}
 .num .unit{font:500 1.125rem var(--f-mono)}
 .num p{margin-top:12px;max-width:30ch;line-height:1.45}
-.slab .note{color:#000}
+.slab .note,.slab .lead{color:#000}
 
 /* chrome */
 .chrome{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
 #body{width:100%;max-width:340px;height:auto;margin:0 auto;display:block}
+@media(max-width:639px){#body{width:auto;max-width:100%;height:36svh}}
 .hum{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .hum b{font:800 clamp(3.5rem,6vw,5rem)/.9 var(--f-head)}
 .meter{height:20px;border:3px solid var(--ink);margin-top:8px}
@@ -249,22 +272,29 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#0a0a0a;flex:none}
 .tkr[aria-pressed=true]{background:var(--ink);color:#000}
 .mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
 .mhead b{font:800 clamp(2.5rem,4vw,3.5rem)/1 var(--f-head)}
+.dchg{font:700 1rem/1 var(--f-mono);background:var(--ink);color:#000;padding:6px 10px}
 .mchart{margin-top:12px;border-bottom:3px solid var(--ink)}
 #mchart{width:100%;height:auto;display:block}
-.ticks{display:flex;justify-content:space-between;gap:8px;font:500 .9375rem var(--f-mono);color:var(--mute);margin-top:8px}
+.ticks{position:relative;height:1.7em;font:500 .9375rem var(--f-mono);color:var(--mute);margin-top:8px}
+.ticks span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}.ticks .s{transform:none}.ticks .e{transform:translateX(-100%)}
+.plot{padding-left:4.2ch}
+.cps{display:flex;gap:3px;height:14px;margin-bottom:6px}.cps i{flex:1;display:block}.cps i.on{background:var(--red)}.cps i:not(.on){border-bottom:2px solid #6f6e67}
+.cpl .cpk{display:inline-block;width:6px;height:14px;background:var(--red);margin-right:8px;vertical-align:-2px}
+.cpl{font:500 .875rem var(--f-mono);color:var(--mute);margin-bottom:4px}
 .legend.pl{margin:20px 0 12px}
 .sq{display:inline-block;width:16px;height:16px;border:2px solid var(--ink);background:var(--c);flex:none}
 .chart{position:relative;height:240px;display:flex;align-items:flex-end;gap:3px;border-bottom:3px solid var(--ink);padding-top:8px}
 .col{flex:1;height:100%;display:flex;flex-direction:column-reverse;gap:2px;position:relative}
 .col span{display:block;width:100%}
 .col.cur{outline:2px solid var(--ink);outline-offset:1px}
-.col.empty::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#3a3a37}
-.grid-y{position:absolute;left:0;right:0;border-top:1px dashed #55544f;font:500 .875rem var(--f-mono);color:var(--mute)}
+.col.empty::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#6f6e67}
+.grid-y{position:absolute;left:0;right:0;border-top:1px dashed #6f6e67;font:500 .875rem var(--f-mono);color:var(--mute)}.grid-y span{position:absolute;right:100%;margin-right:8px;top:-.7em}
 .chart:focus-visible,#mchart:focus-visible,#citymap:focus-visible,#tower:focus-visible{outline-offset:4px}
 .chg{font-size:1.125rem}
 .tip{position:absolute;z-index:30;pointer-events:none;background:var(--ink);color:#000;border:2px solid #000;padding:8px 10px;font-size:1rem;line-height:1.4;min-width:160px;display:none}
 .tip b{display:block;margin-bottom:2px}
 .tip .sq{width:12px;height:12px;border-color:#000;margin-right:6px;vertical-align:-1px}
+.sq.cpm{width:6px;height:14px;background:var(--red);border-color:var(--red)}.tip .sq.cpm{border-color:#000;width:8px;height:14px}
 .feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;margin-top:48px}
 .feed h3{font-size:1.75rem;padding-bottom:8px;border-bottom:3px solid var(--ink)}
 .feed h3 span{font:400 1rem var(--f-body);text-transform:none;letter-spacing:0;color:var(--mute);margin-left:8px}
@@ -280,9 +310,18 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#0a0a0a;flex:none}
 .st .chk{margin-top:12px;font-weight:600}
 .roles{margin-top:24px;border-top:3px solid var(--ink)}
 .role{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 32px;padding:20px 0;border-bottom:2px solid var(--ink)}
-.role h4{font-size:clamp(1.875rem,3vw,2.5rem);line-height:.95}
+.role h4{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1}
 .role .gate{display:flex;flex-direction:column;gap:2px;font-weight:600}
-@media(min-width:820px){.role{grid-template-columns:minmax(170px,.8fr) minmax(240px,1.6fr) minmax(190px,1fr);align-items:start}}
+.qa{margin-top:20px;border-top:3px solid var(--ink)}
+.qa>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;padding:14px 0;border-bottom:2px solid var(--ink)}
+.qa dt{font-weight:700}.qa dd{margin:0;color:var(--mute)}
+@media(min-width:820px){.qa>div{grid-template-columns:minmax(200px,.8fr) minmax(0,2fr)}}
+.vis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px;margin-top:20px}
+.vis h4{font-size:1.5rem;line-height:1;padding-top:12px;border-top:3px solid var(--ink)}
+.vis ul,.rules{margin:10px 0 0;padding-left:1.1em}.vis li,.rules li{margin:6px 0}
+.rules{margin-top:20px}
+.role .tag{display:inline-block;padding:2px 8px;border:2px solid currentColor;font:600 .8rem var(--f-mono);letter-spacing:.04em;line-height:1.4}
+@media(min-width:820px){.roles{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,72px);margin-top:clamp(40px,6vw,80px)}
 .coming{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px;margin-top:20px}
 .coming>div{padding:14px 0 18px;border-top:2px solid var(--ink)}
@@ -314,12 +353,12 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#0a0a0a;flex:none}
 .fbrand .brand b{background:#000;color:var(--ink)}
 .fbrand p{margin-top:12px;max-width:34ch;line-height:1.5}
 .fcol{display:flex;flex-direction:column}
-.fcol .fh{font:800 1.75rem/1 var(--f-head);text-transform:uppercase;margin-bottom:8px}
+.fcol .fh{font:800 1.75rem/1 var(--f-head);margin-bottom:8px;text-transform:uppercase}
 .fcol a{display:flex;align-items:center;min-height:44px}
 .soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:2px solid currentColor;font-weight:600;opacity:.6;cursor:default}
 a.soc{opacity:1;cursor:pointer;text-decoration:none;color:inherit}a.soc:hover{background:#000;color:var(--ink)}
 .fsoc{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;align-self:start}
-.ftop{display:inline-flex;align-items:center;gap:10px;background:#000;color:var(--ink)!important;font:800 1.25rem var(--f-head);text-transform:uppercase;padding:0 18px;min-height:48px;margin-top:8px;text-decoration:none!important}
+.ftop{display:inline-flex;align-items:center;gap:10px;background:#000;color:var(--ink)!important;font:800 1.25rem var(--f-head);padding:0 18px;min-height:48px;margin-top:8px;text-decoration:none!important;text-transform:uppercase}
 .ftop:focus-visible{outline-color:#000}
 .fbar{border-top:3px solid #000}
 .fbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding-block:20px;font-size:1rem}
@@ -336,40 +375,149 @@ html.rm .caps{position:static;margin-top:16px}
 html.rm .cap{position:static;display:block;opacity:1!important;transform:none!important;padding-block:6px}
 html.rm .card.float{margin-top:16px;max-width:420px;opacity:1;visibility:visible}
 html.rm .haze{animation:none}
+/* v5 task 6: wipes, grain, paper */
+.wipe{}
+html.js:not(.rm) .wipe{transition:clip-path .32s cubic-bezier(.85,0,.15,1)}
+html.js:not(.rm) .wipe:not(.in){clip-path:inset(0 calc(100% - 1px) 0 0)}
+.grain{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");background:var(--grain) var(--black)}
+.paper{--ink:#0a0a0a;--black:#efeee8;--mute:#4a4945;--m-grid:#8b8a82;--m-text:#4a4945;--m-line:#0a0a0a;--m-dot:#efeee8;background:var(--black);color:var(--ink)}
+.paper .tkr:hover{background:#dcdbd3}
+.paper .tkr[aria-pressed=true],.paper .dchg{color:var(--black)}
+.paper td{border-bottom-color:#b4b3ab}
+.paper :focus-visible{outline-color:#0a0a0a}
+.mg{stroke:var(--m-grid)}.mt{fill:var(--m-text)}.ml{stroke:var(--m-line)}.mn{fill:var(--m-line);stroke:var(--m-dot)}.mx{stroke:var(--m-text)}
+/* v5 task 7: the watch (light, Systems index, watch strip) */
+.lite{--lx:50%;--ly:35%;position:fixed;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(520px circle at 50% 35%,rgba(255,120,60,.075),rgba(255,42,61,.03) 45%,transparent 72%)}
+html:not(.rm) .lite{background:radial-gradient(520px circle at var(--lx) var(--ly),rgba(255,120,60,.075),rgba(255,42,61,.03) 45%,transparent 72%)}
+@media print{.lite{display:none}.wipe{clip-path:none!important}}
+main:focus{outline:none}
+.links a[aria-current]:focus-visible,.links a:hover:focus-visible{outline-color:#000}
+.mapstage{isolation:isolate}
+.mapstage::before{content:"";position:absolute;z-index:-1;inset:-20%;pointer-events:none;background:radial-gradient(45% 55% at 28% 38%,rgba(255,92,40,.2),rgba(255,42,61,.09) 45%,transparent 72%)}
+html:not(.rm) .mapstage::before{animation:pool 24s ease-in-out infinite alternate}
+@keyframes pool{from{transform:translate3d(-6%,-3%,0) scale(1);opacity:.75}to{transform:translate3d(10%,5%,0) scale(1.12);opacity:1}}
+.watch{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font:500 .8125rem var(--f-mono);color:var(--mute);letter-spacing:.03em;text-transform:uppercase}
+.watch b{color:var(--ink);font-weight:500}
+.watch .ptag{margin-right:0}
+/* CORTEX: map layers, the loop, X feed, ledger */
+.ht{font-family:var(--f-mono);font-weight:600;font-size:13px;letter-spacing:.04em;fill:#000;stroke:#efeee8;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;text-transform:uppercase}
+#heatL,#turfL{opacity:0;transition:opacity .5s}
+#citymap[data-l~="heat"] #heatL,#citymap[data-l~="turf"] #turfL{opacity:1}
+.llab{font:500 .8125rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.lg{display:flex;flex-direction:column;margin-top:8px}
+.lrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px}
+.ln{position:relative;border:3px solid var(--ink);background:#0d0d0c;padding:14px 14px 16px;min-height:112px}
+.ln b{display:block;font:800 clamp(1.5rem,2.2vw,2rem)/1 var(--f-head);text-transform:uppercase}
+.ln span{display:block;margin-top:6px;font-size:1rem;line-height:1.3;color:var(--mute)}
+.ln.pay{background:var(--ink);color:#000}.ln.pay span{color:#3a3a37}
+.ln.chc{border-color:var(--red)}
+.lrow .ln:not(:last-child)::after,.lrow .ln.down::after{content:"\2192";position:absolute;left:100%;top:50%;width:28px;transform:translateY(-50%);text-align:center;font:800 1.5rem/1 var(--f-head);color:var(--ink)}
+.lrow .ln.down::after{content:"\2193";left:50%;top:100%;width:auto;height:28px;transform:translateX(-50%);padding-top:4px;color:var(--red)}
+.lside{margin-bottom:28px}
+.lback{position:relative;margin:0 10% 40px;height:40px;border:3px solid var(--red);border-top:0}
+.lback::before{content:"\25B2";position:absolute;left:-.6rem;top:-.85rem;color:var(--red);font-size:1rem;line-height:1}
+.lback span{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);background:var(--black);padding:0 12px;font:500 .8125rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.lmain{margin-top:0}
+@media(max-width:819px){.lrow{grid-template-columns:minmax(0,1fr);gap:28px 0}.lrow .ln:not(:last-child)::after{left:50%;top:100%;width:auto;height:28px;transform:translateX(-50%);padding-top:4px;content:"\2193"}.lrow .ln.down::after{display:none}.lback{display:none}.lside{order:2;margin:36px 0 0}.lmain{order:1}}
+.loopalt{margin-top:32px;max-width:46rem;display:grid;gap:8px;padding-left:1.4em;list-style:decimal;color:var(--mute)}
+.loopalt li::marker{color:var(--red);font-family:var(--f-mono)}
+.chain{margin-top:24px;border-top:3px solid var(--ink);padding-top:16px;max-width:46rem;font-size:1.125rem}
+.chain b{font-weight:600}
+.xgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 48px}
+@media(min-width:900px){.xgrid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.xphone{border:3px solid var(--ink);background:#0d0d0c}
+.xbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 16px;border-bottom:3px solid var(--ink);font:500 .8125rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.xp{padding:clamp(18px,3.4svh,34px) 16px;border-bottom:2px solid #2a2a27;border-left:6px solid var(--ink)}
+.xp.ai{border-left-color:var(--red)}
+.xp .xh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font:500 .875rem var(--f-mono);color:var(--mute)}
+.xp .xh b{color:var(--ink);font-weight:500}
+.aw{padding:1px 6px;border:2px solid var(--red);color:var(--red);font:600 .6875rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.xp p{margin-top:6px;font:600 1.1875rem/1.3 var(--f-body)}
+.xp .xt{margin-top:8px;font:500 .8125rem var(--f-mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.xp:last-child{border-bottom:0}
+html.js:not(.rm) .xp{transition:opacity .45s,transform .45s}
+html.js:not(.rm) .xp:not(.in){opacity:0;transform:translateY(18px)}
+@media print{.xp{opacity:1!important;transform:none!important}}
+.xnotes{display:grid;gap:0;border-top:3px solid var(--ink)}
+.xnotes li{padding:14px 0;border-bottom:2px solid #2a2a27}
+.xnotes b{font-weight:600}
+.cnt{margin-top:clamp(40px,6vw,72px);border-top:3px solid var(--ink);padding-top:20px}
+.ledger{display:grid;grid-template-columns:minmax(0,1fr);border:3px solid var(--ink)}
+@media(min-width:900px){.ledger{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}}
+.ledger>div{padding:clamp(18px,3vw,36px)}
+.ledger h3{font-size:clamp(2.5rem,5vw,4.25rem);line-height:.9}
+.ledger .lsub{margin-top:8px;font:500 .875rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.ledger ul{margin-top:18px}
+.ledger li{padding:10px 0;border-top:2px solid #2a2a27}
+.lbank{background:var(--ink);color:#000}.lbank li{border-top-color:#b4b3ab}.lbank .lsub{color:#4a4945}
+.lchc .lsub{color:var(--red)}
+.ldesk{border-block:3px solid var(--red)}
+@media(min-width:900px){.ldesk{border-block:0;border-inline:3px solid var(--red)}}
+.ldesk h3{color:var(--red)}
+.calc{margin-top:20px;border:2px solid var(--ink);padding:14px 16px}
+.calc label{display:block;font-weight:600}
+.calc input[type=range]{display:block;width:100%;min-height:44px;margin-top:6px;accent-color:var(--red)}
+.calc p{margin-top:6px}
+.calc .note{font-size:.9375rem}
+.climb{list-style:none;border-top:3px solid var(--ink)}
+.lrung{display:grid;grid-template-columns:3ch minmax(0,1fr);gap:6px 16px;align-items:baseline;padding:18px 0;border-bottom:2px solid #2a2a27}
+.lrung>b{font:800 clamp(2rem,4vw,3.25rem)/1 var(--f-head);color:var(--red)}
+.lrung h3{font-size:clamp(1.75rem,3.2vw,2.75rem);line-height:.95}
+.lrung p{color:var(--mute);max-width:40rem}
+.lrung .hrs{grid-column:2;font:500 .9375rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+@media(min-width:760px){.lrung{grid-template-columns:3ch minmax(0,1fr) 16rem}.lrung .hrs{grid-column:3;text-align:right}}
+@media(min-width:760px){.lrung:nth-child(2){margin-left:2%}.lrung:nth-child(3){margin-left:4%}.lrung:nth-child(4){margin-left:6%}.lrung:nth-child(5){margin-left:8%;border-left:6px solid var(--red);padding-left:14px}}
+.poster{display:grid;grid-template-columns:minmax(0,1fr);border:3px solid var(--ink)}
+@media(min-width:900px){.poster{grid-template-columns:1.2fr 1fr 1fr}}
+.poster>div{padding:clamp(18px,3vw,36px)}
+.poster h3{font-size:clamp(2.5rem,5vw,4.25rem);line-height:.9;margin-top:12px}
+.poster p:not(.ptag){margin-top:14px;max-width:32rem}
+.pclub{background:var(--red);color:#000}
+.pcasino,.pcage{border-top:3px solid var(--ink)}
+@media(min-width:900px){.pcasino,.pcage{border-top:0;border-left:3px solid var(--ink)}}
+.pclub .ptag{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="#top" aria-label="Chromehaze, top of page"><b>CH</b><span>Chromehaze</span></a>
-  <div class="links"><a href="#map">The city</a><a href="#homes">Homes</a><a href="#chrome">Chrome</a><a href="#market">Market</a><a href="#pulse">Live</a><a href="#join">Join</a></div>
-  <div class="toggle" role="group" aria-label="Data shown"><button id="mPrev" type="button" aria-pressed="true">Preview</button><button id="mLive" type="button" aria-pressed="false">Live</button></div>
-  <a class="btn red" href="#join">Apply</a>
+  <div class="links" role="group" aria-label="Sections"><a href="#cortex">CORTEX</a><a href="#voice">NetNews</a><a href="#ladder">Progress</a><a href="#chromeclub">ChromeClub</a><a href="#market">Exchange</a><a href="#join">How to join</a></div>
+  <div class="toggle" role="group" aria-label="Data shown"><button id="mPrev" type="button" aria-pressed="true" >Sample data</button><button id="mLive" type="button" aria-pressed="false" >Real data</button></div>
+  <a class="btn red" href="https://discord.gg/xeBuTPSmEe" target="_blank" rel="noopener"><span><span class="nl">Join the </span>Discord<span class="vh"> (opens in a new tab)</span></span></a>
 </div></nav>
 
-<main id="top">
-<section id="map" class="scene" style="--len:420vh" data-mode="prev">
+<div class="lite" id="lite" aria-hidden="true"></div>
+<main id="top" tabindex="-1">
+<section id="cortex" class="scene" style="--len:min(420vh,4200px)" data-mode="prev">
   <div class="stage mapstage">
     <div class="band">
       <div class="hero" id="heroText">
-        <h1>Night City, on the record.</h1>
-        <p class="sub">A serious-roleplay city for the US East Coast, set in late 2077. A Cyberpunk 2077 server on OPEN//77.</p>
+        <h1><span class="cx">CORTEX,</span> the live engine powering the whole of Chromehaze.</h1>
+        <p class="sub"><span class="sd">A city that reacts to what players do, live, and tells everyone about it. Serious Cyberpunk 2077 roleplay on OPEN//77, US East Coast.</span><span class="sm">The city reacts to players, live, and NetNews tells everyone. Cyberpunk 2077 roleplay, US East Coast.</span></p>
+        <p class="herocta"><a class="btn red" href="https://discord.gg/xeBuTPSmEe" target="_blank" rel="noopener">Join the Discord<span class="vh"> (opens in a new tab)</span></a><span><b>Not open yet.</b> Closed beta first, then public opening.</span></p>
+        <p class="watch" id="watch" aria-label="City status, sample readout"><span>Night City <b id="wtime">--:-- ET</b></span><span class="samp">Heat in Dogtown <b>medium</b></span><span>Districts open <b>3 at launch</b></span><span class="ptag stag">SAMPLE</span></p>
       </div>
       <div class="caps" role="group" aria-label="Map story">
-        <div class="cap" data-at="0.18,0.40"><p><b>Eight districts.</b> Three are open.</p></div>
-        <div class="cap" data-at="0.42,0.64"><p><b>The rest waits under the Haze,</b> a smog that kills the Net.</p></div>
-        <div class="cap" data-at="0.66,0.9" id="capLift"><p></p></div>
+        <div class="cap" data-at="0.12,0.30"><p><b>CORTEX reads</b> every crime, convoy, club night and job.</p></div>
+        <div class="cap" data-at="0.32,0.50"><p><b>Heat rises</b> where crime piles up. Crime pay falls, guard and police pay rises.</p></div>
+        <div class="cap" data-at="0.52,0.69"><p><b>Gangs earn from turf,</b> so wrecking your own turf cuts your own income.</p></div>
+        <div class="cap" data-at="0.72,0.94" id="capLift"><p></p></div>
       </div>
     </div>
+    <div class="mkey legend" id="mkey" aria-hidden="true"></div>
     <div class="maparea">
       <div class="mapwrap" id="mapwrap">
+        <a class="skip in" href="#maplist" data-skip="maplist">Skip the map</a>
         <div class="mapbox" id="mapbox">
           <svg id="citymap" viewBox="0 0 600 520" role="application" aria-roledescription="city map" aria-label="Night City map. Arrow keys step through open blocks; D cycles the districts." aria-describedby="mapCard" tabindex="0"></svg>
         </div>
       </div>
     </div>
     <div class="card float" id="mapCard">
+      <span class="stag">SAMPLE</span>
       <div class="num" id="mNum"></div>
       <div class="meta" id="mWhere"></div>
       <div class="ttl" id="mWho"></div>
@@ -379,64 +527,113 @@ html.rm .haze{animation:none}
   </div>
 </section>
 <div class="after-map wrap">
-  <div class="legend" id="mlegend"></div>
-  <details><summary>All districts and open blocks as a list</summary><div class="scroll" tabindex="0" role="region" aria-label="Districts and blocks table"><table><thead><tr><th>Block</th><th>District</th><th>Kind</th><th>Name</th><th>Detail</th></tr></thead><tbody id="mtbl"></tbody></table></div><p class="note" id="mNote">Preview: sample blocks and figures. The live record starts empty and fills from the closed beta.</p></details>
+  <span class="stag">SAMPLE</span> <div class="legend" id="mlegend"></div>
+  <details id="maplist"><summary>All districts and open blocks as a list</summary><div class="scroll" tabindex="0" role="region" aria-label="Districts and blocks table"><table><thead><tr><th>Block</th><th>District</th><th>Kind</th><th>Name</th><th>Detail</th></tr></thead><tbody id="mtbl"></tbody></table></div><p class="note" id="mNote">Preview: sample blocks and figures. The live record starts empty and fills from the closed beta.</p></details>
 </div>
 
-<section class="chapter" id="highlights"><div class="wrap">
-  <div class="head"><h2 class="h-l">Six things to know before you land.</h2></div>
-  <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Highlights">
-    <div id="ctrack" aria-live="polite"></div>
+<section class="chapter" id="loop"><div class="wrap">
+  <div class="head wipe"><h2 class="h-l">Jobs feed jobs.</h2>
+  <p class="lead">When few players are online the city posts the work nobody is doing. When players serve each other, the city steps back. Everything runs on one ledger.</p></div>
+  <div class="lg wipe" aria-hidden="true">
+    <div class="lside"><p class="llab">Crime branch</p><div class="lrow">
+      <div class="ln chc"><b>Crime pays in CHC</b><span>A hold-up, a crate run, a turf cut</span></div>
+      <div class="ln"><b>The desk</b><span>A fee, and extra heat</span></div>
+      <div class="ln pay down"><b>$</b><span>Joins the loop at Pay in $</span></div>
+    </div></div>
+    <div class="lmain"><p class="llab">The legal loop</p><div class="lrow">
+      <div class="ln"><b>Order</b><span>Posted by the city or a player</span></div>
+      <div class="ln"><b>Handoff</b><span>Two people, in person</span></div>
+      <div class="ln pay"><b>Pay in $</b><span>A bank transfer</span></div>
+      <div class="ln"><b>Taxes, fines and fees</b><span>Back into the city</span></div>
+      <div class="ln"><b>City, NCPD, Trauma Team</b><span>Fund their pay and the next work</span></div>
+    </div></div>
+    <div class="lback"><span>New orders</span></div>
   </div>
-  <div class="cctl">
-    <button type="button" class="ib" id="cprev" aria-label="Previous highlight">‹</button>
-    <button type="button" class="ib" id="cnext" aria-label="Next highlight">›</button>
-    <div class="dots" id="cdots" role="group" aria-label="Choose a highlight"></div>
+  <ol class="loopalt">
+    <li>An order is posted by the city or by a player. The city posts more when few players are online and less as players serve each other.</li>
+    <li>Two people meet and hand the work over in person.</li>
+    <li>The payer pays in $, as a bank transfer.</li>
+    <li>Taxes, fines and fees flow back to the city, NCPD and Trauma Team.</li>
+    <li>They fund pay and post the next orders.</li>
+    <li>Crime branch: crime pays in CHC, which becomes $ only at a desk, for a fee and extra heat. That $ joins the loop at the payment step.</li>
+  </ol>
+  <p class="chain"><b>One night:</b> a truck driver restocks ChromeClub, a bartender serves it, a DJ fills the room, a reporter files the story. Each job gives the next one work.</p>
+</div></section>
+
+<section class="chapter grain" id="voice"><div class="wrap">
+  <div class="head wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h2 class="h-l">NetNews on X is how CORTEX speaks.</h2>
+  <p class="lead"><span class="ptag">Planned</span> X is the social app on your in-game phone. NetNews, the city's main news channel, will post there the moment something happens, written live by Claude from real play. It will ship with the closed beta.</p></div>
+  <div class="xgrid">
+    <div class="xphone"><div class="xbar"><span>X · your in-game phone</span><span>Official account: NetNews</span></div><div id="news" aria-live="off"></div></div>
+    <ul class="xnotes">
+      <li><b>Staff write the first posts.</b> Anything Claude writes carries an AI wire mark.</li>
+      <li><b>Every post follows an event.</b> What you just saw on the map, the feed says a moment later.</li>
+      <li><b>Players post, reply and react</b> in the same feed. Posts are checked before they show.</li>
+      <li><b>The feed is never silent.</b> If the AI service is down, plain template posts keep it going.</li>
+    </ul>
+  </div>
+  <div class="cnt">
+  <div class="head wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h3 class="h-m">What CORTEX counted</h3>
+  <p class="lead"><span class="ptag">Planned</span> The server will count each day from the game itself, not typed by staff. Hover a day for its numbers. <span class="ptag">After opening</span> AI characters who talk back (fixers, bartenders) come about a month after the public opening.</p></div>
+  <p class="chg" id="chg"></p>
+  <div class="legend pl" id="legend"></div>
+  <div class="plot"><p class="cpl" id="cpl"><span class="cpk" aria-hidden="true"></span>Cyberpsychosis events, one tick per day</p><div class="cps" id="cps" aria-hidden="true"></div>
+  <div class="chart" id="chart" role="group" aria-label="City activity, last 30 days. Arrow keys move between days." tabindex="0" aria-describedby="chartdesc"></div>
+  <div class="ticks" id="ticks"></div></div>
+  <p class="note" id="chartdesc"></p>
+  <details><summary>The 30 days as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Activity table"><table><thead><tr id="ph"></tr></thead><tbody id="pt"></tbody></table></div></details>
+  <div class="feeds">
+    <div class="feed"><h3>Server<span>out of character</span></h3><div id="srv"></div></div>
+  </div>
   </div>
 </div></section>
 
-<section class="chapter" id="homes">
-  <div class="wrap head">
-    <h2 class="h-l">Every window is a home.</h2>
-    <p class="lead" id="homestat"></p>
-  </div>
-  <div class="scene" style="--len:340vh" id="homescene">
-    <div class="stage homestage">
-      <div class="towerbox"><svg id="tower" viewBox="0 0 560 860" role="application" aria-roledescription="tower of homes" aria-label="The Glen tower. Arrow keys step through homes and garage bays." aria-describedby="towerCard" tabindex="0"></svg></div>
-      <div class="homeside">
-        <div class="ladder" id="ladder"></div>
-        <div class="card" id="towerCard">
-          <div class="num" id="cNum"></div><div class="meta" id="cSince"></div>
-          <div class="meta" id="cWhere"></div><div class="ttl" id="cWho"></div><div class="meta" id="cRole"></div>
-          <div class="cardfoot"><div class="badge" id="cBadge"></div><div class="step"><button type="button" id="older" aria-label="Previous home or bay">‹</button><button type="button" id="newer" aria-label="Next home or bay">›</button></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="legend homecap"><span><span class="sw s-own"></span>Owned</span><span><span class="sw s-lease"></span>Leased</span><span><span class="sw s-vac"></span>Vacant</span><span><span class="sw s-reno"></span>Renovation</span></div>
-    <div class="homefacts"><p>Garage bays: €$2,000 per 30 days or €$60,000 to buy, at the kiosk. The valet parks for you.</p><p>Unpaid for 3 weeks, a home locks; your things go to storage and are never deleted.</p></div>
-    <details><summary>All homes and bays as a list</summary><div class="scroll" tabindex="0" role="region" aria-label="Homes and bays table"><table><thead><tr><th>Unit</th><th>Kind</th><th>Status</th><th>Resident</th><th>Since</th></tr></thead><tbody id="tbl"></tbody></table></div><p class="note">Residents appear by their character's name only when the player opts in.</p><p class="note" id="sampleNote">Preview: sample residents. The live record starts empty and fills from the closed beta.</p></details>
-  </div>
-</section>
+<section class="chapter" id="ladder"><div class="wrap">
+  <div class="head wipe"><h2 class="h-l">Get paid, then get power.</h2>
+  <p class="lead">Progress is income and influence: a business, a share of a turf, a name that fixers trust. Homes and cars show how you are doing. They are not the point.</p></div>
+  <ol class="climb wipe">
+    <li class="lrung"><b>1</b><div><h3>First paid task</h3><p>A delivery to a person, where one is online.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 15 minutes</p></li>
+    <li class="lrung"><b>2</b><div><h3>Steady pay</h3><p>Enough to live on, and the hours that earn a SIN.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 3 hours</p></li>
+    <li class="lrung"><b>3</b><div><h3>First car</h3><p>A sign of how you are doing, not the next goal.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> about 10 hours</p></li>
+    <li class="lrung"><b>4</b><div><h3>First business</h3><p>A stall or a shop of your own, and people who work for you.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> 12 to 18 hours</p></li>
+    <li class="lrung"><b>5</b><div><h3>First turf share</h3><p>Your gang earns from its turf, so wrecking turf cuts your own income.</p></div><p class="hrs samp"><span class="stag">SAMPLE</span> 40 to 60 hours</p></li>
+  </ol>
+  <p class="note samp"><span class="stag">SAMPLE</span> Hours are first-pass anchors and will be tuned in the closed beta.</p>
+  <p class="note"><span class="ptag">Closed beta</span> A private Goals menu will show three lines for your character: tonight, this week, this month. There is no public profile and no leaderboard.</p>
+</div></section>
 
-<section class="chapter" id="city"><div class="wrap">
-  <div class="head"><h2 class="h-l">Dogtown at the centre. The legal city around it.</h2></div>
+<section class="chapter grain" id="money"><div class="wrap">
+  <div class="head wipe"><h2 class="h-l">Bank dollars, and CHC.</h2>
+  <p class="lead">There is no cash in 2077. Every legal payment is a bank transfer in $. CHC is a crypto that runs outside the banks, and crime pays in it. To spend CHC on legal things you turn it into $ at a desk, for a fee and extra heat.</p></div>
+  <div class="ledger wipe">
+    <div class="lbank"><h3>Bank $</h3><p class="lsub">Legal money</p><ul><li>Pays wages, rent, taxes and fines</li><li>Buys every legal thing: cars, homes, food, chrome</li><li>Moves as a bank transfer, with no cash anywhere</li></ul></div>
+    <div class="ldesk"><h3>The desk</h3><p class="lsub">Where CHC becomes $</p><ul><li><span class="ptag">Planned</span> The Dogtown exchange opens first, with the ChromeClub cage after it</li><li>Takes a fee</li><li>Adds heat to the district</li><li>Has daily caps per person</li></ul>
+      <div class="calc samp"><span class="stag">SAMPLE</span> <label for="chcIn">Turn <b id="chcN">500</b> CHC into $</label><input type="range" id="chcIn" min="100" max="2000" step="100" value="500"><p id="chcOut" aria-live="polite"></p><p class="note">Sample rate and fee. Both are tuned in the closed beta.</p></div></div>
+    <div class="lchc"><h3>CHC</h3><p class="lsub">A crypto outside the banks</p><ul><li>Crime pays in it</li><li>Buys black-market goods, gang supply and fixer services in Dogtown</li><li>Cannot buy a car, a home or food</li></ul></div>
+  </div>
+</div></section>
+
+<section class="chapter grain" id="chromeclub"><div class="wrap">
+  <div class="head wipe"><h2 class="h-l">ChromeClub, Dogtown's nightclub and casino.</h2>
+  <p class="lead">One venue in Dogtown's Golden Pacific. Bartenders, DJs and bouncers are players. Club nights bring NCPD, medics, criminals and reporters into one room. Barghest takes a cut.</p></div>
+  <div class="poster wipe">
+    <div class="pclub"><p class="ptag">Closed beta</p><h3>Club night</h3><p>Players run the bar, the booth and the door. CORTEX picks the night up and NetNews posts it on X.</p></div>
+    <div class="pcasino"><p class="ptag">Planned</p><h3>The casino</h3><p>Simple card and dice games, every result decided on the server. Play money only: you cannot buy $ or CHC with real money.</p></div>
+    <div class="pcage"><p class="ptag">Planned</p><h3>The cage</h3><p>Criminals will be able to turn CHC into $ at the cage, for a fee. The police know it.</p></div>
+  </div>
+</div></section>
+
+<section class="chapter grain" id="city"><div class="wrap">
+  <div class="head wipe"><h2 class="h-l">Dogtown, and the legal city.</h2></div>
   <div class="viewer">
     <div class="vpills" id="vpills" role="tablist" aria-label="Districts"></div>
     <div class="vpanel" id="vpanel" role="tabpanel" tabindex="0"></div>
   </div>
 </div></section>
 
-<section class="slab" id="numbers"><div class="wrap">
-  <h2 class="h-l">Held to account, in numbers.</h2>
-  <div class="nums" id="nums"></div>
-  <p class="note" id="numsNote"></p>
-</div></section>
-
-<section class="chapter" id="chrome"><div class="wrap">
-  <div class="head"><h2 class="h-l">Every implant works. Every one costs you.</h2>
-  <p class="lead">Cyberware changes how your character plays, from launch. Each piece takes humanity; push too far and cyberpsychosis becomes a city event, with MaxTac on the way. Ripperdocs are players. Try a build.</p></div>
+<section class="chapter grain" id="chrome"><div class="wrap">
+  <div class="head wipe"><h2 class="h-l">Implants will cost you.</h2>
+  <p class="lead"><span class="ptag">Planned</span> Cyberware will change how your character plays. Each implant will cost humanity, and push too far and cyberpsychosis will become a city event, with MaxTac on the way. Ripperdocs will be players. Which implants are in at launch depends on testing that is still to come. Try a build.</p></div>
   <div class="chrome">
     <svg id="body" viewBox="0 0 300 520" role="img" aria-label="Line drawing of a body with the chosen implants marked"></svg>
     <div>
@@ -449,10 +646,10 @@ html.rm .haze{animation:none}
   </div>
 </div></section>
 
-<section class="chapter" id="market"><div class="wrap">
-  <div class="head"><h2 class="h-l">Trade on what happens in the city.</h2>
-  <p class="lead">A breach, a raid or a contract moves a price, and it moves the moment its news posts, so nobody trades on a delay. The NCX opens a month after launch.</p></div>
-  <div class="mkt">
+<section class="chapter paper" id="market"><div class="wrap">
+  <div class="head wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h2 class="h-l">The Chrome Exchange opens a month after the public opening.</h2>
+  <p class="lead"><span class="ptag">After opening</span> CORTEX moves a price at the same moment its news posts on X. Only Citizens can trade. Visitors cannot. The Chrome Exchange (CHX) shows prices in $.</p></div>
+  <div class="mkt wipe">
     <div class="tkrs" id="tkrs" role="group" aria-label="Companies"></div>
     <div>
       <div class="mhead" id="mhead"></div>
@@ -464,47 +661,74 @@ html.rm .haze{animation:none}
   </div>
 </div></section>
 
-<section class="chapter" id="pulse"><div class="wrap">
-  <div class="head"><h2 class="h-l">What happened, day by day.</h2>
-  <p class="lead">Counted by the server from the game itself, not typed by staff. Hover a day for its numbers.</p></div>
-  <p class="chg" id="chg"></p>
-  <div class="legend pl" id="legend"></div>
-  <div class="chart" id="chart" role="group" aria-label="City activity, last 30 days. Arrow keys move between days." tabindex="0" aria-describedby="chartdesc"></div>
-  <div class="ticks" id="ticks"></div>
-  <p class="note" id="chartdesc"></p>
-  <details><summary>The 30 days as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Activity table"><table><thead><tr id="ph"></tr></thead><tbody id="pt"></tbody></table></div></details>
-  <div class="feeds">
-    <div class="feed"><h3>NetNews<span>in character</span></h3><div id="news"></div></div>
-    <div class="feed"><h3>Server<span>out of character</span></h3><div id="srv"></div></div>
+<section class="chapter" id="homes">
+  <div class="wrap"><div class="head">
+    <p class="label eyebrow"><span class="stag">SAMPLE</span></p><h2 class="h-l">Homes and cars show how you did.</h2>
+    <p class="lead">A capsule at first, a tower floor later. Status, not the goal.</p>
+    <p class="note" id="homestat"></p>
+  </div></div>
+  <div class="scene" style="--len:min(220vh,2200px)" id="homescene">
+    <div class="stage homestage">
+      <div class="towerbox"><a class="skip in" href="#homelist" data-skip="homelist">Skip the tower</a><svg id="tower" viewBox="0 0 560 860" role="application" aria-roledescription="tower of homes" aria-label="The Glen tower. Arrow keys step through homes and garage bays." aria-describedby="towerCard" tabindex="0"></svg></div>
+      <div class="homeside">
+        <div class="floors" id="floors"></div>
+        <div class="card" id="towerCard">
+          <span class="stag">SAMPLE</span>
+          <div class="num" id="cNum"></div><div class="meta" id="cSince"></div>
+          <div class="meta" id="cWhere"></div><div class="ttl" id="cWho"></div><div class="meta" id="cRole"></div>
+          <div class="cardfoot"><div class="badge" id="cBadge"></div><div class="step"><button type="button" id="older" aria-label="Previous home or bay">‹</button><button type="button" id="newer" aria-label="Next home or bay">›</button></div></div>
+        </div>
+      </div>
+    </div>
   </div>
+  <div class="wrap">
+    <div class="legend homecap"><span><span class="sw s-own"></span>Owned</span><span><span class="sw s-lease"></span>Leased</span><span><span class="sw s-vac"></span>Vacant</span><span><span class="sw s-reno"></span>Renovation</span></div>
+    <div class="homefacts"><p><span class="ptag">After opening</span> Planned: 150 starter rooms, 60 megabuilding apartments, 24 Glen apartments, 12 corporate apartments and 4 penthouses. The tower above is a model, and the Glen, corporate and penthouse tiers come about a month after the public opening.</p><p><span class="ptag">After opening</span> <span class="ptag">Planned</span> Planned first-pass price, tuned in the closed beta: about $2,000 per 30 days to rent or $60,000 to buy, at a kiosk, with a valet who parks for you.</p><p>If rent goes unpaid for 3 weeks, the home will lock and your things will move to storage for a small weekly fee. Eight weeks after that the home returns to the pool. Nothing you own is deleted, and paying the debt unlocks a locked home.</p></div>
+    <details id="homelist"><summary>All homes and bays as a list</summary><div class="scroll" tabindex="0" role="region" aria-label="Homes and bays table"><table><thead><tr><th>Unit</th><th>Kind</th><th>Status</th><th>Resident</th><th>Since</th></tr></thead><tbody id="tbl"></tbody></table></div><p class="note">Residents appear by their character's name only when the player opts in.</p><p class="note" id="sampleNote">Preview: sample residents. The live record starts empty and fills from the closed beta.</p></details>
+  </div>
+</section>
+
+<section class="slab" id="numbers"><div class="wrap">
+  <h2 class="h-l">Held to account, in numbers.</h2>
+  <div class="nums" id="nums"></div>
+  <p class="note" id="numsNote"></p>
 </div></section>
 
-<section class="chapter" id="join"><div class="wrap">
-  <div class="head"><h2 class="h-l">Already on OPEN//77? Four steps in.</h2>
-  <p class="lead">New to OPEN//77? You need Cyberpunk 2077 with Phantom Liberty and the free OPEN//77 launcher; we check both before you apply.</p></div>
-  <div class="steps" id="steps"></div>
-  <p style="margin-top:28px"><a class="btn red" href="#paths">Choose a path, then apply</a></p>
-  <div style="margin-top:clamp(40px,6vw,80px)"><h3 class="h-m">Choose your path.</h3><div class="roles" id="paths"></div></div>
+<section class="chapter grain" id="join"><div class="wrap">
+  <div class="head wipe"><h2 class="h-l">Join the Discord now.</h2>
+  <p class="lead">No application to play when we open. Not open yet: the closed beta comes first, then public opening. Entry will be open through the Visitor tier. You will need Cyberpunk 2077 with Phantom Liberty and the free OPEN//77 launcher. You arrive as a Visitor with no SIN yet; a short form after your first few hours makes you a Citizen.</p>
+  <p style="margin-top:18px"><a class="btn red" href="https://discord.gg/xeBuTPSmEe" target="_blank" rel="noopener">Join the Discord<span class="vh"> (opens in a new tab)</span></a> <span class="mute">Opens our Discord.</span></p></div>
+  <div class="steps" id="steps"><div class="st"><b>1</b><h3>Find us in OPEN//77</h3><p class="mute">At public opening, search Chromehaze in the OPEN//77 server browser.</p><div class="chk">Planned: ping published on the status page</div></div><div class="st"><b>2</b><h3>Sign in and read the rules</h3><p class="mute">Discord sign-in and a two-minute rules quiz.</p><div class="chk">Planned: the quiz comes before you arrive</div></div><div class="st"><b>3</b><h3>Arrive as a Visitor</h3><p class="mute">In Heywood, with legal work, a capsule to rent and the controls on screen. No crimes, gangs or property yet.</p><div class="chk">No SIN needed to start</div></div><div class="st"><b>4</b><h3>Get your SIN</h3><p class="mute">After about 3 hours played with no upheld reports, you will fill in a short form (a name and three lines of backstory) and become a Citizen. Most forms are approved automatically; staff review flagged ones within 24 hours.</p><div class="chk">Planned: the rest of the city opens</div></div></div>
+  <div class="jsub"><h3 class="h-s">Before you download</h3><dl class="qa"><div><dt>Which computers work?</dt><dd>OPEN//77 currently supports Windows only. You need a Windows PC. Mac, Linux and the Steam Deck are not supported, and cloud PCs are not either: GeForce NOW cannot run the OPEN//77 launcher, and no other cloud PC has been tested.</dd></div><div><dt>Which game do I need?</dt><dd>Cyberpunk 2077 with the Phantom Liberty expansion, on the current patch. Every player needs it, not just those who visit Dogtown.</dd></div><div><dt>What does it cost?</dt><dd>Nothing. The OPEN//77 launcher is free and entry is free.</dd></div><div><dt>What about mods?</dt><dd>The server mods download for you. Your own mods may need turning off.</dd></div><div><dt>Do I need a mic?</dt><dd>Yes. This is voice roleplay, so you need a working mic.</dd></div><div><dt>How old do I have to be?</dt><dd>18+. You confirm it when you sign in.</dd></div></dl></div>
+  <div class="jsub"><h3 class="h-s">What a Visitor can do</h3><div class="vis"><div><h4>Visitors can</h4><ul><li>Legal civilian jobs (delivery, cab, bar and food work)</li><li>Rent a capsule and ride the Delamain cabs</li><li><span class="ptag">After opening</span> Talk to AI fixers and bartenders</li><li>Be a customer, witness or victim in other players' scenes</li></ul></div><div><h4>Visitors cannot</h4><ul><li>Start crimes or draw weapons on players</li><li>Join a gang</li><li>Buy property or vehicles</li><li><span class="ptag">After opening</span> Trade on the Chrome Exchange (CHX), a Citizen status feature</li></ul></div></div></div>
+  <div class="jsub"><h3 class="h-s">Rules in brief</h3><ul class="rules"><li>You respawn through Trauma Team or the hospital, with a bill.</li><li>Permanent death only with your consent or by a staff-approved application.</li><li>No canon characters.</li><li>18+, and serious roleplay.</li></ul></div>
+    <div class="jsub"><h3 class="h-m">Choose your path.</h3><div class="roles" id="paths"><div class="role"><h4>NCPD</h4><p>Patrol, dispatch, arrests, fines and jail. MaxTac is a unit inside it.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Trauma Team</h4><p>Answer the calls; subscriptions buy a faster response.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Barghest</h4><p>The militia that holds Dogtown.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Gang leaders</h4><p>Lead the Voodoo Boys or the Animals and recruit your crew.</p><p class="gate"><span class="tag">Citizens: application and voice interview · within 72 h</span></p></div><div class="role"><h4>Fixers and ripperdocs</h4><p>Route the gig money and install the chrome.</p><p class="gate"><span class="tag">Citizens: short form and rules quiz · within 24 h</span></p></div><div class="role"><h4>Citizens</h4><p>Drivers, mechanics, bartenders, reporters, corpos, racers, runners, gang members, owners of cars and homes.</p><p class="gate"><span class="tag">Short character form after about 3 hours with no upheld reports · within 24 h</span></p></div><div class="role"><h4>Visitors</h4><p>Legal civilian work, a rented capsule and the cabs while you find your feet. No crimes, gangs or property.</p><p class="gate"><span class="tag">Open on joining</span></p></div></div></div>
   <div class="two">
-    <div><h3 class="h-m">Coming from another server?</h3><div class="coming" id="coming"></div></div>
-    <div><h3 class="h-m">Your application, in the open.</h3>
-      <p class="mute" style="margin-top:12px">Every decision comes with a written reason and the time it took; a refusal comes with a date to apply again. Nothing arrives only as a DM.</p>
-      <div class="panel apply"><div class="tks" id="track"></div><p class="note">Sample application.</p></div></div>
+    <div><details><summary>Coming from another server?</summary><div class="coming" id="coming"><div><h4>Bring your experience</h4><p>Keep your character's name and story. For a whitelisted role, add a clip or a character sheet; it is read with your application.</p></div><div><h4>East Coast ping, published</h4><p>Planned: measured from New York, Washington and Boston and shown on the status page, not claimed.</p></div><div><h4>Decisions on a clock</h4><p>Every decision has a written reason and the time it took. Nothing arrives only as a DM.</p></div><div><h4>Come to a flagship night</h4><p>A numbered weekly event on a fixed night, so you can see the city before you move in.</p></div></div></details></div>
+    <div><h3 class="h-s">Your application, in the open.</h3>
+      <p class="mute" style="margin-top:12px">Every decision comes with a written reason and the time it took. Nothing arrives only as a DM.</p>
+      <details><summary>See a sample application</summary><div class="panel apply"><span class="stag">SAMPLE</span><div class="tks" id="track"><div class="tk"><small>Sat 18:02 ET</small><b>Received</b><p class="mute" style="margin-top:6px">Character: Mara Okafor, ripperdoc</p></div><div class="tk"><small>Sat 19:15 ET</small><b>In review</b><p class="mute" style="margin-top:6px">Reviewer: staff, Applications</p></div><div class="tk"><small>Sat 21:40 ET · 3 h 38 min</small><b>Approved</b><p class="mute" style="margin-top:6px">Clear backstory and a strong scene in the rules check</p></div></div><p class="note">Sample application.</p></div></details></div>
   </div>
 </div></section>
 
-<section class="chapter" id="status"><div class="wrap statusgrid">
-  <div><h2 class="h-l">How it's running, and what we got wrong.</h2>
-    <p class="lead">Hosted on the US East Coast. Ping is measured from probes in New York, Washington and Boston, never claimed. When something breaks we say what happened and what we changed.</p></div>
+<section class="chapter grain" id="status"><div class="wrap statusgrid">
+  <div class="wipe"><p class="label eyebrow"><span class="stag">SAMPLE</span></p><h2 class="h-l">How it runs, and what broke.</h2>
+    <p class="lead"><span class="ptag">Planned</span> Hosting on the US East Coast, with ping measured from probes in New York, Washington and Boston and never claimed, and a status page. When something breaks we say what happened and what we changed.</p></div>
   <div><div class="svc" id="svc"></div><div class="inc" id="inc" style="margin-top:24px"></div></div>
 </div></section>
 
-<section class="chapter" id="who"><div class="wrap statusgrid">
-  <div><h2 class="h-l">People you can name, rules you can read.</h2></div>
+<section class="chapter grain" id="who"><div class="wrap statusgrid">
+  <div class="wipe"><h2 class="h-l">People and rules you can read.</h2></div>
   <div class="mute">
     <p>The founder sets the city's direction and decides permanent bans and appeals. Volunteer staff, trained in the closed beta, run applications, reports and events, and every staff action is logged. Much of the building is done with AI help (Claude), checked by a second reviewer before it lands.</p>
-    <p style="margin-top:14px">Chromehaze is free. Donations are welcome and buy nothing: no perks, no queue priority, no in-game advantage, as CD Projekt's fan-content rules require.</p>
+    <p style="margin-top:14px">Chromehaze is free. If we open donations they will buy nothing: no perks, no queue priority, no in-game advantage, as CD Projekt's fan content rules require. Paid invites wait for CD Projekt's written permission.</p>
   </div>
+</div></section>
+
+<section class="slab" id="close"><div class="wrap wipe">
+  <h2 class="h-l">The city opens after the closed beta.</h2>
+  <p class="lead">Until then the Discord is where the city is built: announcements, staff, the closed-beta signup and the people you will share it with.</p>
+  <p style="margin-top:24px"><a class="btn" href="https://discord.gg/xeBuTPSmEe" target="_blank" rel="noopener">Join the Discord<span class="vh"> (opens in a new tab)</span></a></p>
 </div></section>
 
 </main>
@@ -517,9 +741,9 @@ html.rm .haze{animation:none}
       <a class="brand" href="#top"><b>CH</b>Chromehaze</a>
       <p>A serious-roleplay city for Cyberpunk 2077 on OPEN//77, built for the US East Coast. Make a character, find your path, and stay on the record.</p>
     </div>
-    <nav class="fcol" aria-label="Sitemap"><p class="fh">Sitemap</p><a href="#top">Homepage</a><a href="#map">The city</a><a href="#highlights">Highlights</a><a href="#homes">Homes</a><a href="#market">Market</a><a href="#pulse">Live</a><a href="#join">Join</a></nav>
+    <nav class="fcol" aria-label="Sitemap"><p class="fh">Sitemap</p><a href="#top">Homepage</a><a href="#cortex">CORTEX</a><a href="#loop">The loop</a><a href="#voice">NetNews</a><a href="#ladder">Progress</a><a href="#money">Money</a><a href="#chromeclub">ChromeClub</a><a href="#city">The city</a><a href="#chrome">Implants</a><a href="#homes">Homes</a><a href="#market">Exchange</a><a href="#join">How to join</a></nav>
     <nav class="fcol" aria-label="Legal"><p class="fh">Legal</p><a href="legal.html#terms">Terms of service</a><a href="legal.html#privacy">Privacy notice</a><a href="legal.html#cookies">Cookie policy</a><a href="legal.html#licenses">Third-party licenses</a></nav>
-    <div class="fsoc"><a class="soc" href="https://discord.gg/Tvjh67WJnu" target="_blank" rel="noopener" aria-label="Discord (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7c4-2 10-2 14 0l1.5 9c-2 1.6-4 2.4-5.5 2.6l-1-1.8c-1.3.3-2.7.3-4 0l-1 1.8C7.5 18.4 5.5 17.6 3.5 16z" fill="currentColor"/><circle cx="9.3" cy="12.6" r="1.4" fill="var(--ink)"/><circle cx="14.7" cy="12.6" r="1.4" fill="var(--ink)"/></svg><span>Discord</span></a><a class="soc" href="https://github.com/aryancfa" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a class="ftop" href="#top"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Top</a></div>
+    <div class="fsoc"><a class="soc" href="https://discord.gg/xeBuTPSmEe" target="_blank" rel="noopener" aria-label="Join the Discord (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7c4-2 10-2 14 0l1.5 9c-2 1.6-4 2.4-5.5 2.6l-1-1.8c-1.3.3-2.7.3-4 0l-1 1.8C7.5 18.4 5.5 17.6 3.5 16z" fill="currentColor"/><circle cx="9.3" cy="12.6" r="1.4" fill="var(--ink)"/><circle cx="14.7" cy="12.6" r="1.4" fill="var(--ink)"/></svg><span>Discord</span></a><a class="soc" href="https://github.com/aryancfa" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a class="ftop" href="#top"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Top</a></div>
   </div>
   <div class="fbar"><div class="wrap">
     <p>© 2026 Arx Inc., a Delaware corporation. Chromehaze is operated by Arx Inc. Site and original content, all rights reserved.</p>
@@ -530,13 +754,20 @@ html.rm .haze{animation:none}
 
 <script>
 {
+document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let mode='prev';
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const mq=matchMedia('(prefers-reduced-motion: reduce)'),sh=matchMedia('(max-height:520px)');let RM=mq.matches||sh.matches;
 let sceneFrame=()=>{},mapCardOn=false;
+{const ws=[...document.querySelectorAll('.wipe')];if(!('IntersectionObserver' in window))ws.forEach(w=>w.classList.add('in'));else{const wo=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(k++*60)+'ms';e.target.classList.add('in');wo.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0});ws.forEach(w=>wo.observe(w));setTimeout(()=>ws.forEach(w=>w.classList.add('in')),4000)}}
 const root=document.documentElement;root.classList.toggle('rm',RM);
+{const mn=$('#lite'),tick=()=>{const w=$('#wtime');if(w)w.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())+' ET'};tick();setInterval(tick,30000);
+let lp=0,lx=0,ly=0;const paint=()=>{lp=0;mn.style.setProperty('--lx',lx+'px');mn.style.setProperty('--ly',ly+'px')},ask=()=>{if(!lp&&!RM){lp=1;requestAnimationFrame(paint)}};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;lx=e.clientX;ly=e.clientY;ask()},{passive:true});
+const cq=matchMedia('(pointer:coarse)'),coarse=()=>{if(cq.matches){lx=innerWidth/2;ly=innerHeight*.4;ask()}};coarse();cq.addEventListener('change',coarse);addEventListener('resize',coarse);
+}
 const rmChange=()=>{RM=mq.matches||sh.matches;root.classList.toggle('rm',RM);sceneFrame()};mq.addEventListener('change',rmChange);sh.addEventListener('change',rmChange);
 const say=el=>{$('#sr').textContent=el.innerText.replace(/\s+/g,' ').trim()};
 const toVB=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:-1e4,y:-1e4}};
@@ -591,18 +822,18 @@ const view=x=>mode==='live'?{...x,s:x.kind==='home'?'vac':'free'}:x;
     h+=`<rect class="${c}" data-c="${c}" data-i="${i}" x="${xx.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(FH-6).toFixed(1)}"/>`;
   });
   h+=`<rect x="${X0}" y="${G-24}" width="${TW}" height="24" fill="#0a0a0a"/>
-  <rect x="${X0+20}" y="${G-20}" width="70" height="20" fill="#efeee8"/><rect x="${X0+150}" y="${G-20}" width="66" height="20" fill="#2a2a27"/>
-  <text class="tm" x="${X0+183}" y="${G-6}" text-anchor="middle">GARAGE</text>
+  <rect x="${X0+20}" y="${G-20}" width="70" height="20" fill="#efeee8"/><rect x="${X0+138}" y="${G-22}" width="88" height="22" fill="#2a2a27"/>
+  <text class="tm" x="${X0+182}" y="${G-5}" text-anchor="middle">GARAGE</text>
   <rect x="0" y="${G}" width="${W}" height="${860-G}" fill="#0a0a0a"/><rect x="0" y="${G}" width="${W}" height="4" fill="#8b8a82"/>`;
   const LY=[G+28,G+70,G+112];
-  LY.forEach((ly,k)=>{h+=`<rect x="40" y="${ly-6}" width="${W-80}" height="34" fill="none" stroke="#55544f" stroke-width="2"/><text class="tm" x="30" y="${ly+16}" text-anchor="end">B${k+1}</text>`});
+  LY.forEach((ly,k)=>{h+=`<rect x="40" y="${ly-6}" width="${W-80}" height="34" fill="none" stroke="#55544f" stroke-width="2"/><text class="tm" x="32" y="${ly+19}" text-anchor="end">B${k+1}</text>`});
   recs.forEach((x,i)=>{
     if(x.kind!=='bay')return;
     const bw=(W-80-16-13*4)/14, xx=48+(x.b-1)*(bw+4), y=LY[x.l-1];
     x.box=[xx,y,bw,22];
     h+=`<rect class="u bay" data-c="u bay" data-i="${i}" x="${xx.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="22"/>`;
   });
-  h+=`<text class="tm" x="${W/2}" y="${G+152}" text-anchor="middle">Glenview garage · levels B1 to B3</text>`;
+  h+=`<text class="tm" x="${W/2}" y="${G+146}" text-anchor="middle">Glenview garage · levels B1 to B3</text>`;
   svg.innerHTML=h;
 }
 
@@ -618,7 +849,7 @@ const show=i=>{
     $('#cWho').textContent=empty?(mode==='live'?'Opens with the closed beta':'Vacant'):(x.pub?x.who:'A resident');
     $('#cRole').textContent=empty?'':(x.pub?x.role[0].toUpperCase()+x.role.slice(1):'Profile not public');
   }else{
-    $('#cNum').textContent=`Bay ${x.code} of ${bays}`;
+    $('#cNum').textContent=`Bay ${x.code}`;
     $('#cWhere').textContent=`Glenview garage, level B${x.l}`;
     $('#cWho').textContent=empty?(mode==='live'?'Opens with the closed beta':'Free to rent or buy at the kiosk'):x.car;
     $('#cRole').textContent=empty?'':(x.pub?'Keys held by '+x.who:'Keys held by a resident');
@@ -674,7 +905,7 @@ const blocks=[];
     let kind='lot';
     if(r()>.12){const mix=MIX[d.k];let u=r();kind=mix[mix.length-1][0];for(const[k,w]of mix){if(u<w){kind=k;break}u-=w}}
     let name,detail='',who='';const since=date();
-    if(kind==='home'){name=d.k==='PA'?'Starter rooms':'Apartment block';const m=6+Math.floor(r()*18);detail=`${Math.floor(m*(.4+r()*.6))} of ${m} homes let`}
+    if(kind==='home'){name=d.k==='PA'?'Capsule rows':'Apartment block';const m=6+Math.floor(r()*18);detail=`${Math.floor(m*(.4+r()*.6))} of ${m} homes let`}
     else if(kind==='biz'){name=pick(BIZ[d.k]);who=person();detail=`Run by ${who}, ${pick(ROLE)}`}
     else if(kind==='svc'){name=pick(SVC[d.k]);detail='Staffed by players on duty'}
     else if(kind==='turf'){name=pick(TURF[d.k]);detail=`Held since ${since}`}
@@ -687,7 +918,7 @@ const blocks=[];
   const lock=DIST.filter(D=>!D.open),pg=(D,a='')=>`<polygon ${a} points="${poly(D.poly)}"/>`;
   const DT=DIST[0];
   let h=`<defs>
-  <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#cfcec6"/><rect width="4" height="12" fill="#0a0a0a"/></pattern>
+  <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#b4b3ab"/><rect width="4" height="12" fill="#0a0a0a"/></pattern>
   <pattern id="hatchS" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#efeee8"/><rect width="2" height="5" fill="#0a0a0a"/></pattern>
   <clipPath id="lockedClip">${lock.map(D=>pg(D)).join('')}</clipPath>
   <clipPath id="roll"><rect id="rollrect" x="0" y="0" width="600" height="520"/></clipPath></defs>
@@ -697,18 +928,21 @@ const blocks=[];
   <g clip-path="url(#lockedClip)" pointer-events="none"><g clip-path="url(#roll)"><rect class="haze" x="-60" y="0" width="760" height="520" fill="url(#hatch)"/></g></g>
   <g fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="miter" pointer-events="none">${DIST.map(D=>pg(D)).join('')}</g>
   <g fill="none" pointer-events="none"><polygon points="${poly(DT.poly)}" stroke="#0a0a0a" stroke-width="10"/><polygon points="${poly(DT.poly)}" stroke="#efeee8" stroke-width="2" stroke-dasharray="7 4"/></g>
+  <g id="heatL" pointer-events="none"><polygon points="${poly(DIST[2].poly)}" fill="#efeee8" fill-opacity=".5"/><polygon points="${poly(DIST[1].poly)}" fill="#8b8a82" fill-opacity=".62"/><polygon points="${poly(DIST[0].poly)}" fill="url(#hatchS)" fill-opacity=".78"/>
+  <text class="ht" x="215" y="258" text-anchor="middle">Heat low</text><text class="ht" x="180" y="408" text-anchor="middle">Heat medium</text><text class="ht" transform="translate(330 415) rotate(90)" text-anchor="middle">Heat high</text></g>
   <g id="blocks">${blocks.map((b,i)=>`<rect class="b k-${b.kind}" data-i="${i}" x="${b.x}" y="${b.y}" width="${SZ}" height="${SZ}"/>`).join('')}</g>
+  <g id="turfL" pointer-events="none" fill="none" stroke="#0a0a0a" stroke-width="3">${blocks.filter(b=>b.kind==='turf').map(b=>`<rect x="${b.x-3}" y="${b.y-3}" width="15" height="15"/>`).join('')}<text class="ht" x="180" y="424" text-anchor="middle">Voodoo Boys, Animals</text><text class="ht" transform="translate(344 415) rotate(90)" text-anchor="middle">Barghest</text></g>
   <g id="msel" pointer-events="none"></g>
   <polygon id="dhi" visibility="hidden" fill="none" stroke="#0a0a0a" stroke-width="9" pointer-events="none"/>
   <g class="lkl" pointer-events="none"><text class="nm" x="240" y="100" text-anchor="middle">WATSON</text><text class="ct" x="240" y="122" text-anchor="middle">Opens later</text>
-  <text class="nm" x="420" y="125" text-anchor="middle">WESTBROOK</text><text class="ct" x="420" y="146" text-anchor="middle">100 players</text>
-  <text class="nm" x="338" y="203" text-anchor="middle">CITY</text><text class="nm" x="338" y="225" text-anchor="middle">CENTER</text><text class="ct" x="338" y="243" text-anchor="middle">140 players</text>
-  <text class="nm" x="445" y="285" text-anchor="middle">SANTO DOMINGO</text><text class="ct" x="445" y="306" text-anchor="middle">60 players</text><text class="ct pv" x="445" y="324" text-anchor="middle">${PROG.SD} of 60 now</text>
+  <text class="nm" x="420" y="125" text-anchor="middle">WESTBROOK<tspan class="nt"> 100</tspan></text><text class="ct" x="420" y="148" text-anchor="middle">Target 100</text>
+  <text class="nm" x="338" y="200" text-anchor="middle">CITY</text><text class="nm" x="338" y="228" text-anchor="middle">CENTER<tspan class="nt"> 140</tspan></text><text class="ct" x="338" y="248" text-anchor="middle">Target 140</text>
+  <text class="nm" x="445" y="285" text-anchor="middle">SANTO DOMINGO<tspan class="nt"> 60</tspan></text><text class="ct" x="445" y="308" text-anchor="middle">Target 60</text><text class="ct pv" x="445" y="326" text-anchor="middle">${PROG.SD} of 60 now</text>
   <text class="nm" transform="translate(579 320) rotate(-90)" text-anchor="middle">BADLANDS</text><text class="ct" transform="translate(559 320) rotate(-90)" text-anchor="middle">Opens later</text></g>
   <g pointer-events="none"><text class="nm" x="215" y="235" text-anchor="middle">HEYWOOD</text><text class="nm" x="180" y="390" text-anchor="middle">PACIFICA</text><text class="nm" transform="translate(296 415) rotate(90)" text-anchor="middle">DOGTOWN</text></g>`;
   $('#citymap').innerHTML=h;
 }
-const mView=b=>mode!=='live'?b:b.kind==='svc'?{...b,detail:'Staffed once the city opens'}:{...b,kind:'lot',name:'Unclaimed',detail:'Opens with the closed beta'};
+const mView=b=>mode!=='live'?b:b.kind==='svc'?{...b,detail:'Staffed once the city opens'}:{...b,kind:'lot',name:'Lot opens with the closed beta',detail:'Free to claim with a business licence'};
 const glyph=k=>k==='hz'?'<span class="sw s-hz"></span>':`<svg class="gl" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" fill="#ff2a3d"/><rect class="b k-${k}" x="4" y="4" width="10" height="10"/></svg>`;
 let mSel=blocks.findIndex(b=>b.d.k==='DT'&&b.kind==='biz'),hovK=null,dIdx=-1;
 const mPaint=()=>{document.querySelectorAll('#citymap .b').forEach(el=>el.setAttribute('class','b k-'+mView(blocks[+el.dataset.i]).kind))};
@@ -718,22 +952,22 @@ const mShow=i=>{
   $('#mNum').textContent=`Block ${b.code} of ${b.d.count}`;
   $('#mWhere').textContent=`${b.d.name} · ${b.d.about}`;
   $('#mWho').textContent=b.name;$('#mRole').textContent=b.detail;
-  $('#mBadge').innerHTML=glyph(b.kind)+esc(KIND[b.kind][0]);
+  $('#mBadge').innerHTML=glyph(b.kind)+esc(mode==='live'&&b.kind==='lot'?'Unclaimed':KIND[b.kind][0]);
   $('#dhi').setAttribute('visibility','hidden');$('#msel').innerHTML=ring(blocks[mSel]);
 };
 const mDistrict=k=>{
   hovK=k;const D=DIST.find(x=>x.k===k),p=PROG[k]!=null?(mode==='live'?0:PROG[k]):null;
   $('#mNum').textContent=D.name;
   $('#mWhere').textContent='Under the Haze';
-  $('#mWho').textContent=D.level?`Opens at ${D.level} players`:'Opens later, after City Center';
+  $('#mWho').textContent=D.level?`Target: ${D.level} players`:'Opens later, after City Center';
   $('#mRole').textContent=D.level?`East Coast evening average, held for two weeks${p!=null?` · now ${p} of ${D.level}`:''}`:'Its date is set once City Center is open';
   $('#mBadge').innerHTML=glyph('hz')+'Under the Haze';
   $('#msel').innerHTML='';$('#dhi').setAttribute('points',poly(D.poly));$('#dhi').setAttribute('visibility','visible');
 };
 const renderMap=()=>{
   const live=mode==='live';
-  $('#mlegend').innerHTML=Object.entries(KIND).map(([k,[n]])=>`<span>${glyph(k)}${esc(n)}</span>`).join('')+`<span>${glyph('hz')}Under the Haze</span>`;
-  $('#mtbl').innerHTML=DIST.filter(D=>!D.open).map(D=>{const p=PROG[D.k]!=null?(live?0:PROG[D.k]):null;return `<tr><td>—</td><td>${esc(D.name)}</td><td>Under the Haze</td><td>${D.level?'Opens at '+D.level+' players':'Opens later'}</td><td>${p!=null?p+' of '+D.level+' now':''}</td></tr>`}).join('')+
+  $('#mlegend').innerHTML=$('#mkey').innerHTML=Object.entries(KIND).map(([k,[n]])=>`<span>${glyph(k)}${esc(n)}</span>`).join('')+`<span>${glyph('hz')}Under the Haze</span>`;
+  $('#mtbl').innerHTML=DIST.filter(D=>!D.open).map(D=>{const p=PROG[D.k]!=null?(live?0:PROG[D.k]):null;return `<tr><td>—</td><td>${esc(D.name)}</td><td>Under the Haze</td><td>${D.level?'Target '+D.level+' players':'Opens later'}</td><td>${p!=null?p+' of '+D.level+' now':''}</td></tr>`}).join('')+
     blocks.map(b0=>{const b=mView(b0);return `<tr><td>${esc(b.code)}</td><td>${esc(b.d.name)}</td><td>${esc(KIND[b.kind][0])}</td><td>${esc(b.name)}</td><td>${esc(b.detail)}</td></tr>`}).join('');
   mPaint();mShow(mSel);
 };
@@ -755,18 +989,17 @@ const renderMap=()=>{
 }
 
 /* ---------- numbers and notes ---------- */
-const NUMS=[['3','of 8 districts','open at launch. The rest wait under the Haze.'],['60','players','on an evening average lift the Haze over Santo Domingo.'],['24','h','longest wait for a fixer or ripperdoc decision.'],['72','h','longest wait for police, Trauma Team, Barghest and gang leaders.'],['216','homes','in the Glen, plus 42 garage bays.'],['€$0','perks','is what a donation buys in the city. No perks, no queue priority.']];
+const NUMS=[['3','districts','Three will be open at launch. The other five wait under the Haze.'],['60','players','Planned: Santo Domingo opens at a 60-player East Coast evening average held for two weeks. Targets, confirmed after the closed beta and the platform load test.'],['24','h','Our target for fixer, ripperdoc and flagged Citizen form decisions.'],['72','h','Our target for police, Trauma Team, Barghest and gang leader decisions.'],['250','homes','Planned: 150 starter rooms, 60 megabuilding, 24 Glen, 12 corporate and 4 penthouse. The upper three tiers come after opening.'],['$0','perks','is what a donation would buy in the city, if we open donations. No perks, no queue priority.']];
 $('#nums').innerHTML=NUMS.map(([v,u,t])=>`<div class="num"><div class="fig"><span class="big">${esc(v)}</span><span class="unit">${esc(u)}</span></div><p>${esc(t)}</p></div>`).join('');
-$('#numsNote').textContent='These are the rules the city holds itself to. Live counts are under Live and Status.';
+$('#numsNote').textContent='These are the rules the city holds itself to. Live counts appear under What CORTEX counted and in How it runs, once the closed beta starts.';
 const renderNotes=()=>{const live=mode==='live';$('#sampleNote').style.visibility=$('#mNote').style.visibility=live?'hidden':'visible';
-  $('#capLift').firstElementChild.innerHTML=`<b>Santo Domingo opens at 60 players,</b> ${live?'the count starts with the closed beta.':`now ${PROG.SD} of 60.`}`};
+  $('#capLift').firstElementChild.innerHTML=`<b>Three districts at launch.</b> Santo Domingo opens at a 60-player target. ${live?'Counting starts with the closed beta.':`Now ${PROG.SD} of 60.`}`};
 
 /* ---------- list ---------- */
 const renderTable=()=>{$('#tbl').innerHTML=recs.map(x0=>{const x=view(x0);const empty=x.s==='vac'||x.s==='free';return `<tr><td>${esc(x.code)}</td><td>${x.kind==='home'?esc(x.tier):'Garage bay'}</td><td>${esc(ST[x.s][0])}</td><td>${empty?'':esc(x.pub?x.who:'A resident')}</td><td>${empty?'':esc(x.since)}</td></tr>`}).join('')};
 
 /* ---------- pulse ---------- */
-const HZ='repeating-linear-gradient(45deg,#efeee8 0 3px,#0a0a0a 3px 6px)';
-const CAT=[['Gigs done','#efeee8'],['Trauma Team calls','repeating-linear-gradient(90deg,#efeee8 0 3px,#0a0a0a 3px 6px)'],['NCPD arrests','repeating-linear-gradient(0deg,#efeee8 0 3px,#0a0a0a 3px 6px)'],['Homes leased','#8b8a82'],['Cyberpsychosis events',HZ]];
+const CAT=[['Gigs done','#efeee8'],['Trauma Team calls','#6f6e67'],['NCPD arrests','#b4b3ab'],['Homes leased','#8b8a82'],['Cyberpsychosis events','#efeee8']];
 const days=[];
 {
   const r=rng(51),today=new Date();
@@ -775,21 +1008,22 @@ const days=[];
 }
 const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'});
 const renderPulse=()=>{
-  $('#legend').innerHTML=CAT.map(([n,c])=>`<span><span class="sq" style="--c:${c}"></span>${esc(n)}</span>`).join('');
+  $('#legend').innerHTML=CAT.slice(0,4).map(([n,c])=>`<span><span class="sq" style="--c:${c}"></span>${esc(n)}</span>`).join('')+'<span class="mute">Bar height: events per day</span>';
   const live=mode==='live';
-  const tot=d=>live?0:d.v.reduce((a,b)=>a+b,0);
-  const max=Math.max(1,...days.map(tot));const top=Math.ceil(max/20)*20;
-  let h=`<div class="grid-y" style="bottom:${(top/2/top*100).toFixed(1)}%">${top/2}</div><div class="grid-y" style="bottom:calc(100% - 8px)">${top}</div>`;
-  h+=days.map((d,i)=>{const t=tot(d);if(!t)return `<div class="col empty" data-i="${i}" role="img" aria-label="${esc(fmt(d.d))}: no events"></div>`;
-    const segs=d.v.map((v,j)=>v?`<span style="height:calc(${(v/top*100).toFixed(2)}% - 2px);background:${CAT[j][1]}"></span>`:'').join('');
+  const stk=d=>live?0:d.v.slice(0,4).reduce((a,b)=>a+b,0),any=d=>live?0:d.v.reduce((a,b)=>a+b,0);
+  const max=Math.max(1,...days.map(stk));const top=Math.ceil(max/20)*20;
+  $('#cps').innerHTML=days.map(d=>`<i${!live&&d.v[4]?' class="on"':''}></i>`).join('');
+  let h=`<div class="grid-y" style="bottom:0;border-top:0"><span>0</span></div><div class="grid-y" style="bottom:${(top/2/top*100).toFixed(1)}%"><span>${top/2}</span></div><div class="grid-y" style="bottom:calc(100% - 8px)"><span>${top}</span></div>`;
+  h+=days.map((d,i)=>{if(!any(d))return `<div class="col empty" data-i="${i}" role="img" aria-label="${esc(fmt(d.d))}: no events"></div>`;
+    const segs=d.v.slice(0,4).map((v,j)=>v?`<span style="height:max(6px,calc(${(v/top*100).toFixed(2)}% - 2px));background:${CAT[j][1]}"></span>`:'').join('');
     return `<div class="col" data-i="${i}" role="img" aria-label="${esc(fmt(d.d))}: ${d.v.map((v,j)=>v+' '+CAT[j][0].toLowerCase()).join(', ')}">${segs}</div>`}).join('');
   $('#chart').innerHTML=h;
-  $('#ticks').innerHTML=[0,7,14,21,29].map(i=>`<span>${esc(days[i].d.toLocaleDateString('en-US',{day:'numeric',month:'short'}))}</span>`).join('');
+  $('#ticks').innerHTML=[0,7,14,21,29].map(i=>`<span style="left:${((i+.5)/30*100).toFixed(2)}%">${esc(days[i].d.toLocaleDateString('en-US',{day:'numeric',month:'short'}))}</span>`).join('');
   const sum=(a,b,j)=>days.slice(a,b).reduce((s,d)=>s+d.v[j],0);
-  if(live){$('#chg').textContent='No events yet. The count starts when the city opens.';$('#chartdesc').textContent='The live record is empty until the closed beta.';}
+  if(live){$('#chg').textContent='No events yet. Counting starts with the closed beta.';$('#chartdesc').textContent='Nothing is recorded yet. The record starts with the closed beta.';}
   else{
-    const last=days[29].d.toLocaleDateString('en-US',{day:'numeric',month:'short'});
-    $('#chg').innerHTML=`<b>+${sum(23,30,0)}</b> gigs, <b>+${sum(23,30,1)}</b> Trauma Team calls and <b>+${sum(23,30,2)}</b> arrests in the 7 days to ${esc(last)}<br><span class="mute">week before: ${sum(16,23,0)} gigs, ${sum(16,23,1)} calls, ${sum(16,23,2)} arrests</span>`;
+    const last=days[29].d.toLocaleDateString('en-US',{day:'numeric',month:'short'}),dl=j=>{const a=sum(23,30,j),b=sum(16,23,j);return b?(a>=b?'+':'−')+Math.abs(Math.round((a-b)/b*100))+'%':'n/a'};
+    $('#chg').innerHTML=`<b>${sum(23,30,0)}</b> gigs, <b>${sum(23,30,1)}</b> Trauma Team calls and <b>${sum(23,30,2)}</b> arrests in the 7 days to ${esc(last)}<br><span class="mute">vs the week before: gigs ${dl(0)}, calls ${dl(1)}, arrests ${dl(2)}</span>`;
     $('#chartdesc').textContent='Sample figures for the preview: busier at weekends, rising as the city fills.';
   }
   $('#ph').innerHTML='<th>Day</th>'+CAT.map(c=>`<th>${esc(c[0])}</th>`).join('');
@@ -800,7 +1034,7 @@ const renderPulse=()=>{
   const clr=()=>ch.querySelectorAll('.col.cur').forEach(x=>x.classList.remove('cur'));
   const hideT=()=>{tip.style.display='none';clr()};
   const tipAt=c=>{if(!c){hideT();return}const d=days[+c.dataset.i],live=mode==='live';
-    tip.innerHTML=`<b>${esc(fmt(d.d))}</b>`+(live?'No events':CAT.map((k,j)=>`<span class="sq" style="--c:${k[1]}"></span>${d.v[j]} ${esc(k[0].toLowerCase())}`).join('<br>'));
+    tip.innerHTML=`<b>${esc(fmt(d.d))}</b>`+(live?'No events':CAT.map((k,j)=>`<span class="sq${j===4?' cpm':''}" style="--c:${k[1]}"></span>${d.v[j]} ${esc(k[0].toLowerCase())}`).join('<br>'));
     tip.style.display='block';const r=c.getBoundingClientRect(),tw=tip.offsetWidth;
     let x=r.left+r.width/2-tw/2+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-tw-8));
     tip.style.left=x+'px';tip.style.top=(r.top+scrollY-tip.offsetHeight-10)+'px';clr();c.classList.add('cur')};
@@ -811,26 +1045,28 @@ const renderPulse=()=>{
     pk=clamp(pk+m,0,29);const c=ch.querySelector(`.col[data-i="${pk}"]`);tipAt(c);$('#sr').textContent=c.getAttribute('aria-label')});
 }
 
-/* ---------- feeds ---------- */
-const NEWS=[['21:12','Barghest closes the Dogtown south gate after a convoy is hit','Dogtown'],['19:40','Data breach reported at a corp office in Heywood','Heywood'],['17:05','Trauma Team platinum response in Pacifica: two extracted, one bill unpaid','Pacifica'],['14:22','New ripperdoc clinic opens above the Glen lobby','Heywood'],['Yesterday','MaxTac called to a cyberpsychosis event on the Pacifica overpass','Pacifica']];
+/* ---------- feeds: each X post appears as you scroll to it, one step at a time ---------- */
+const xo='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');xo.unobserve(e.target)}}),{rootMargin:'0px 0px -22% 0px'}):null;
+const NEWS=[['21:12','Barghest closes the Dogtown south gate after a convoy is hit','Seen on the map: the read',0],['21:14','Heat in Dogtown is high tonight. Crime pays less and Barghest guard pay is up.','Seen on the map: heat',1],['21:31','The Animals hit a Voodoo Boys shop in Pacifica. Both crews lose a share of tonight\'s cut.','Seen on the map: turf',1],['22:05','Street rate for CHC down 8% since yesterday','From the desk',1],['22:40','ChromeClub night tonight, Golden Pacific','Club night',1]];
 const SRV=[['Thu 06:00 ET','Weekly maintenance: 30 minutes, restart warnings at 15 and 5 minutes','Scheduled'],['12 Dec','Game build pinned at 2.51.0+op77.276 with the OPEN//77 launcher 0.2.30','Change'],['10 Dec','Incident: 14 minutes of desync on the 20:00 restart. Cause: a stalled save job. Fixed: saves now run off the game tick.','Resolved'],['8 Dec','Patch 2.51 day: city closed until OPEN//77 shipped its build, then reopened','Change']];
 const renderFeeds=()=>{
   const live=mode==='live';
   const row=([w,t,g])=>`<div class="ev"><div class="when">${esc(w)}</div><div class="what">${esc(t)}</div><div class="tag">${esc(g)}</div></div>`;
-  $('#news').innerHTML=live?`<div class="ev mute">No news yet. Headlines start with the closed beta.</div>`:NEWS.map(row).join('')+'<p class="note">Sample headlines.</p>';
+  $('#news').innerHTML=live?`<div class="xp in"><p class="mute">No posts yet. NetNews starts with the closed beta.</p></div>`:NEWS.map(([w,t,g,ai])=>`<article class="xp${ai?' ai':''}"><div class="xh"><b>NetNews</b>${ai?'<span class="aw">AI wire</span>':'<span>Staff</span>'}<span>${esc(w)}</span></div><p>${esc(t)}</p><div class="xt">${esc(g)}</div></article>`).join('');
+  document.querySelectorAll('#news .xp:not(.in)').forEach(n=>{if(xo&&!RM)xo.observe(n);else n.classList.add('in')});
   $('#srv').innerHTML=live?`<div class="ev mute">No incidents or changes yet.</div>`:SRV.map(row).join('')+'<p class="note">Sample entries.</p>';
 };
 
 /* ---------- homes ---------- */
 const renderHomes=()=>{
-  if(mode==='live'){$('#homestat').textContent='216 homes and 42 garage bays, all opening with the closed beta.';return}
+  if(mode==='live'){$('#homestat').textContent='Planned: 150 starter rooms, 60 megabuilding apartments, 24 Glen apartments, 12 corporate apartments and 4 penthouses. At opening: starter rooms and megabuilding apartments. The Glen, corporate and penthouse tiers come after opening.';return}
   const occ=recs.filter(x=>x.kind==='home'&&(x.s==='own'||x.s==='lease')).length,bu=recs.filter(x=>x.kind==='bay'&&x.s!=='free').length;
-  $('#homestat').textContent=`${occ} of ${homes} homes taken and ${bu} of ${bays} bays in use. Start in a rented room; move into the Glen when you've made it.`;
+  $('#homestat').textContent=`Model tower, sample data: ${occ} of its ${homes} windows taken and ${bu} bays in use. Start in a capsule; the Glen comes after opening.`;
 };
 {
-  const L=[['Starter room','Heywood and Pacifica · rented by the week, for your first days in the city',null],['Glen apartment','Floors 1 to 24 · 192 homes to rent or buy',1],['Corporate suite','Floors 25 to 28 · 16 suites',25],['Penthouse','Floors 29 to 32 · 8 penthouses. All top-tier homes are in Heywood at launch',29]];
-  $('#ladder').innerHTML=L.map(([n,d,f],i)=>`<${f?'button type="button" data-f="'+f+'"':'div'} class="rung"><b>${i+1}</b><div class="rt"><span class="rn">${esc(n)}</span><span class="d">${esc(d)}</span></div></${f?'button':'div'}>`).join('');
-  $('#ladder').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;show(recs.findIndex(x=>x.kind==='home'&&x.f===f));$('#tower').focus({preventScroll:true});say($('#towerCard'))});
+  const L=[['Capsule (starter room)','150 planned in Pacifica and Heywood hostels · rented by the week, at opening',null],['Megabuilding apartment','60 planned in Heywood and Pacifica · at opening',null],['Glen apartment','24 planned, in the model floors 1 to 24 · after opening',1],['Corporate suite','12 planned, in the model floors 25 to 28 · after opening',25],['Penthouse','4 planned, in the model floors 29 to 32 · after opening. All top-tier homes are in Heywood',29]];
+  $('#floors').innerHTML=L.map(([n,d,f],i)=>`<${f?'button type="button" data-f="'+f+'"':'div'} class="rung"><b>${i+1}</b><div class="rt"><span class="rn">${esc(n)}</span><span class="d">${esc(d)}</span></div></${f?'button':'div'}>`).join('');
+  $('#floors').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=+b.dataset.f;show(recs.findIndex(x=>x.kind==='home'&&x.f===f));$('#tower').focus({preventScroll:true});say($('#towerCard'))});
 }
 
 /* ---------- market ---------- */
@@ -838,33 +1074,33 @@ const CORP=[['ARSK','Arasaka',412],['MLTC','Militech',268],['KANG','Kang Tao',15
 const MNEWS=[[2,29,'Kang Tao shares slide on reports of a data breach in Heywood',-.09],[5,29,'Trauma Team platinum response in Pacifica',.04],[1,25,'Militech wins the Dogtown convoy escort contract',.06],[0,20,'Arasaka security sweep in Heywood',-.03],[3,15,'Biotechnica recalls a batch of street-clinic implants',-.07],[4,11,'Petrochem tanker hijacked on the Badlands road',-.05]];
 const px=CORP.map(([,,p0],ci)=>{const r=rng(330+ci);let p=p0*(.92+r()*.08);return days.map((d,i)=>{p*=1+(r()-.48)*.03;const n=MNEWS.find(m=>m[0]===ci&&m[1]===i);if(n)p*=1+n[3];return Math.round(p*100)/100})});
 let mk=2;
-const money=v=>'€$ '+v.toFixed(2);
-const MONO=`font:500 12px 'IBM Plex Mono',monospace`;
+const money=v=>'$'+v.toFixed(2);
+const MONO=`font:500 22px 'IBM Plex Mono',monospace`;
 const renderMarket=()=>{
   const live=mode==='live';
   $('#tkrs').innerHTML=CORP.map(([s,n],i)=>{const a=px[i][28],b=px[i][29],c=(b-a)/a*100;return `<button type="button" class="tkr" data-i="${i}" aria-pressed="${i===mk}"><b>${esc(s)}</b><span>${esc(n)}</span><span class="px">${live?'—':money(b)}</span><span class="ch">${live?'':(c>=0?'▲ +':'▼ ')+c.toFixed(1)+'%'}</span></button>`}).join('');
   const P=px[mk],[s,n]=CORP[mk],svg=$('#mchart');
-  if(live){$('#mhead').innerHTML=`<b>${esc(s)}</b><span class="mute">${esc(n)} · opens a month after launch</span>`;svg.innerHTML=`<title id="mct">No prices yet</title><text x="320" y="130" text-anchor="middle" fill="#b4b3ab" style="font:800 28px var(--f-head);text-transform:uppercase">The NCX opens a month after launch.</text>`;$('#mticks').innerHTML='';$('#mknote').textContent='No trading until the market opens.';$('#mktbl').innerHTML='';return}
-  const lo=Math.min(...P),hi=Math.max(...P),pad=(hi-lo)*.15||1,y0=lo-pad,y1=hi+pad,X=i=>12+i*(616/29),Y=v=>236-(v-y0)/(y1-y0)*216;
+  if(live){$('#mhead').innerHTML=`<b>${esc(s)}</b><span class="mute">· ${esc(n)} · opens a month after the public opening</span>`;svg.innerHTML=`<title id="mct">No prices yet</title><text x="320" y="130" text-anchor="middle" class="mt" style="font:800 28px var(--f-head)">The Chrome Exchange will open a month after the public opening.</text>`;$('#mticks').innerHTML='';$('#mknote').textContent='No trading until the market opens.';$('#mktbl').innerHTML='';return}
+  const lo=Math.min(...P),hi=Math.max(...P),pad=(hi-lo)*.15||1,y0=lo-pad,y1=hi+pad,X=i=>12+i*(568/29),Y=v=>236-(v-y0)/(y1-y0)*216;
   const pts=P.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
   let h=`<title id="mct">${esc(n)} price over 30 days, with news marked</title>`;
-  [0,.5,1].forEach(f=>{const v=y0+(y1-y0)*(.1+.8*f),y=Y(v);h+=`<line x1="0" x2="640" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#55544f" stroke-dasharray="3 4"/><text x="636" y="${(y-4).toFixed(1)}" text-anchor="end" fill="#b4b3ab" style="${MONO}">${v.toFixed(0)}</text>`});
-  h+=`<path d="M${pts.join(' L')}" fill="none" stroke="#efeee8" stroke-width="3" stroke-linejoin="miter"/>`;
-  MNEWS.filter(m=>m[0]===mk).forEach(m=>h+=`<rect x="${(X(m[1])-6).toFixed(1)}" y="${(Y(P[m[1]])-6).toFixed(1)}" width="12" height="12" fill="#0a0a0a" stroke="#efeee8" stroke-width="3"/>`);
-  h+=`<line id="mx" x1="0" x2="0" y1="8" y2="240" stroke="#b4b3ab" stroke-width="1" visibility="hidden"/>`;
-  h+=P.map((v,i)=>`<rect class="hit" data-i="${i}" x="${(X(i)-10.6).toFixed(1)}" y="0" width="21.2" height="260" fill="transparent"/>`).join('');
+  [0,.5,1].forEach(f=>{const v=y0+(y1-y0)*(.1+.8*f),y=Y(v);h+=`<line x1="0" x2="590" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="mg" stroke-dasharray="3 4"/><text x="636" y="${(y+4).toFixed(1)}" text-anchor="end" class="mt" style="${MONO}">${v.toFixed(0)}</text>`});
+  h+=`<path d="M${pts.join(' L')}" class="ml" fill="none" stroke-width="3" stroke-linejoin="miter"/>`;
+  MNEWS.filter(m=>m[0]===mk).forEach(m=>h+=`<rect x="${(X(m[1])-6).toFixed(1)}" y="${(Y(P[m[1]])-6).toFixed(1)}" class="mn" width="12" height="12" stroke-width="3"/>`);
+  h+=`<line id="mx" class="mx" x1="0" x2="0" y1="8" y2="240" stroke-width="1" visibility="hidden"/>`;
+  h+=P.map((v,i)=>`<rect class="hit" data-i="${i}" x="${(X(i)-9.8).toFixed(1)}" y="0" width="19.6" height="260" fill="transparent"/>`).join('');
   svg.innerHTML=h;
   const c=(P[29]-P[28])/P[28]*100;
-  $('#mhead').innerHTML=`<b>${money(P[29])}</b><span class="mute">${esc(s)} · ${esc(n)} · ${(c>=0?'▲ +':'▼ ')+c.toFixed(1)}% today</span>`;
-  $('#mticks').innerHTML=[0,7,14,21,29].map(i=>`<span>${esc(days[i].d.toLocaleDateString('en-US',{day:'numeric',month:'short'}))}</span>`).join('');
-  $('#mknote').textContent='Preview: sample prices. Squares mark news that moved the price. The NCX opens a month after launch, once a test run shows it can\'t be gamed.';
+  $('#mhead').innerHTML=`<b>${money(P[29])}</b><span class="mute">${esc(s)} · ${esc(n)}</span><span class="dchg">${(c>=0?'▲ +':'▼ ')+c.toFixed(1)}% today</span>`;
+  $('#mticks').innerHTML=[0,7,14,21,29].map(i=>`<span class="${i===0?'s':i===29?'e':''}" style="left:${(X(i)/640*100).toFixed(2)}%">${esc(days[i].d.toLocaleDateString('en-US',{day:'numeric',month:'short'}))}</span>`).join('');
+  $('#mknote').textContent='Preview: sample prices. Squares mark news that moved the price. CHX will open a month after the public opening, once a test run shows it can\'t be gamed.';
   $('#mktbl').innerHTML=P.map((v,i)=>{const m=MNEWS.find(x=>x[0]===mk&&x[1]===i);return `<tr><td>${esc(fmt(days[i].d))}</td><td>${money(v)}</td><td>${m?esc(m[2]):''}</td></tr>`}).join('');
 };
 {
   $('#tkrs').addEventListener('click',e=>{const b=e.target.closest('.tkr');if(b){mk=+b.dataset.i;renderMarket();$('#tkrs').querySelector('[data-i="'+mk+'"]').focus()}});
   const svg=$('#mchart'),tip=$('#tip');
   const at=i=>{if(mode==='live')return;const P=px[mk],m=MNEWS.find(x=>x[0]===mk&&x[1]===i),xl=$('#mx');if(!xl)return;
-    const X=12+i*(616/29);xl.setAttribute('x1',X);xl.setAttribute('x2',X);xl.setAttribute('visibility','visible');
+    const X=12+i*(568/29);xl.setAttribute('x1',X);xl.setAttribute('x2',X);xl.setAttribute('visibility','visible');
     tip.innerHTML=`<b>${esc(fmt(days[i].d))}</b>${money(P[i])}${m?'<br>'+esc(m[2]):''}`;tip.style.display='block';
     const r=svg.getBoundingClientRect(),tw=tip.offsetWidth;let x=r.left+X/640*r.width-tw/2+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-tw-8));tip.style.left=x+'px';tip.style.top=(r.top+scrollY-tip.offsetHeight-8)+'px';$('#sr').textContent=fmt(days[i].d)+': '+money(P[i])+(m?'. '+m[2]:'')};
   let ki=29;
@@ -876,27 +1112,6 @@ const renderMarket=()=>{
 }
 
 /* ---------- join, paths, city viewer ---------- */
-$('#steps').innerHTML=[
-  ['Find us in OPEN//77','Search Chromehaze in the OPEN//77 server browser.','Ping published on the status page'],
-  ['Sign in with Discord','Discord sign-in and an 18+ confirmation.','Phantom Liberty checked before you apply'],
-  ['Make your character','A name, a story and a path. Roles that need it are decided within 24 or 72 hours.','A decision and a reason, in writing'],
-  ['Arrive in Heywood','Clothed, with a starter menu and the controls on screen.','A clear first hour'],
-].map(([t,d,c],i)=>`<div class="st"><b>${i+1}</b><h3>${esc(t)}</h3><p class="mute">${esc(d)}</p><div class="chk">✓ ${esc(c)}</div></div>`).join('');
-$('#coming').innerHTML=[
-  ['Bring your experience','Add a clip or a character sheet from your past roleplay; it is read with your application, within the same 24 or 72 hours.'],
-  ['East Coast ping, published','Measured from New York, Washington and Boston and shown on the status page, not claimed.'],
-  ['Decisions on a clock','Every decision has a written reason and the time it took. Nothing arrives only as a DM.'],
-  ['Come to a flagship night','A numbered weekly event on a fixed night, so you can see the city before you move in.'],
-].map(([n,d])=>`<div><h4>${esc(n)}</h4><p>${esc(d)}</p></div>`).join('');
-$('#track').innerHTML=[['Received','Sat 18:02 ET','Character: Mara Okafor, ripperdoc'],['In review','Sat 19:15 ET','Reviewer: staff, Applications'],['Approved','Sat 21:40 ET · 3 h 38 min','Clear backstory and a strong scene in the rules check']].map(([t,w,n])=>`<div class="tk"><small>${esc(w)}</small><b>${esc(t)}</b><p class="mute" style="margin-top:6px">${esc(n)}</p></div>`).join('');
-$('#paths').innerHTML=[
-  ['NCPD','Patrol, dispatch, arrests, fines and jail. MaxTac is a unit inside it.','Application and voice interview · within 72 h'],
-  ['Trauma Team','Answer the calls; subscriptions buy a faster response.','Application and voice interview · within 72 h'],
-  ['Barghest','The militia that holds Dogtown.','Application and voice interview · within 72 h'],
-  ['Gang leaders','Lead the Voodoo Boys or the Animals and recruit your crew.','Application and voice interview · within 72 h'],
-  ['Fixers and ripperdocs','Route the gig money and install the chrome.','Short form and rules quiz · within 24 h'],
-  ['Everyone else','Drivers, mechanics, bartenders, reporters, corpos, racers, runners.','Open on joining'],
-].map(([n,d,g])=>`<div class="role"><h4>${esc(n)}</h4><p>${esc(d)}</p><p class="gate"><span class="label">Entry</span>${esc(g)}</p></div>`).join('');
 const VIEW=[
   ['DT','Dogtown','The walled heart of the city. Barghest holds the gates, the black market runs, and the war with the NUSA is the weather.',[['Who holds it','Barghest'],['Way in','Barghest by application; smugglers and fixers welcome']]],
   ['PA','Pacifica','The edge of the wall. Voodoo Boys and Animals territory, gigs, and the first stop for anyone leaving Dogtown.',[['Who holds it','Voodoo Boys and Animals'],['Way in','Open; gang leaders by application']]],
@@ -908,7 +1123,7 @@ const renderViewer=()=>{
   $('#vpills').innerHTML=VIEW.map((v,i)=>`<button type="button" role="tab" id="vt${i}" aria-selected="${i===vk}" aria-controls="vpanel" tabindex="${i===vk?0:-1}">${esc(v[1])}</button>`).join('');
   let [k,n,about,kv]=VIEW[vk],svg;
   if(k==='HZ'){
-    svg=`<svg viewBox="0 0 600 520" role="img" aria-label="The three open districts in red, with the five districts under the Haze hatched around them"><defs><pattern id="vh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#cfcec6"/><rect width="4" height="12" fill="#0a0a0a"/></pattern></defs>`+DIST.map(D=>`<polygon points="${poly(D.poly)}" fill="${D.open?'#ff2a3d':'url(#vh)'}" stroke="#efeee8" stroke-width="4"/>`).join('')+`</svg>`;
+    svg=`<svg viewBox="0 0 600 520" role="img" aria-label="The three open districts in red, with the five districts under the Haze hatched around them"><defs><pattern id="vh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#b4b3ab"/><rect width="4" height="12" fill="#0a0a0a"/></pattern></defs>`+DIST.map(D=>`<polygon points="${poly(D.poly)}" fill="${D.open?'#ff2a3d':'url(#vh)'}" stroke="#efeee8" stroke-width="4"/>`).join('')+`</svg>`;
   }else{
     const D=DIST.find(x=>x.k===k),xs=D.poly.map(p=>p[0]),ys=D.poly.map(p=>p[1]),x0=Math.min(...xs)-16,y0=Math.min(...ys)-16,w=Math.max(...xs)-x0+16,h=Math.max(...ys)-y0+16;
     svg=`<svg viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="${esc(n)}: ${D.count} blocks on the record"><polygon points="${poly(D.poly)}" fill="#ff2a3d" stroke="#efeee8" stroke-width="3"/>`+blocks.filter(b=>b.d===D).map(b0=>{const b=mView(b0);return `<rect class="b k-${b.kind}" x="${b.x}" y="${b.y}" width="9" height="9"/>`}).join('')+`</svg>`;
@@ -917,47 +1132,9 @@ const renderViewer=()=>{
   $('#vpanel').innerHTML=svg+`<div class="vt"><h3>${esc(n)}</h3><p>${esc(about)}</p><dl class="kv">${kv.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`;
   $('#vpanel').setAttribute('aria-labelledby','vt'+vk);
 };
+document.querySelectorAll('[data-haze]').forEach(a=>a.addEventListener('click',()=>{vk=VIEW.findIndex(v=>v[0]==='HZ');renderViewer()}));
 $('#vpills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vk=+b.id.slice(2);renderViewer();$('#vt'+vk).focus()});
 $('#vpills').addEventListener('keydown',e=>{const m={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],ends={Home:0,End:VIEW.length-1}[e.key];if(!m&&ends==null)return;e.preventDefault();vk=ends!=null?ends:(vk+m+VIEW.length)%VIEW.length;renderViewer();$('#vt'+vk).focus()});
-
-/* ---------- highlights: flat drawn scenes, one idea each ---------- */
-const HL=(()=>{
-  const r=rng(404),I='#efeee8',M='#8b8a82';
-  const svg=(lbl,b)=>`<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${lbl}"><rect width="600" height="420" fill="#0a0a0a"/>${b}</svg>`;
-  const T=(x,y,s,t,f=I,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${f}" style="font:800 ${s}px var(--f-head)">${t}</text>`;
-  const arc=(r0,frac,col,w)=>{const a=-Math.PI/2+frac*2*Math.PI,x=300+r0*Math.cos(a),y=210+r0*Math.sin(a);return `<circle cx="300" cy="210" r="${r0}" fill="none" stroke="#2a2a27" stroke-width="${w}"/><path d="M300 ${210-r0}A${r0} ${r0} 0 ${frac>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/>`};
-  let sk='';for(let x=-10;x<600;){const w=26+r()*44,hh=60+r()*140;sk+=`<rect x="${x.toFixed(0)}" y="${(250-hh).toFixed(0)}" width="${w.toFixed(0)}" height="${(hh+10).toFixed(0)}" fill="#1c1c1a"/>`;x+=w+3}
-  let cr='';for(let x=0;x<600;x+=34)cr+=`<rect x="${x}" y="236" width="20" height="16" fill="#2a2a27"/>`;
-  let win='';for(let f=0;f<16;f++)for(let u=0;u<6;u++){const q=r();win+=`<rect x="${240+u*21}" y="${60+f*17}" width="16" height="12" ${q<.35?`fill="${I}"`:q<.75?`fill="${M}"`:`fill="#0a0a0a" stroke="${M}"`}/>`}
-  let bays='';for(let b=0;b<12;b++){const q=r();bays+=`<rect x="${126+b*30}" y="358" width="24" height="16" ${q<.3?`fill="${I}"`:q<.7?`fill="${M}"`:`fill="#0a0a0a" stroke="${M}"`}/>`}
-  let streak='';for(let k=0;k<26;k++){const s=r()<.5?-1:1,x=300+s*(20+r()*260),y=180+r()*240;streak+=`<path d="M${(300+(x-300)*.15).toFixed(0)} ${(150+(y-150)*.15).toFixed(0)}L${x.toFixed(0)} ${y.toFixed(0)}" stroke="${k%2?I:M}" stroke-width="${(1+r()*3).toFixed(1)}"/>`}
-  return [
-    ['<h3>Behind the wall.</h3> Barghest holds the gates, the black market runs, and the legal city waits just outside the wall.',
-      svg('The Dogtown wall at night, its gate marked',`<defs><pattern id="hh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#0a0a0a"/><rect width="3" height="8" fill="${I}"/></pattern></defs>${sk}<rect y="250" width="600" height="170" fill="#2a2a27"/>${cr}<rect x="262" y="276" width="76" height="144" fill="url(#hh)" stroke="${I}" stroke-width="4"/>${T(150,336,32,'BARGHEST',M,'middle')}${T(450,336,32,'GATE 4',M,'middle')}`)],
-    ['<h3>Pay in humanity.</h3> Every implant changes how you play and costs humanity. Push too far and MaxTac comes for you.',
-      svg('A humanity meter at 34 percent',`${arc(140,.34,I,16)}${arc(108,.66,M,6)}${T(300,238,120,'34',I,'middle')}${T(300,278,24,'HUMANITY LEFT',M,'middle')}`)],
-    ['<h3>Night street races.</h3> Run at night through the open districts, from the day the city opens.',
-      svg('A road at night with light trails racing toward the horizon',`<rect y="150" width="600" height="3" fill="${M}"/><path d="M290 150L310 150L600 420L0 420Z" fill="#1c1c1a"/><path d="M300 160L300 420" stroke="${I}" stroke-width="4" stroke-dasharray="14 18"/>${streak}<rect x="276" y="326" width="10" height="10" fill="${I}"/><rect x="314" y="326" width="10" height="10" fill="${I}"/>`)],
-    ['<h3>Homes and garages you own.</h3> Keys, guests, storage and a valet. Start in a rented room and move into the Glen when you’ve made it.',
-      svg('A tower of lit windows above a garage',`<rect x="228" y="44" width="148" height="300" fill="#1c1c1a"/>${win}<rect x="110" y="350" width="380" height="32" fill="none" stroke="#55544f" stroke-width="2"/>${bays}${T(302,34,22,'THE GLEN',I,'middle')}`)],
-    ['<h3>Answers by the hour.</h3> 24 hours for fixers and ripperdocs, 72 for police, Trauma Team and gang leaders, each with a written reason.',
-      svg('Two clock rings, 24 hours and 72 hours',`${arc(150,.9999,I,12)}${arc(112,.9999,M,12)}${T(300,214,72,'24 H',I,'middle')}${T(300,262,40,'72 H',M,'middle')}`)],
-    ['<h3>Hosted on the East Coast.</h3> Ping measured from New York, Washington and Boston, and published, not claimed.',
-      svg('Three probe points on the US East Coast',`<path d="M410 20C380 80 420 110 380 160C350 200 380 240 340 290C310 330 330 380 300 420H600V0H420Z" fill="#1c1c1a"/>${[['Boston',430,95],['New York',372,178],['Washington',322,262]].map(([n,x,y])=>`<rect x="${x-9}" y="${y-9}" width="18" height="18" fill="${I}"/><rect x="${x-22}" y="${y-22}" width="44" height="44" fill="none" stroke="${M}" stroke-width="2"/>${T(x-38,y+9,26,n.toUpperCase(),I,'end')}`).join('')}`)],
-  ];
-})();
-{
-  const car=$('#carousel'),tr=$('#ctrack'),dots=$('#cdots');let ci=0;
-  tr.innerHTML=HL.map(([t,s],i)=>`<article class="hl" role="group" aria-roledescription="slide" aria-label="${i+1} of ${HL.length}"><div class="tx">${t}</div>${s}</article>`).join('');
-  dots.innerHTML=HL.map((_,i)=>`<button type="button" aria-label="Highlight ${i+1} of ${HL.length}"></button>`).join('');
-  const go=i=>{ci=(i+HL.length)%HL.length;tr.style.transform=`translateX(${-ci*100}%)`;
-    [...tr.children].forEach((c,j)=>c.setAttribute('aria-hidden',j===ci?'false':'true'));
-    [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===ci?'true':'false'))};
-  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
-  $('#cprev').onclick=()=>go(ci-1);$('#cnext').onclick=()=>go(ci+1);
-  let x0=null;car.addEventListener('pointerdown',e=>{x0=e.clientX});car.addEventListener('pointerup',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>40){go(ci+(e.clientX<x0?1:-1))}x0=null});
-  go(0);
-}
 
 /* chrome explainer */
 const IMP=[['Kiroshi optics','eyes',[150,62],8],['Mantis blades','arms',[78,250],18],['Sandevistan','spine',[150,170],22],['Subdermal armor','torso',[150,215],12],['Reinforced tendons','legs',[124,430],10],['Cyberdeck','head',[150,40],16]];
@@ -977,56 +1154,89 @@ const IMP=[['Kiroshi optics','eyes',[150,62],8],['Mantis blades','arms',[78,250]
   $('#imps').addEventListener('change',upd);upd();
 }
 
+/* the desk, sample numbers */
+{const i=$('#chcIn'),o=$('#chcOut'),n=$('#chcN'),f=v=>'$'+v.toLocaleString('en-US');
+const u=()=>{const c=+i.value,g=c*10,fee=Math.round(g*.12);n.textContent=c.toLocaleString('en-US');o.textContent=`${c.toLocaleString('en-US')} CHC is ${f(g)} at the sample rate. The desk keeps a 12% fee, ${f(fee)}. You get ${f(g-fee)}, and the district heat rises by ${Math.round(g/1000)}.`};
+i.addEventListener('input',u);u()}
+
 /* status */
 const renderStatus=()=>{
   const live=mode==='live';
-  $('#svc').innerHTML=[['Game server'],['Database'],['Voice'],['Website']].map(([n])=>`<div class="sv"><b>${esc(n)}</b><div class="s"><span class="dot${live?'':' ok'}"></span>${live?'Not live yet':'Operational'}</div></div>`).join('');
+  $('#svc').innerHTML=[['Game server'],['Database'],['Voice'],['Website',1]].map(([n,fx])=>{const up=fx||!live;return `<div class="sv"><b>${esc(n)}</b><div class="s"><span class="dot${up?' ok':''}"></span>${up?'Operational':'Not live yet'}</div></div>`}).join('');
   $('#inc').innerHTML=live?'<p class="mute">Nothing to report yet. Incidents will be listed here with what happened and what we changed.</p>':
     `<h3>What we got wrong</h3><div class="ev"><div class="when">10 Dec · resolved in 14 minutes</div><div class="what">Desync after the 20:00 restart. A save job stalled the game tick. We moved saves off the tick and added an alert.</div></div><div class="ev"><div class="when">3 Dec · rule change</div><div class="what">Applications were taking 30 hours at the weekend. We added a second reviewer on Saturday and Sunday evenings.</div></div><p class="note">Sample entries.</p>`;
 };
 
 /* mode switch */
 const all=()=>{renderMap();renderNotes();renderHomes();renderTable();renderPulse();renderFeeds();renderMarket();renderStatus();renderViewer();paint();show(sel)};
-const setMode=m=>{mode=m;$('#mPrev').setAttribute('aria-pressed',m==='prev');$('#mLive').setAttribute('aria-pressed',m==='live');$('#map').dataset.mode=m;all();sceneFrame()};
+const setMode=m=>{mode=m;$('#mPrev').setAttribute('aria-pressed',m==='prev');$('#mLive').setAttribute('aria-pressed',m==='live');$('#cortex').dataset.mode=m;root.dataset.mode=m;all();sceneFrame()};
 $('#mPrev').onclick=()=>setMode('prev');$('#mLive').onclick=()=>setMode('live');
 all();
 
 /* scroll scenes: the map tilts flat, zooms into the open city, the Haze rolls in; the tower climbs tier by tier */
 {
   const navEl=document.querySelector('body>nav');let navH=64;
-  const setNav=()=>{navH=navEl.offsetHeight;root.style.setProperty('--nav',navH+'px')};
-  const mapSec=$('#map'),box=$('#mapbox'),hero=$('#heroText'),card=$('#mapCard'),roll=$('#rollrect'),
+  const setNav=()=>{navH=navEl.offsetHeight;root.style.setProperty('--nav',navH+'px');reserve()};
+  let rw=-1;
+  /* keep the ladder's height fixed: the tallest open description is always reserved */
+  const reserve=f=>{if(f!==1&&innerWidth===rw)return;rw=innerWidth;const l=$('#floors'),ds=[...l.querySelectorAll('.d')];l.style.minHeight='';if(innerWidth<820||RM||!ds.length)return;l.style.minHeight=(l.offsetHeight-ds.reduce((a,d)=>a+d.offsetHeight,0)+Math.max(...ds.map(d=>d.scrollHeight)))+'px'};
+  document.fonts&&document.fonts.ready.then(()=>reserve(1));
+  const mapSec=$('#cortex'),box=$('#mapbox'),hero=$('#heroText'),card=$('#mapCard'),roll=$('#rollrect'),
     caps=[...document.querySelectorAll('.cap')].map(el=>({el,ab:el.dataset.at.split(',').map(Number)})),
-    homeSec=$('#homescene'),tower=$('#tower'),rungs=()=>[...document.querySelectorAll('#ladder .rung')];
-  const prog=el=>{const run=el.offsetHeight-el.firstElementChild.offsetHeight;return run>0?clamp((navH-el.getBoundingClientRect().top)/run):0};
+    homeSec=$('#homescene'),tower=$('#tower'),rungs=()=>[...document.querySelectorAll('#floors .rung')];
+  /* measure(): the only place sizes and positions are read; sceneFrame works from these cached numbers */
+  let layerNow;const mapSvg=$('#citymap');
+  const M={mTop:0,mRun:0,hTop:0,hRun:0,bW:1,bH:1,tH:1,tW:1};let mapKey,homeKey;
+  const dims=el=>{const r=el.getBoundingClientRect();return[r.top+scrollY,el.offsetHeight-el.firstElementChild.offsetHeight]};
+  const measure=()=>{setNav();[M.mTop,M.mRun]=dims(mapSec);[M.hTop,M.hRun]=dims(homeSec);M.bW=box.offsetWidth;M.bH=box.offsetHeight;M.tH=tower.clientHeight;M.tW=tower.clientWidth;mapKey=homeKey=undefined;tierNow=-9};
+  const prog=(top,run)=>run>0?clamp((navH+scrollY-top)/run):0;
   const mapScene=p=>{
-    if(RM){box.style.transform='';hero.style.opacity=1;hero.style.transform='';caps.forEach(c=>{c.el.style.opacity=1;c.el.style.transform=''});roll.setAttribute('width',600);card.classList.add('on');return}
-    const W=box.offsetWidth,H=box.offsetHeight,i=ease(seg(p,0,.14));
+    const key=p+'|'+mapCardOn+'|'+RM;if(key===mapKey)return;mapKey=key;
+    box.classList.toggle('live',p>0&&p<1&&!RM);
+    {const L=RM?'heat turf':p>=.31&&p<.5?'heat':p>=.5&&p<.7?'turf':'';if(L!==layerNow){layerNow=L;mapSvg.setAttribute('data-l',L)}}
+    if(RM){box.style.transform='';hero.style.opacity=1;hero.style.visibility='';hero.style.transform='';caps.forEach(c=>{c.el.style.opacity=1;c.el.style.transform=''});roll.setAttribute('width',600);card.classList.add('on');return}
+    const W=M.bW,H=M.bH,i=ease(seg(p,0,.14));
     let F=[220,325],sm=1.45,z;
-    if(p<.6)z=ease(seg(p,.16,.3))*(1-ease(seg(p,.42,.55)));else{F=[445,300];sm=1.5;z=ease(seg(p,.64,.78))*(1-ease(seg(p,.9,1)))}
+    if(p<.68)z=ease(seg(p,.14,.26))*(1-ease(seg(p,.56,.66)));else{F=[445,300];sm=innerWidth<640?1.25:1.5;z=ease(seg(p,.7,.8))*(1-ease(seg(p,.92,1)))}
     const s=1+(sm-1)*z,tx=-z*s*(F[0]/600*W-W/2),ty=-z*s*(F[1]/520*H-H/2);
     box.style.transform=`translateY(${((1-i)*14).toFixed(2)}%) rotateX(${(48*(1-i)).toFixed(2)}deg) scale(${(.74+.26*i).toFixed(4)}) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
-    hero.style.opacity=1-seg(p,.02,.1);hero.style.transform=`translateY(${(-24*seg(p,0,.12)).toFixed(1)}px)`;
+    {const o=1-seg(p,.02,.1);hero.style.opacity=o;hero.style.visibility=o<.02?'hidden':''}hero.style.transform=`translateY(${(-24*seg(p,0,.12)).toFixed(1)}px)`;
     caps.forEach(({el,ab:[a,b]})=>{const o=Math.min(seg(p,a,a+.04),1-seg(p,b-.04,b));el.style.opacity=o;el.style.transform=`translateY(${((1-o)*14).toFixed(1)}px)`});
-    roll.setAttribute('width',(600*ease(seg(p,.42,.58))).toFixed(1));
+    roll.setAttribute('width',(600*ease(seg(p,.54,.68))).toFixed(1));
     card.classList.toggle('on',mapCardOn||p>.88);
   };
+  const TH=[.22,.48,.74],HYST=.03;
   const TIERS=[[430,1],[470,1.12],[205,1.5],[132,1.65]],REP=[null,6,26,30];let tierNow=-9;
   const homeScene=p=>{
-    const narrow=innerWidth<820||RM,t=narrow?-1:p<.22?0:p<.48?1:p<.74?2:3;
-    if(t===tierNow)return;tierNow=t;
+    const narrow=innerWidth<820||RM;let t=-1;
+    if(!narrow){t=tierNow>=0?tierNow:0;while(t<3&&p>TH[t]+HYST)t++;while(t>0&&p<TH[t-1]-HYST)t--}
+    const hk=t+'|'+narrow;if(t===tierNow&&hk===homeKey)return;homeKey=hk;tierNow=t;
     rungs().forEach((r,i)=>r.classList.toggle('on',t<0||i===t));
     tower.dataset.t=t<1?'':String(t);
     if(t<0){tower.style.transform='';return}
-    const H=tower.clientHeight,Wd=tower.clientWidth,k=Math.min(Wd/560,H/860),py=(H-860*k)/2+TIERS[t][0]*k,s=TIERS[t][1];
+    const H=M.tH,Wd=M.tW,k=Math.min(Wd/560,H/860),py=(H-860*k)/2+TIERS[t][0]*k,s=TIERS[t][1];
     tower.style.transform=`translateY(${(-(s-1)*(py-H/2)).toFixed(1)}px) scale(${s})`;
     if(REP[t]!=null){const j=recs.findIndex(x=>x.kind==='home'&&x.f===REP[t]&&view(x).s!=='vac');show(j>=0?j:recs.findIndex(x=>x.kind==='home'&&x.f===REP[t]))}
   };
-  sceneFrame=()=>{mapScene(prog(mapSec));homeScene(prog(homeSec))};
+  let pinned=false,strip=document.querySelector('.links'),stripAway=false;
+  const applyStrip=()=>strip.classList.toggle('away',stripAway&&!strip.contains(document.activeElement));
+  sceneFrame=()=>{const a=prog(M.mTop,M.mRun),b=prog(M.hTop,M.hRun);mapScene(a);homeScene(b);pinned=(a>0&&a<1)||(b>0&&b<1);if(pinned&&!stripAway){stripAway=true;applyStrip()}};
+  /* phone: the section strip hides on scroll down, returns on scroll up; never while it holds focus */
+  {let y=scrollY;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<8)return;y=scrollY;stripAway=scrollY>80&&(d>0||pinned);applyStrip()},{passive:true});
+  strip.addEventListener('focusin',()=>{stripAway=false;applyStrip()})}
+  /* scrollspy: one observer marks the link of the section under the middle of the viewport; it never moves focus */
+  {const links=[...document.querySelectorAll('.links a')],byId=Object.fromEntries(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{const a=byId[e.target.id];if(!e.isIntersecting||!a)return;links.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','true')}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main>section[id]').forEach(s=>spy.observe(s))}
+  /* skip links: open the matching list and move focus into it */
+  document.querySelectorAll('[data-skip]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const d=document.getElementById(a.dataset.skip);d.open=true;const r=d.querySelector('.scroll');r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}));
   let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;sceneFrame()})}},{passive:true});
-  addEventListener('resize',()=>{tierNow=-9;sceneFrame()});
-  new ResizeObserver(()=>{setNav();tierNow=-9;sceneFrame()}).observe(navEl);
-  setNav();sceneFrame();
+  addEventListener('resize',()=>{measure();sceneFrame()});
+  new ResizeObserver(()=>{measure();sceneFrame()}).observe(navEl);
+  /* layout shifts above the scenes (fonts, opened lists) move their tops: re-measure when the page height changes */
+  new ResizeObserver(()=>{measure();sceneFrame()}).observe(document.body);
+  addEventListener('load',()=>{measure();sceneFrame()});
+  measure();sceneFrame();
 }
 
 }
