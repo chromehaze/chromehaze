@@ -271,6 +271,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#0a0a0a;flex:none}
 .tkr[aria-pressed=true]{background:var(--ink);color:#000}
 .mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
 .mhead b{font:800 clamp(2.5rem,4vw,3.5rem)/1 var(--f-head)}
+.minfo{margin-top:10px;max-width:62ch}.minfo .mute{display:block;margin-top:2px}
 .dchg{font:700 1rem/1 var(--f-mono);background:var(--ink);color:#000;padding:6px 10px}
 .mchart{margin-top:12px;border-bottom:3px solid var(--ink)}
 #mchart{width:100%;height:auto;display:block}
@@ -382,6 +383,7 @@ html.js:not(.rm) .wipe:not(.in){clip-path:inset(0 calc(100% - 1px) 0 0)}
 .paper{--ink:#0a0a0a;--black:#efeee8;--mute:#4a4945;--m-grid:#8b8a82;--m-text:#4a4945;--m-line:#0a0a0a;--m-dot:#efeee8;background:var(--black);color:var(--ink)}
 .paper .tkr:hover{background:#dcdbd3}
 .paper .tkr[aria-pressed=true],.paper .dchg{color:var(--black)}
+.tkr[aria-pressed=true]:hover,.paper .tkr[aria-pressed=true]:hover{background:var(--ink)}
 .paper td{border-bottom-color:#b4b3ab}
 .paper :focus-visible{outline-color:#0a0a0a}
 .mg{stroke:var(--m-grid)}.mt{fill:var(--m-text)}.ml{stroke:var(--m-line)}.mn{fill:var(--m-line);stroke:var(--m-dot)}.mx{stroke:var(--m-text)}
@@ -946,7 +948,7 @@ html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
 
 <section class="chapter grain" id="money">
 <div class="wrap"><div class="head wipe"><h2 class="h-l">Bank dollars, and CHC.</h2>
-  <p class="lead"><span class="ptag">Closed beta</span> There is no cash in 2077. Every legal payment is a bank transfer in $. CHC is a crypto that runs outside the banks, and crime pays in it. To spend CHC on legal things you turn it into $ at a desk, for a fee and extra heat. Once the Chrome Exchange opens you can also sell it there, with no heat, but on the NCPD record.</p></div></div>
+  <p class="lead"><span class="ptag">Closed beta</span> There is no cash in 2077. Every legal payment is a bank transfer in $. Chrome Coin (CHC) is a crypto that runs outside the banks, and crime pays in it. To spend CHC on legal things you turn it into $ at a desk, for a fee and extra heat. Once the Chrome Exchange opens you can also sell it there, with no heat, but on the NCPD record.</p></div></div>
 <div class="scene pscene" data-steps="3" style="--lD:min(280vh,2800px);--lP:min(240vh,2400px)">
 <div class="stage pstage mstage" role="group" aria-label="Two kinds of money, and the desk between them">
   <div class="pcaps" aria-hidden="true">
@@ -1020,6 +1022,7 @@ html.js:not(.rm) .nstage .num.in .nct{--n:var(--v)}
     <div class="tkrs" id="tkrs" role="group" aria-label="Listings"></div>
     <div>
       <div class="mhead" id="mhead"></div>
+      <p class="minfo" id="minfo"></p>
       <div class="mchart"><svg id="mchart" viewBox="0 0 640 260" role="img" aria-labelledby="mct" tabindex="0"><title id="mct">Price over 30 days, with news marked</title></svg></div>
       <div class="ticks" id="mticks"></div>
       <p class="note" id="mknote"></p>
@@ -1574,7 +1577,14 @@ const renderHomes=()=>{
 }
 
 /* ---------- market ---------- */
-const CORP=[['ARSK','Arasaka',412],['MLTC','Militech',268],['KANG','Kang Tao',151],['BTCH','Biotechnica',97],['PTRC','Petrochem',63],['TTI','Trauma Team Intl.',188],['CHC','Street crypto',10.4]];
+const CORP=[
+  ['ARSK','Arasaka',412,'Japanese megacorp in security, banking and manufacturing. Its tower stands over the city.','Rises with security work: contract hours and corp security events.'],
+  ['MLTC','Militech',268,'American arms maker and the NUSA army supplier, close to the war around Dogtown.','Rises with licensed weapon sales and NCPD armed incidents. Gang-war fights do not count.'],
+  ['KANG','Kang Tao',151,'Chinese maker of smart weapons, guns whose rounds steer themselves.','Rises with weapon-mod crafting and smart-weapon sales.'],
+  ['BTCH','Biotechnica',97,'Biotech and farming giant. Much of the food the city eats starts in its labs.','Rises with food and drink sales and wholesale trade.'],
+  ['PTRC','Petrochem',63,'Energy giant behind CHOOH2, the fuel that keeps cars and freight moving.','Rises with fuel, freight distance and repairs. Vehicle sales do not count.'],
+  ['TTI','Trauma Team Intl.',188,'Armored medics by subscription. Members on higher plans get there first.','Rises with emergency calls, active plans and revives. Calling for yourself does not count.'],
+  ['CHC','Chrome Coin',10.4,'The city crypto, outside the banks. Crime pays in it, and it cannot buy legal goods.','Players set the price on one order book, and heat in the city pushes it down.']];
 const CHC=CORP.length-1;
 const MNEWS=[[CHC,29,'Heat in Dogtown is high tonight; the CHC street rate falls',-.08],[CHC,21,'A quiet week in Dogtown; CHC recovers',.05],[2,29,'Kang Tao shares slide on reports of a data breach in Heywood',-.09],[5,29,'Trauma Team platinum response in Pacifica',.04],[1,25,'Militech wins the Dogtown convoy escort contract',.06],[0,20,'Arasaka security sweep in Heywood',-.03],[3,15,'Biotechnica recalls a batch of street-clinic implants',-.07],[4,11,'Petrochem tanker hijacked on the Badlands road',-.05]];
 const px=CORP.map(([,,p0],ci)=>{const r=rng(330+ci);let p=p0*(.92+r()*.08);return days.map((d,i)=>{p*=1+(r()-.48)*.03;const n=MNEWS.find(m=>m[0]===ci&&m[1]===i);if(n)p*=1+n[3];return Math.round(p*100)/100})});
@@ -1585,7 +1595,8 @@ const MONO=`font:500 22px 'IBM Plex Mono',monospace`;
 const renderMarket=()=>{
   const live=mode==='live';
   $('#tkrs').innerHTML=CORP.map(([s,n],i)=>{const a=px[i][28],b=px[i][29],c=(b-a)/a*100;return `<button type="button" class="tkr" data-i="${i}" aria-pressed="${i===mk}"><b>${esc(s)}</b><span>${esc(n)}</span><span class="px">${live?'—':money(b)}</span><span class="ch">${live?'':(c>=0?'▲ +':'▼ ')+c.toFixed(1)+'%'}</span></button>`}).join('');
-  const P=px[mk],[s,n]=CORP[mk],svg=$('#mchart');
+  const P=px[mk],[s,n,,about,moves]=CORP[mk],svg=$('#mchart');
+  $('#minfo').innerHTML=`${esc(about)} <span class="mute">${esc(moves)}</span>`;
   if(live){$('#mhead').innerHTML=`<b>${esc(s)}</b><span class="mute">· ${esc(n)} · opens a month after the public opening</span>`;svg.innerHTML=`<title id="mct">No prices yet</title><text x="320" y="130" text-anchor="middle" class="mt" style="font:800 28px var(--f-head)">The Chrome Exchange will open a month after the public opening.</text>`;$('#mticks').innerHTML='';$('#mknote').textContent='No trading until the market opens.';$('#mktbl').innerHTML='';return}
   const lo=Math.min(...P),hi=Math.max(...P),pad=(hi-lo)*.15||1,y0=lo-pad,y1=hi+pad,X=i=>12+i*(568/29),Y=v=>236-(v-y0)/(y1-y0)*216;
   const pts=P.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
@@ -1599,7 +1610,7 @@ const renderMarket=()=>{
   const c=(P[29]-P[28])/P[28]*100;
   $('#mhead').innerHTML=`<b>${money(P[29])}</b><span class="mute">${esc(s)} · ${esc(n)}</span><span class="dchg">${(c>=0?'▲ +':'▼ ')+c.toFixed(1)}% today</span>`;
   $('#mticks').innerHTML=[0,7,14,21,29].map(i=>`<span class="${i===0?'s':i===29?'e':''}" style="left:${(X(i)/640*100).toFixed(2)}%">${esc(days[i].d.toLocaleDateString('en-US',{day:'numeric',month:'short'}))}</span>`).join('');
-  $('#mknote').textContent=mk===CHC?'Preview: sample prices. Players set the CHC price on one order book, and heat in the city pushes it down. Every CHC trade on CHX goes on the NCPD record; Dogtown\'s desks stay untraced, with a higher fee and heat.':'Preview: sample prices. Squares mark news that moved the price. CHX will open a month after the public opening, once a test run shows it can\'t be gamed.';
+  $('#mknote').textContent=mk===CHC?'Preview: sample prices. Every CHC trade on CHX goes on the NCPD record; Dogtown\'s desks stay untraced, with a higher fee and heat.':'Preview: sample prices. Squares mark news that moved the price. CHX will open a month after the public opening, once a test run shows it can\'t be gamed.';
   $('#mktbl').innerHTML=P.map((v,i)=>{const m=MNEWS.find(x=>x[0]===mk&&x[1]===i);return `<tr><td>${esc(fmt(days[i].d))}</td><td>${money(v)}</td><td>${m?esc(m[2]):''}</td></tr>`}).join('');
 };
 {
